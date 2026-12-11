@@ -1,0 +1,21 @@
+import { defineConfig } from 'tsdown';
+
+// Entry names are the dist paths, so dist/ matches exports exactly
+export default defineConfig({
+  entry: {
+    // ...one line per component, added as components land
+    'base/index': 'src/base/index.ts',
+    'compositions/index': 'src/compositions/index.ts',
+    'forms/index': 'src/forms/index.ts',
+    // 'tracking/index': 'src/tracking/observe-tracking.ts', // Phase 4
+    'vite/index': 'src/vite/plugin.ts',
+  },
+  format: ['esm'],
+  platform: 'neutral',
+  dts: true,
+  fixedExtension: false, // .js / .d.ts, matching the exports map
+  tsconfig: 'tsconfig.build.json',
+  clean: true,
+  deps: { neverBundle: [/^react(-dom)?(\/|$)/, /^vite(\/|$)/] },
+  onSuccess: 'cp src/theme/theme.css dist/theme.css',
+});
