@@ -7,12 +7,20 @@
   --color-muted: oklch(0.96 0 0);
   --color-muted-foreground: oklch(0.55 0 0);
   --color-border: oklch(0.92 0 0);
-  --color-primary: oklch(0.55 0.2 260);
-  --color-primary-foreground: oklch(0.99 0 0);
   --color-secondary: oklch(0.96 0 0);
   --color-secondary-foreground: oklch(0.21 0 0);
-  --color-danger: oklch(0.58 0.22 25);
+
+  /* Intent colors. Each foreground meets WCAG AA (4.5:1) on its background */
+  --color-primary: #2563eb;
+  --color-primary-foreground: oklch(0.99 0 0);
+  --color-confirm: #15803d;
+  --color-confirm-foreground: oklch(0.99 0 0);
+  --color-warning: #f59e0b;
+  --color-warning-foreground: oklch(0.21 0 0);
+  --color-danger: #dc2626;
   --color-danger-foreground: oklch(0.99 0 0);
+  --color-info: #0e7490;
+  --color-info-foreground: oklch(0.99 0 0);
   --radius-md: 0.5rem;
   --font-sans: system-ui, sans-serif;
 }
