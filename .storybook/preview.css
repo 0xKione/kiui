@@ -1,0 +1,6 @@
+/* source(none): scan only what's listed below, not the whole repo (tests and tooling hold class-like strings) */
+@import "tailwindcss" source(none);
+@import "../src/theme/theme.css";
+
+/* theme.css's @source "./" only covers src/theme/ in this repo; scan the components too */
+@source "../src";

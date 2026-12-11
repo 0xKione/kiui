@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Div contract > should merge className with its own classes 1`] = `
+<div
+  class="p-2 custom"
+  data-testid="x"
+  role="group"
+/>
+`;

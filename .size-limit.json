@@ -1,0 +1,7 @@
+[
+  {
+    "name": "kiui/vite",
+    "path": "dist/vite/index.js",
+    "limit": "1 kB"
+  }
+]

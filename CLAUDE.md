@@ -1,0 +1,59 @@
+# KiUI
+
+React 19 component library: Tailwind v4 themes, `class-variance-authority` variants, one npm package (`kiui`) with an import path per component and per group.
+
+The spec is the **KiUI component library** Claude Doc (claude.ai artifact `4oa7toQKRrnCT7Mhqhwhpc`). `docs/phase-0-plan.md` records where the repo departs from it. Propose changes to the spec as suggestions in the doc, not direct edits.
+
+## Commands
+| Command | What it does |
+|---|---|
+| `pnpm build` | tsdown → `dist/`, one `index.js` + `index.d.ts` per export path, plus `theme.css` |
+| `pnpm lint` | Oxlint, including KiUI's own rules |
+| `pnpm test` | Vitest (jsdom) |
+| `pnpm typecheck` | `tsc --noEmit` on TypeScript 7 |
+| `pnpm check:publint`, `pnpm check:types`, `pnpm check:size` | Package checks; run them after `pnpm build` |
+| `pnpm storybook` | Storybook on port 6006 |
+| `pnpm verify` | Everything a release runs |
+
+Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
+
+## TypeScript 7
+- The library is on TypeScript 7 (`typescript ~7.0.2`). Don't downgrade it, and don't swap the `typescript` package for TypeScript 6.
+- TS 7 has no classic JS API. Before adding a tool that reads TypeScript, check that it supports TS 7. That's why lint is Oxlint (not ESLint/typescript-eslint) and the build is tsdown (not tsup).
+- One exception: Storybook's prop tables read TypeScript 6, installed as `@typescript/typescript6` and wired in through `typescript.docgenSpecifier` in `.storybook/main.ts`. Nothing else uses it.
+- `oxlint`, `oxlint-tsgolint` and `tsdown` are pinned exactly. Upgrade them on purpose, not with a range bump.
+
+## Source layout
+- `src/core/`: `cn`, `dataIds`, `childId`, `BaseProps`
+- `src/base/`: base components (Button, Input, Link, …), exported as `kiui/base` and `kiui/<name>`
+- `src/compositions/`: components built from base ones (FormField, …), exported as `kiui/compositions`
+- `src/forms/`: re-exports only
+- `src/theme/`, `src/tracking/`, `src/vite/`: self-contained
+- Use relative imports in `src/`. `kiui`, `kiui/*` and `@kiui/*` are for apps.
+- Layers only import downward. `kiui/layer-boundaries` enforces this; its allow-list is `LAYER_ALLOWS` in `tooling/oxlint/kiui-plugin.ts`.
+- Group `index.ts` files and everything in `src/forms/` only re-export (`export * from`, `export { … } from`).
+- Variant classes in `cva()` use semantic tokens only (`bg-primary`, not `bg-blue-500` or `bg-[#1a73e8]`).
+
+## Naming
+- Component files are PascalCase, folders lowercase: `button/Button.tsx`, `button/__tests__/Button.test.tsx`, `button/__stories__/Button.stories.tsx`.
+- Stories must be named `*.stories.tsx`. Storybook only builds prop tables for that name.
+- Use "base" and "compositions" in code and tests, not "primitive" or "pattern".
+
+## Comments
+- A comment on its own line never ends with a period: `// Entry names are the dist paths`
+- In a comment that spans several lines, periods separate its sentences, but the last one still has none:
+  ```ts
+  // vitest-axe augments the old global `Vi` namespace, which Vitest no longer reads.
+  // Register its matcher on Vitest's own Assertion types instead
+  ```
+
+## Tests
+- Test names read as requirements: `it('should …')`.
+- Write component tests as `async` and query with `findBy*`, not `getBy*`.
+- Assert that something is absent with `queryBy*`: `expect(screen.queryByRole('alert')).toBeNull()`
+- Never assert on CSS: no `toHaveClass`, `toHaveStyle` or class-string checks on rendered elements. Cover styling with a snapshot (`toMatchSnapshot()`).
+- Every base component runs `itHonorsTheBaseContract` from `test-utils/base-contract.tsx`. Elements with no implicit role (`div`, `p`, `span`) pass one in `props`, because axe rejects `aria-label` without a role.
+
+## Git
+- Commit only when asked. Don't commit on `main`.
+- Each change that ships to users gets a changeset (`pnpm changeset`).
