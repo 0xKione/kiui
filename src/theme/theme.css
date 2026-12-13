@@ -28,9 +28,19 @@
 /*
  * Tokens derived from other tokens are inlined, so utilities read var(--color-primary)
  * directly. A runtime override of --color-primary on any subtree ([data-tenant], inline
- * style) then reaches ring and link colors too, instead of staying fixed at :root
+ * style) then reaches ring, link and hover colors too, instead of staying fixed at :root
  */
 @theme inline {
   --color-ring: var(--color-primary);
   --color-link: var(--color-primary);
+
+  /*
+   * Hover shades: each intent color mixed 10% toward black. Darkening keeps every foreground
+   * above 4.5:1 (5.9–6.5:1). Fading to /90 over a white page drops the light ones to about 4.1:1
+   */
+  --color-primary-hover: color-mix(in oklab, var(--color-primary) 90%, black);
+  --color-confirm-hover: color-mix(in oklab, var(--color-confirm) 90%, black);
+  --color-warning-hover: color-mix(in oklab, var(--color-warning) 90%, black);
+  --color-danger-hover: color-mix(in oklab, var(--color-danger) 90%, black);
+  --color-info-hover: color-mix(in oklab, var(--color-info) 90%, black);
 }

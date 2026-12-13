@@ -1,0 +1,121 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Button > should render the confirm variant 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 bg-confirm text-confirm-foreground enabled:hover:bg-confirm-hover h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render the danger variant 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 bg-danger text-danger-foreground enabled:hover:bg-danger-hover h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render the ghost variant 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 enabled:hover:bg-muted h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render the info variant 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 bg-info text-info-foreground enabled:hover:bg-info-hover h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render the lg size 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 bg-primary text-primary-foreground enabled:hover:bg-primary-hover h-12 px-6 text-lg"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render the md size 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 bg-primary text-primary-foreground enabled:hover:bg-primary-hover h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render the primary variant 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 bg-primary text-primary-foreground enabled:hover:bg-primary-hover h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render the secondary variant 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 bg-secondary text-secondary-foreground enabled:hover:bg-secondary/80 h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render the sm size 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 bg-primary text-primary-foreground enabled:hover:bg-primary-hover h-8 px-3 text-sm"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render the unstyled variant 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render the warning variant 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 bg-warning text-warning-foreground enabled:hover:bg-warning-hover h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button contract > should merge className with its own classes 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 bg-primary text-primary-foreground enabled:hover:bg-primary-hover h-10 px-4 custom"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
