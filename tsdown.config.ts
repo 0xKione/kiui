@@ -3,7 +3,8 @@ import { defineConfig } from 'tsdown';
 // Entry names are the dist paths, so dist/ matches exports exactly
 export default defineConfig({
   entry: {
-    // ...one line per component, added as components land
+    // One line per component, added as components land
+    'button/index': 'src/base/button/index.ts',
     'base/index': 'src/base/index.ts',
     'compositions/index': 'src/compositions/index.ts',
     'forms/index': 'src/forms/index.ts',

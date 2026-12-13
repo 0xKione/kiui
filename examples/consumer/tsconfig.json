@@ -1,0 +1,5 @@
+{
+  "extends": ["kiui/tsconfig.json"],
+  "compilerOptions": { "jsx": "react-jsx", "strict": true, "moduleResolution": "bundler" },
+  "include": ["src"]
+}
