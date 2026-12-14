@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ButtonGroup > should render the column direction 1`] = `
+<div
+  class="flex flex-col gap-2 items-stretch p-0 flex-wrap"
+  data-testid="x"
+  role="group"
+/>
+`;
+
+exports[`ButtonGroup > should render the row direction 1`] = `
+<div
+  class="flex flex-row gap-2 items-center p-0 flex-wrap"
+  data-testid="x"
+  role="group"
+/>
+`;
+
+exports[`ButtonGroup contract > should merge className with its own classes 1`] = `
+<div
+  class="flex flex-row gap-2 items-center p-0 flex-wrap custom"
+  data-testid="x"
+  role="group"
+/>
+`;

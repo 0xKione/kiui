@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Fragment } from 'react';
+import { Stack } from '../../stack';
 import { Button, type ButtonColor, type ButtonSize, type ButtonVariant } from '../Button';
 
 // Listed explicitly so the controls don't depend on docgen reading the union through VariantProps
@@ -84,4 +85,22 @@ export const Disabled: Story = { args: { disabled: true } };
 export const CustomColors: Story = {
   name: 'Custom colors',
   args: { className: 'bg-confirm hover:bg-confirm-hover disabled:hover:bg-confirm' },
+};
+
+// className positions it: the button itself, or the label inside a stretched one
+export const Positioning: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="grid w-80 gap-6">
+      <Stack gap="sm" className="border border-border">
+        <Button>Save (no className)</Button>
+        <Button className="self-start">self-start</Button>
+        <Button className="justify-start text-start">justify-start text-start</Button>
+      </Stack>
+      <Stack direction="row" align="center" className="border border-border">
+        <Button>Save</Button>
+        <Button className="ms-auto">ms-auto</Button>
+      </Stack>
+    </div>
+  ),
 };
