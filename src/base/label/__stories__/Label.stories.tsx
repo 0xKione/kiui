@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Label, type LabelSize } from '../Label';
 
-const sizes: LabelSize[] = ['sm', 'md'];
+const sizes: LabelSize[] = ['caption', 'body', 'subtitle', 'title', 'headline', 'display'];
 
 const meta = {
   title: 'Base/Label',
@@ -17,7 +17,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  args: { size: 'md', required: false },
+  args: { size: 'body', required: false },
   argTypes: { children: { control: 'text' } },
 };
 

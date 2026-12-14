@@ -19,6 +19,7 @@ Work on `phase-2-base-components`, off `main`. Save this plan there as `docs/pha
 | **No Heading: Text covers it** | Your call. Text gets six named sizes: `caption`, `body`, `subtitle`, `title`, and two I filled in for the large end, `headline` and `display`. |
 | **Text takes an optional `level` (1–6)** and then renders `h1`–`h6` | Size is only looks. Without a real heading element, screen readers can't navigate by headings. Levels 4 to 6 default to `semibold`, so they stand out from body text and level 4 doesn't look lighter than level 5. It can't be left to `asChild`, because Phase 3's Card needs a heading and compositions can't use raw HTML. |
 | **Text renders `<p>` by default; `asChild` gives a `<span>`** | `<Text asChild><span>…</span></Text>`. The spec allows only `asChild` for swapping elements, so there's no `as` prop. |
+| **Label uses Text's sizes** | One set of names for all text, so `caption` is the same size in both. `sm`, `md` and `lg` are for Button and Icon. |
 | **Label's required marker is CSS `::after`** | The spec allows no extra DOM. It's hidden from screen readers; the input's own `required` announces it. |
 | **Icon wraps react-icons** and takes `type` or `icon` | Added after the first five were built. `type` names one of 24 built-in Lucide icons; `icon` takes any other react-icons icon. It's a regular dependency, about 85 MB installed, but only the icons used reach an app's bundle. |
 | **Icon's `color` starts as `default`, which adds no class** | The icon then inherits from the Button, Link or Text around it. A color passed explicitly still wins there. |
@@ -75,7 +76,7 @@ Each one follows `src/base/button/`: `<Name>.tsx`, `index.ts`, `__tests__/<Name>
 |---|---|---|
 | **Link** | `a`, `asChild` | `variant`: **`inline`**, `standalone`, or any `ButtonVariant`. `color` and `size`: as Button, button variants only |
 | **Text** | `p`, `h1`–`h6` with `level`, or `asChild` | `size`: `caption`, **`body`**, `subtitle`, `title`, `headline`, `display`. `color`: **`default`**, `primary`, `secondary`, `tertiary`, `brand`, `link`, `confirm`, `warning`, `danger`. `weight`: `normal`, `medium`, `semibold`, `bold` (default comes from the size) |
-| **Label** | `label` | `size`: `sm`, **`md`**. `required`: boolean, adds the marker |
+| **Label** | `label` | `size`: the same list as Text, default **`body`**. `required`: boolean, adds the marker |
 | **Box** | `div` | `padding`: **`none`**, `sm`, `md`, `lg` (`p-0`, `p-2`, `p-4`, `p-6`) |
 | **Stack** | `div` (flex) | `direction`: **`column`**, `row`. `gap`: `none`, `xs`, `sm`, **`md`**, `lg` (`gap-0`, `1`, `2`, `4`, `6`). `align`: `start`, `center`, `end`, **`stretch`**, `baseline`. `padding`: as Box |
 | **Icon** | `svg` | `type` (built-in) or `icon` (from react-icons), one of the two. `color`: the same list as Text. `size`: `sm`, `md`, `lg` (16, 20, 24px); without it, `1em` |
@@ -113,9 +114,9 @@ Each one follows `src/base/button/`: `<Name>.tsx`, `index.ts`, `__tests__/<Name>
 - `warning` (2.15:1) and `tertiary` (2.6:1) are too light on white for body text.
 - Exports `textVariants`, `TextVariants`, `TextSize`, `TextColor`, `TextWeight` and `TextLevel`. Phase 3's ClickableText uses the first two.
 
-**Label**: the base class is `font-medium`. `sm` is `text-sm` and `md` is `text-base`. `required` adds `required-marker`.
+**Label**: `size` comes from `textVariants`, so Label and Text share one scale. Every size is `font-medium`. `required` adds `required-marker`.
 
-**Icon**: the built-in icons are in `icons.ts`.
+**Icon**: the built-in icons are in `Icon.tsx`, next to the component.
 - `inline-block`, because Tailwind's reset makes every `svg` a block. `align-text-bottom` lines it up with the text beside it.
 - It's `aria-hidden` unless it has an `aria-label`, `aria-labelledby` or `title`. Then it's `role="img"`.
 - `warning` is 2.15:1 on white, below the 3:1 guideline for icons, so pair it with text.

@@ -4,8 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { Button } from '../../button';
-import { Icon, type IconColor, type IconSize, type IconType } from '../Icon';
-import { icons } from '../icons';
+import { Icon, icons, type IconColor, type IconSize, type IconType } from '../Icon';
 
 const types = Object.keys(icons) as IconType[];
 const colors: IconColor[] = ['default', 'primary', 'secondary', 'tertiary', 'brand', 'link', 'confirm', 'warning', 'danger'];

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { Label, type LabelSize } from '../Label';
 
-const sizes: LabelSize[] = ['sm', 'md'];
+const sizes: LabelSize[] = ['caption', 'body', 'subtitle', 'title', 'headline', 'display'];
 
 itHonorsTheBaseContract('Label', Label, 'label', { children: 'Email' });
 

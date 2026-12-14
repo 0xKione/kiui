@@ -1,8 +1,41 @@
 // src/base/icon/Icon.tsx: a react-icons icon with KiUI's colors and sizes
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { IconType as ReactIcon } from 'react-icons';
+import {
+  LuArrowLeft, LuArrowRight, LuCheck, LuChevronDown, LuChevronLeft, LuChevronRight, LuChevronUp, LuCircleAlert,
+  LuCircleCheck, LuCopy, LuEllipsis, LuExternalLink, LuInfo, LuLoaderCircle, LuMenu, LuMinus, LuPencil, LuPlus,
+  LuSearch, LuSettings, LuTrash2, LuTriangleAlert, LuUser, LuX,
+} from 'react-icons/lu';
 import { cn, dataIds, type BaseProps } from '../../core';
-import { icons } from './icons';
+
+// The built-in icons, all from Lucide so they share one look.
+// index.ts leaves this map out, so it isn't part of the public API
+export const icons = {
+  check: LuCheck,
+  close: LuX,
+  plus: LuPlus,
+  minus: LuMinus,
+  search: LuSearch,
+  menu: LuMenu,
+  more: LuEllipsis,
+  'chevron-up': LuChevronUp,
+  'chevron-down': LuChevronDown,
+  'chevron-left': LuChevronLeft,
+  'chevron-right': LuChevronRight,
+  'arrow-left': LuArrowLeft,
+  'arrow-right': LuArrowRight,
+  'external-link': LuExternalLink,
+  info: LuInfo,
+  success: LuCircleCheck,
+  warning: LuTriangleAlert,
+  error: LuCircleAlert,
+  edit: LuPencil,
+  trash: LuTrash2,
+  copy: LuCopy,
+  settings: LuSettings,
+  user: LuUser,
+  loader: LuLoaderCircle,
+};
 
 // inline-block, because Tailwind's reset makes every svg a block, which would break a line of text
 export const iconVariants = cva('inline-block shrink-0 align-text-bottom', {

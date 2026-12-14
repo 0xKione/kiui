@@ -3,8 +3,7 @@ import { LuHeart, LuRocket, LuStar } from 'react-icons/lu';
 import { Button, type ButtonVariant } from '../../button';
 import { Link } from '../../link';
 import { Text, type TextSize } from '../../text';
-import { Icon, type IconColor, type IconSize, type IconType } from '../Icon';
-import { icons } from '../icons';
+import { Icon, icons, type IconColor, type IconSize, type IconType } from '../Icon';
 
 const types = Object.keys(icons) as IconType[];
 const colors: IconColor[] = ['default', 'primary', 'secondary', 'tertiary', 'brand', 'link', 'confirm', 'warning', 'danger'];
