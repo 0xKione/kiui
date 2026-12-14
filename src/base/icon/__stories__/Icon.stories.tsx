@@ -101,7 +101,7 @@ export const IconOnlyButton: Story = {
   name: 'Icon-only button',
   parameters: { controls: { disable: true } },
   render: () => (
-    <Button variant="ghost" color="primary" aria-label="Close">
+    <Button variant="ghost" color="primary" size="md" aria-label="Close">
       <Icon type="close" />
     </Button>
   ),

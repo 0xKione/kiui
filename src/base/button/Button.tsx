@@ -13,7 +13,7 @@ export const buttonVariants = cva(
         solid: 'bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone',
         // Only a 5% tint on hover: a stronger one drops the text's contrast too far below 4.5:1
         outline: 'border border-current text-tone hover:bg-tone/5 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent',
-        ghost: 'text-tone hover:bg-tone/5 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent',
+        ghost: 'text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone',
         unstyled: '', // never uses the color
       },
       // Each tone-* utility in theme.css sets the variables behind bg-tone and text-tone
@@ -28,7 +28,9 @@ export const buttonVariants = cva(
       },
       size: { sm: 'h-8 px-3 text-sm', md: 'h-10 px-4', lg: 'h-12 px-6 text-lg' },
     },
-    defaultVariants: { variant: 'solid', color: 'brand', size: 'md' },
+    // With no size, solid and outline are md. ghost and unstyled have no height or padding
+    compoundVariants: [{ variant: ['solid', 'outline'], size: undefined, class: 'h-10 px-4' }],
+    defaultVariants: { variant: 'solid', color: 'brand' },
   },
 );
 

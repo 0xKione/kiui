@@ -10,6 +10,7 @@ The spec is the **KiUI component library** Claude Doc (claude.ai artifact `4oa7t
 | `pnpm build` | tsdown → `dist/`, one `index.js` + `index.d.ts` per export path, plus `theme.css` |
 | `pnpm lint` | Oxlint, including KiUI's own rules |
 | `pnpm test` | Vitest (jsdom) |
+| `pnpm test:update` | Vitest, rewriting snapshots to match. Add a name to limit it: `pnpm test:update Tag.test` |
 | `pnpm typecheck` | `tsc --noEmit` on TypeScript 7 |
 | `pnpm check:publint`, `pnpm check:types`, `pnpm check:size` | Package checks; run them after `pnpm build` |
 | `pnpm storybook` | Storybook on port 6006 |

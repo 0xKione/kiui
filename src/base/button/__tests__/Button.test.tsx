@@ -54,6 +54,17 @@ describe('Button', () => {
     expect(await screen.findByTestId('x')).toMatchSnapshot();
   });
 
+  it('should let a caller position its label', async () => {
+    render(<Button className="justify-start text-start" testId="x">Save</Button>);
+    expect(await screen.findByTestId('x')).toMatchSnapshot();
+  });
+
+  // They have no default size, so this is the only way they get a height and padding
+  it.each(['ghost', 'unstyled'] as const)('should use the size passed to the %s variant', async (variant) => {
+    render(<Button variant={variant} size="md" testId="x">Save</Button>);
+    expect(await screen.findByTestId('x')).toMatchSnapshot();
+  });
+
   it('should reject href', async () => {
     // @ts-expect-error: navigation belongs to Link
     render(<Button href="/pricing">Save</Button>);
