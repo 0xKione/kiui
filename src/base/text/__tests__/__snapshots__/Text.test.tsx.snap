@@ -1,0 +1,257 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Text > should let size and weight override the defaults of a level 1`] = `
+<h6
+  class="text-2xl tracking-tight font-normal"
+>
+  Billing
+</h6>
+`;
+
+exports[`Text > should let the bold weight replace the weight of its size 1`] = `
+<p
+  class="text-2xl tracking-tight font-bold"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should let the medium weight replace the weight of its size 1`] = `
+<p
+  class="text-2xl tracking-tight font-medium"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should let the normal weight replace the weight of its size 1`] = `
+<p
+  class="text-2xl tracking-tight font-normal"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should let the semibold weight replace the weight of its size 1`] = `
+<p
+  class="text-2xl tracking-tight font-semibold"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render a level 1 heading at its default size 1`] = `
+<h1
+  class="text-4xl font-bold tracking-tight"
+>
+  Billing
+</h1>
+`;
+
+exports[`Text > should render a level 2 heading at its default size 1`] = `
+<h2
+  class="text-3xl font-semibold tracking-tight"
+>
+  Billing
+</h2>
+`;
+
+exports[`Text > should render a level 3 heading at its default size 1`] = `
+<h3
+  class="text-2xl font-semibold tracking-tight"
+>
+  Billing
+</h3>
+`;
+
+exports[`Text > should render a level 4 heading at its default size 1`] = `
+<h4
+  class="text-lg font-semibold"
+>
+  Billing
+</h4>
+`;
+
+exports[`Text > should render a level 5 heading at its default size 1`] = `
+<h5
+  class="text-base font-semibold"
+>
+  Billing
+</h5>
+`;
+
+exports[`Text > should render a level 6 heading at its default size 1`] = `
+<h6
+  class="text-sm font-semibold"
+>
+  Billing
+</h6>
+`;
+
+exports[`Text > should render the body size 1`] = `
+<p
+  class="text-base font-normal"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the brand color 1`] = `
+<p
+  class="text-base font-normal text-brand"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the caption size 1`] = `
+<p
+  class="text-sm font-normal"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the child element with its classes, IDs and ref when asChild is set 1`] = `
+<span
+  class="text-sm font-normal"
+  data-testid="x"
+  data-track-id="a.b"
+>
+  Copy
+</span>
+`;
+
+exports[`Text > should render the confirm color 1`] = `
+<p
+  class="text-base font-normal text-confirm"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the danger color 1`] = `
+<p
+  class="text-base font-normal text-danger"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the default color 1`] = `
+<p
+  class="text-base font-normal"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the display size 1`] = `
+<p
+  class="text-4xl font-bold tracking-tight"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the headline size 1`] = `
+<p
+  class="text-3xl font-semibold tracking-tight"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the link color 1`] = `
+<p
+  class="text-base font-normal text-link"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the primary color 1`] = `
+<p
+  class="text-base font-normal text-primary"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the secondary color 1`] = `
+<p
+  class="text-base font-normal text-secondary"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the subtitle size 1`] = `
+<p
+  class="text-lg font-medium"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the tertiary color 1`] = `
+<p
+  class="text-base font-normal text-tertiary"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the title size 1`] = `
+<p
+  class="text-2xl font-semibold tracking-tight"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the warning color 1`] = `
+<p
+  class="text-base font-normal text-warning"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text contract > should merge className with its own classes 1`] = `
+<p
+  class="text-base font-normal custom"
+  data-testid="x"
+  role="note"
+>
+  Copy
+</p>
+`;
+
+exports[`Text with a level contract > should merge className with its own classes 1`] = `
+<h2
+  class="text-3xl font-semibold tracking-tight custom"
+  data-testid="x"
+>
+  Billing
+</h2>
+`;

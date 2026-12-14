@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Box > should render the lg padding 1`] = `
+<div
+  class="p-6"
+  data-testid="x"
+/>
+`;
+
+exports[`Box > should render the md padding 1`] = `
+<div
+  class="p-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Box > should render the none padding 1`] = `
+<div
+  class="p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Box > should render the sm padding 1`] = `
+<div
+  class="p-2"
+  data-testid="x"
+/>
+`;
+
+exports[`Box contract > should merge className with its own classes 1`] = `
+<div
+  class="p-0 custom"
+  data-testid="x"
+  role="group"
+/>
+`;

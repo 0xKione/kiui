@@ -3,9 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
-import { Button, type ButtonSize, type ButtonVariant } from '../Button';
+import { Button, type ButtonColor, type ButtonSize, type ButtonVariant } from '../Button';
 
-const variants: ButtonVariant[] = ['primary', 'secondary', 'ghost', 'danger', 'confirm', 'warning', 'info', 'unstyled'];
+const shapes: ButtonVariant[] = ['solid', 'outline', 'ghost']; // the ones color applies to
+const colors: ButtonColor[] = ['brand', 'primary', 'secondary', 'tertiary', 'confirm', 'warning', 'danger'];
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 
 itHonorsTheBaseContract('Button', Button, 'button', { children: 'Save' });
@@ -27,15 +28,38 @@ describe('Button', () => {
     expect(screen.queryByTestId('from-prop')).toBeNull();
   });
 
-  // Variant and size classes don't depend on each other (no compoundVariants), so each is covered on its own
-  it.each(variants)('should render the %s variant', async (variant) => {
-    render(<Button variant={variant} testId="x">Save</Button>);
+  // Variant and color combine, so every pair is covered. Size doesn't depend on either
+  describe.each(shapes)('%s', (variant) => {
+    it.each(colors)('should render in %s', async (color) => {
+      render(<Button variant={variant} color={color} testId="x">Save</Button>);
+      expect(await screen.findByTestId('x')).toMatchSnapshot();
+    });
+  });
+
+  it('should add no colors when unstyled', async () => {
+    render(<Button variant="unstyled" color="danger" testId="x">Save</Button>);
+    expect(await screen.findByTestId('x')).toMatchSnapshot();
+  });
+
+  it('should be solid brand by default', async () => {
+    render(<Button testId="x">Save</Button>);
     expect(await screen.findByTestId('x')).toMatchSnapshot();
   });
 
   it.each(sizes)('should render the %s size', async (size) => {
     render(<Button size={size} testId="x">Save</Button>);
     expect(await screen.findByTestId('x')).toMatchSnapshot();
+  });
+
+  it("should let a caller's hover class replace its own", async () => {
+    render(<Button className="bg-promo hover:bg-promo/90" testId="x">Save</Button>);
+    expect(await screen.findByTestId('x')).toMatchSnapshot();
+  });
+
+  it('should reject href', async () => {
+    // @ts-expect-error: navigation belongs to Link
+    render(<Button href="/pricing">Save</Button>);
+    expect(await screen.findByRole('button', { name: 'Save' })).toBeInTheDocument();
   });
 
   it('should have no axe violations when disabled', async () => {

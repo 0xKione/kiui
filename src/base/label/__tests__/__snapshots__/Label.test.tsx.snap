@@ -1,0 +1,46 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Label > should render the md size 1`] = `
+<label
+  class="font-medium text-base"
+  data-testid="x"
+>
+  Email
+</label>
+`;
+
+exports[`Label > should render the sm size 1`] = `
+<label
+  class="font-medium text-sm"
+  data-testid="x"
+>
+  Email
+</label>
+`;
+
+exports[`Label > should render with required set to false 1`] = `
+<label
+  class="font-medium text-base"
+  data-testid="x"
+>
+  Email
+</label>
+`;
+
+exports[`Label > should render with required set to true 1`] = `
+<label
+  class="font-medium text-base required-marker"
+  data-testid="x"
+>
+  Email
+</label>
+`;
+
+exports[`Label contract > should merge className with its own classes 1`] = `
+<label
+  class="font-medium text-base custom"
+  data-testid="x"
+>
+  Email
+</label>
+`;

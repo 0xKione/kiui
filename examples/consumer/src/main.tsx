@@ -1,17 +1,54 @@
 // Imports KiUI the way an app does. check:consumer typechecks and builds this against the packed tarball
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, type ButtonVariant } from '@kiui/button';
-import { Button as GroupButton } from '@kiui/base';
+import { Box, type BoxPadding } from '@kiui/box';
+import { Button, type ButtonColor, type ButtonVariant } from '@kiui/button';
+import { Icon, type IconColor, type IconType } from '@kiui/icon';
+import { Label, type LabelSize } from '@kiui/label';
+import { Link, type LinkVariant } from '@kiui/link';
+import { Stack, type StackGap } from '@kiui/stack';
+import { Text, type TextSize } from '@kiui/text';
+import {
+  Box as GroupBox,
+  Button as GroupButton,
+  Icon as GroupIcon,
+  Label as GroupLabel,
+  Link as GroupLink,
+  Stack as GroupStack,
+  Text as GroupText,
+} from '@kiui/base';
 import './index.css';
 
-const variant: ButtonVariant = 'primary';
+const variant: ButtonVariant = 'solid';
+const buttonColor: ButtonColor = 'brand';
+const linkVariant: LinkVariant = 'standalone';
+const textSize: TextSize = 'caption';
+const labelSize: LabelSize = 'sm';
+const padding: BoxPadding = 'md';
+const gap: StackGap = 'sm';
+const iconType: IconType = 'check';
+const iconColor: IconColor = 'confirm';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Button variant={variant} testId="btn-primary" trackingId="consumer.button.primary">
+    <Button variant={variant} color={buttonColor} testId="btn-brand" trackingId="consumer.button.brand">
       Save
     </Button>
-    <GroupButton variant="secondary">Cancel</GroupButton>
+    <Link href="/pricing" variant={linkVariant}>Pricing</Link>
+    <Text level={1}>KiUI consumer check</Text>
+    <Text size={textSize}>Per-component imports</Text>
+    <Label htmlFor="email" size={labelSize} required>Email</Label>
+    <Box padding={padding}>Box</Box>
+    <Stack gap={gap}>Stack</Stack>
+    <Icon type={iconType} color={iconColor} />
+
+    <GroupStack direction="row">
+      <GroupButton variant="outline" color="primary">Cancel</GroupButton>
+      <GroupLink href="/" variant="ghost">Home</GroupLink>
+      <GroupText>Group imports</GroupText>
+      <GroupLabel>Label</GroupLabel>
+      <GroupBox>Box</GroupBox>
+      <GroupIcon type="info" />
+    </GroupStack>
   </StrictMode>,
 );

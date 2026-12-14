@@ -5,6 +5,12 @@ export default defineConfig({
   entry: {
     // One line per component, added as components land
     'button/index': 'src/base/button/index.ts',
+    'link/index': 'src/base/link/index.ts',
+    'text/index': 'src/base/text/index.ts',
+    'label/index': 'src/base/label/index.ts',
+    'box/index': 'src/base/box/index.ts',
+    'stack/index': 'src/base/stack/index.ts',
+    'icon/index': 'src/base/icon/index.ts',
     'base/index': 'src/base/index.ts',
     'compositions/index': 'src/compositions/index.ts',
     'forms/index': 'src/forms/index.ts',
