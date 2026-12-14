@@ -6,7 +6,10 @@ import {
   ClickableText, type ClickableTextColor, type ClickableTextSize, type ClickableTextWeight,
 } from '../ClickableText';
 
-const colors: ClickableTextColor[] = ['brand', 'primary', 'secondary', 'tertiary', 'confirm', 'warning', 'danger'];
+const colors: ClickableTextColor[] = [
+  'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'primary', 'secondary', 'tertiary',
+  'confirm', 'warning', 'danger',
+];
 const sizes: ClickableTextSize[] = ['caption', 'body', 'subtitle', 'title', 'headline', 'display'];
 const weights: ClickableTextWeight[] = ['normal', 'medium', 'semibold', 'bold'];
 
@@ -26,7 +29,7 @@ type Story = StoryObj<typeof meta>;
 
 // size starts unset, so the text inherits
 export const Playground: Story = {
-  args: { color: 'brand', weight: 'medium', disabled: false },
+  args: { color: 'brand-primary', weight: 'medium', disabled: false },
   argTypes: {
     disabled: { control: 'boolean' },
     children: { control: 'text' },

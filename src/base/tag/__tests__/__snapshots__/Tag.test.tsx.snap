@@ -1,17 +1,44 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Tag > should be brand and md by default 1`] = `
+exports[`Tag > should be brand-primary and md by default 1`] = `
 <span
-  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand px-3 py-1.5"
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand-primary px-3 py-1.5"
   data-testid="x"
 >
   React
 </span>
 `;
 
-exports[`Tag > should render in brand 1`] = `
+exports[`Tag > should render in brand-accent 1`] = `
 <span
-  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand px-3 py-1.5"
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand-accent px-3 py-1.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag > should render in brand-primary 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand-primary px-3 py-1.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag > should render in brand-secondary 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand-secondary px-3 py-1.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag > should render in brand-tertiary 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand-tertiary px-3 py-1.5"
   data-testid="x"
 >
   React
@@ -74,7 +101,7 @@ exports[`Tag > should render in warning 1`] = `
 
 exports[`Tag > should render the md size 1`] = `
 <span
-  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand px-3 py-1.5"
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand-primary px-3 py-1.5"
   data-testid="x"
 >
   React
@@ -83,7 +110,7 @@ exports[`Tag > should render the md size 1`] = `
 
 exports[`Tag > should render the sm size 1`] = `
 <span
-  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand px-2 py-0.5"
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand-primary px-2 py-0.5"
   data-testid="x"
 >
   React
@@ -92,7 +119,7 @@ exports[`Tag > should render the sm size 1`] = `
 
 exports[`Tag contract > should merge className with its own classes 1`] = `
 <span
-  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand px-3 py-1.5 custom"
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand-primary px-3 py-1.5 custom"
   data-testid="x"
   role="note"
 >

@@ -5,7 +5,10 @@ import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { Text, type TextLevel, type TextSize, type TextColor, type TextWeight } from '../Text';
 
 const sizes: TextSize[] = ['caption', 'body', 'subtitle', 'title', 'headline', 'display'];
-const colors: TextColor[] = ['default', 'primary', 'secondary', 'tertiary', 'brand', 'link', 'confirm', 'warning', 'danger'];
+const colors: TextColor[] = [
+  'default', 'primary', 'secondary', 'tertiary', 'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'link',
+  'confirm', 'warning', 'danger',
+];
 const weights: TextWeight[] = ['normal', 'medium', 'semibold', 'bold'];
 const levels: TextLevel[] = [1, 2, 3, 4, 5, 6];
 

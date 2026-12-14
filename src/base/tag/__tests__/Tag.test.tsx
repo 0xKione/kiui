@@ -5,13 +5,16 @@ import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { Icon } from '../../icon';
 import { Tag, type TagColor, type TagSize } from '../Tag';
 
-const colors: TagColor[] = ['brand', 'primary', 'secondary', 'tertiary', 'confirm', 'warning', 'danger'];
+const colors: TagColor[] = [
+  'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'primary', 'secondary', 'tertiary',
+  'confirm', 'warning', 'danger',
+];
 const sizes: TagSize[] = ['sm', 'md'];
 
 itHonorsTheBaseContract('Tag', Tag, 'span', { role: 'note', children: 'React' });
 
 describe('Tag', () => {
-  it('should be brand and md by default', async () => {
+  it('should be brand-primary and md by default', async () => {
     render(<Tag testId="x">React</Tag>);
     expect(await screen.findByTestId('x')).toMatchSnapshot();
   });

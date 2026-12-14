@@ -3,7 +3,10 @@ import { Link, type LinkColor, type LinkSize, type LinkVariant } from '../Link';
 
 const textVariants: LinkVariant[] = ['inline', 'standalone'];
 const buttonVariants: LinkVariant[] = ['solid', 'outline', 'ghost', 'unstyled'];
-const colors: LinkColor[] = ['brand', 'primary', 'secondary', 'tertiary', 'confirm', 'warning', 'danger'];
+const colors: LinkColor[] = [
+  'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'primary', 'secondary', 'tertiary',
+  'confirm', 'warning', 'danger',
+];
 const sizes: LinkSize[] = ['sm', 'md', 'lg'];
 
 const meta = {
@@ -24,11 +27,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  args: { variant: 'inline', color: 'brand', size: 'md', 'aria-disabled': false },
+  args: { variant: 'inline', color: 'brand-primary', size: 'md', 'aria-disabled': false },
   argTypes: { children: { control: 'text' } },
 };
 
-// One row per variant: enabled, then disabled, so hover and cursor can be checked side by side
+// One row per variant: enabled, then disabled, so hover can be checked side by side. A disabled one ignores the pointer
 export const AllVariants: Story = {
   name: 'All variants',
   parameters: { controls: { disable: true } },

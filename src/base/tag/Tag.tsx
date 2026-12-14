@@ -9,7 +9,10 @@ export const tagVariants = cva(
     variants: {
       // The same tone-* utilities as Button. The border, fill and text all follow the one color
       color: {
-        brand: 'tone-brand',
+        'brand-primary': 'tone-brand-primary',
+        'brand-secondary': 'tone-brand-secondary',
+        'brand-tertiary': 'tone-brand-tertiary',
+        'brand-accent': 'tone-brand-accent',
         primary: 'tone-primary',
         secondary: 'tone-secondary',
         tertiary: 'tone-tertiary',
@@ -19,7 +22,7 @@ export const tagVariants = cva(
       },
       size: { sm: 'px-2 py-0.5', md: 'px-3 py-1.5' },
     },
-    defaultVariants: { color: 'brand', size: 'md' },
+    defaultVariants: { color: 'brand-primary', size: 'md' },
   },
 );
 

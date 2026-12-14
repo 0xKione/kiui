@@ -2,7 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Icon } from '../../icon';
 import { Tag, type TagColor, type TagSize } from '../Tag';
 
-const colors: TagColor[] = ['brand', 'primary', 'secondary', 'tertiary', 'confirm', 'warning', 'danger'];
+const colors: TagColor[] = [
+  'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'primary', 'secondary', 'tertiary',
+  'confirm', 'warning', 'danger',
+];
 const sizes: TagSize[] = ['sm', 'md'];
 
 const meta = {
@@ -19,7 +22,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  args: { color: 'brand', size: 'md' },
+  args: { color: 'brand-primary', size: 'md' },
   argTypes: { children: { control: 'text' } },
 };
 
@@ -57,7 +60,7 @@ export const CustomBrand: Story = {
   render: () => (
     <div
       className="flex gap-2 bg-background p-6"
-      style={{ '--color-brand': '#a78bfa', '--color-background': '#1f2227' } as React.CSSProperties}
+      style={{ '--color-brand-primary': '#a78bfa', '--color-background': '#1f2227' } as React.CSSProperties}
     >
       <Tag>React</Tag>
       <Tag>TypeScript</Tag>

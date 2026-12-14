@@ -1,8 +1,8 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ClickableText > should be brand, medium weight and inherit its size by default 1`] = `
+exports[`ClickableText > should be brand-primary, medium weight and inherit its size by default 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -12,7 +12,7 @@ exports[`ClickableText > should be brand, medium weight and inherit its size by 
 
 exports[`ClickableText > should let a caller position its label 1`] = `
 <button
-  class="inline-flex items-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline justify-start text-start"
+  class="inline-flex items-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary font-medium underline-offset-4 hover:underline justify-start text-start"
   data-testid="x"
   type="button"
 >
@@ -20,9 +20,39 @@ exports[`ClickableText > should let a caller position its label 1`] = `
 </button>
 `;
 
-exports[`ClickableText > should render in brand 1`] = `
+exports[`ClickableText > should render in brand-accent 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-accent font-medium underline-offset-4 hover:underline"
+  data-testid="x"
+  type="button"
+>
+  Resend
+</button>
+`;
+
+exports[`ClickableText > should render in brand-primary 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary font-medium underline-offset-4 hover:underline"
+  data-testid="x"
+  type="button"
+>
+  Resend
+</button>
+`;
+
+exports[`ClickableText > should render in brand-secondary 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-secondary font-medium underline-offset-4 hover:underline"
+  data-testid="x"
+  type="button"
+>
+  Resend
+</button>
+`;
+
+exports[`ClickableText > should render in brand-tertiary 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-tertiary font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -32,7 +62,7 @@ exports[`ClickableText > should render in brand 1`] = `
 
 exports[`ClickableText > should render in confirm 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-confirm font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-confirm font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -42,7 +72,7 @@ exports[`ClickableText > should render in confirm 1`] = `
 
 exports[`ClickableText > should render in danger 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-danger font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-danger font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -52,7 +82,7 @@ exports[`ClickableText > should render in danger 1`] = `
 
 exports[`ClickableText > should render in primary 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-primary font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-primary font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -62,7 +92,7 @@ exports[`ClickableText > should render in primary 1`] = `
 
 exports[`ClickableText > should render in secondary 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-secondary font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-secondary font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -72,7 +102,7 @@ exports[`ClickableText > should render in secondary 1`] = `
 
 exports[`ClickableText > should render in tertiary 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-tertiary font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-tertiary font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -82,7 +112,7 @@ exports[`ClickableText > should render in tertiary 1`] = `
 
 exports[`ClickableText > should render in warning 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-warning font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-warning font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -92,7 +122,7 @@ exports[`ClickableText > should render in warning 1`] = `
 
 exports[`ClickableText > should render the body size 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand text-base font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary text-base font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -102,7 +132,7 @@ exports[`ClickableText > should render the body size 1`] = `
 
 exports[`ClickableText > should render the bold weight 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand font-bold underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary font-bold underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -112,7 +142,7 @@ exports[`ClickableText > should render the bold weight 1`] = `
 
 exports[`ClickableText > should render the caption size 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand text-sm font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary text-sm font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -122,7 +152,7 @@ exports[`ClickableText > should render the caption size 1`] = `
 
 exports[`ClickableText > should render the display size 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand text-4xl tracking-tight font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary text-4xl tracking-tight font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -132,7 +162,7 @@ exports[`ClickableText > should render the display size 1`] = `
 
 exports[`ClickableText > should render the headline size 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand text-3xl tracking-tight font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary text-3xl tracking-tight font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -142,7 +172,7 @@ exports[`ClickableText > should render the headline size 1`] = `
 
 exports[`ClickableText > should render the medium weight 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -152,7 +182,7 @@ exports[`ClickableText > should render the medium weight 1`] = `
 
 exports[`ClickableText > should render the normal weight 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand font-normal underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary font-normal underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -162,7 +192,7 @@ exports[`ClickableText > should render the normal weight 1`] = `
 
 exports[`ClickableText > should render the semibold weight 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand font-semibold underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary font-semibold underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -172,7 +202,7 @@ exports[`ClickableText > should render the semibold weight 1`] = `
 
 exports[`ClickableText > should render the subtitle size 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand text-lg font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary text-lg font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -182,7 +212,7 @@ exports[`ClickableText > should render the subtitle size 1`] = `
 
 exports[`ClickableText > should render the title size 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand text-2xl tracking-tight font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary text-2xl tracking-tight font-medium underline-offset-4 hover:underline"
   data-testid="x"
   type="button"
 >
@@ -192,7 +222,7 @@ exports[`ClickableText > should render the title size 1`] = `
 
 exports[`ClickableText contract > should merge className with its own classes 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:text-tone-hover disabled:hover:text-tone aria-disabled:hover:text-tone tone-brand font-medium underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline custom"
+  class="inline-flex items-center justify-center gap-2 rounded-md transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary font-medium underline-offset-4 hover:underline custom"
   data-testid="x"
   type="button"
 >

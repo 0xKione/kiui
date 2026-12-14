@@ -30,7 +30,7 @@ import {
 import './index.css';
 
 const variant: ButtonVariant = 'solid';
-const buttonColor: ButtonColor = 'brand';
+const buttonColor: ButtonColor = 'brand-primary';
 const linkVariant: LinkVariant = 'standalone';
 const textSize: TextSize = 'caption';
 const labelSize: LabelSize = 'caption';

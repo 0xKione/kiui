@@ -101,9 +101,36 @@ exports[`Text > should render the body size 1`] = `
 </p>
 `;
 
-exports[`Text > should render the brand color 1`] = `
+exports[`Text > should render the brand-accent color 1`] = `
 <p
-  class="text-base font-normal text-brand"
+  class="text-base font-normal text-brand-accent"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the brand-primary color 1`] = `
+<p
+  class="text-base font-normal text-brand-primary"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the brand-secondary color 1`] = `
+<p
+  class="text-base font-normal text-brand-secondary"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the brand-tertiary color 1`] = `
+<p
+  class="text-base font-normal text-brand-tertiary"
   data-testid="x"
 >
   Copy

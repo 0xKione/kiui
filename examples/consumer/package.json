@@ -5,7 +5,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "vite build",
-    "check:css": "(grep -q '\\.bg-tone[,{]' dist/assets/*.css || (echo 'Button classes are missing from the built CSS: check @source in theme.css' >&2 && exit 1)) && (grep -Eq '\\.required-marker::?after\\{content:\"\\*\";content:\"\\*\" ?/ ?\"\"' dist/assets/*.css || (echo 'The required marker, or its empty alt text, is missing from the built CSS: check required-marker in theme.css' >&2 && exit 1))"
+    "check:css": "(grep -q '\\.bg-tone[,{]' dist/assets/*.css || (echo 'Button classes are missing from the built CSS: check @source in theme.css' >&2 && exit 1)) && (for c in primary secondary tertiary accent; do grep -q \"\\.tone-brand-$c[,{]\" dist/assets/*.css || { echo \"tone-brand-$c is missing from the built CSS: check theme.css\" >&2; exit 1; }; done) && (grep -Eq '\\.required-marker::?after\\{content:\"\\*\";content:\"\\*\" ?/ ?\"\"' dist/assets/*.css || (echo 'The required marker, or its empty alt text, is missing from the built CSS: check required-marker in theme.css' >&2 && exit 1))"
   },
   "dependencies": {
     "kiui": "file:../../.tmp/kiui.tgz",
