@@ -18,7 +18,7 @@ export default defineConfig({
     'base/index': 'src/base/index.ts',
     'compositions/index': 'src/compositions/index.ts',
     'forms/index': 'src/forms/index.ts',
-    // 'tracking/index': 'src/tracking/observe-tracking.ts', // Phase 4
+    'tracking/index': 'src/tracking/observe-tracking.ts',
     'vite/index': 'src/vite/plugin.ts',
   },
   format: ['esm'],

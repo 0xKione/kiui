@@ -12,6 +12,7 @@ import { Link, type LinkVariant } from '@kiui/link';
 import { Stack, type StackGap } from '@kiui/stack';
 import { Tag, type TagColor } from '@kiui/tag';
 import { Text, type TextSize } from '@kiui/text';
+import { observeTracking, type TrackEvent } from '@kiui/tracking';
 import {
   Box as GroupBox,
   Button as GroupButton,
@@ -42,6 +43,9 @@ const tagColor: TagColor = 'confirm';
 const clickableTextSize: ClickableTextSize = 'caption';
 const buttonGroupGap: ButtonGroupGap = 'sm';
 const cardPadding: CardPadding = 'lg';
+
+const logEvent = (event: TrackEvent) => console.log(event);
+observeTracking(document, logEvent);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
