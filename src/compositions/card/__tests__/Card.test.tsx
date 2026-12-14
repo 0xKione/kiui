@@ -4,10 +4,9 @@ import { axe } from 'vitest-axe';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { Button } from '../../../base/button';
 import { ButtonGroup } from '../../button-group';
-import { Card, type CardLevel, type CardPadding } from '../Card';
+import { Card, type CardPadding } from '../Card';
 
 const paddings: CardPadding[] = ['none', 'sm', 'md', 'lg'];
-const levels: CardLevel[] = [1, 2, 3, 4, 5, 6];
 
 itHonorsTheBaseContract('Card', Card, 'div', { role: 'group' });
 
@@ -27,14 +26,15 @@ describe('Card', () => {
     expect(container.querySelector('[data-testid]')).toBeNull();
   });
 
-  it('should render its title as a level 3 heading by default', async () => {
+  it('should render its title as a level 3 heading', async () => {
     render(<Card title="Pro" />);
-    expect(await screen.findByRole('heading', { level: 3, name: 'Pro' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 3, name: 'Pro' })).toMatchSnapshot();
   });
 
-  it.each(levels)('should render its title as a level %i heading', async (level) => {
-    render(<Card title="Pro" level={level} />);
-    expect(await screen.findByRole('heading', { level, name: 'Pro' })).toBeInTheDocument();
+  it('should reject level', async () => {
+    // @ts-expect-error: every card title is a level 3 heading
+    render(<Card title="Pro" level={2} />);
+    expect(await screen.findByRole('heading', { level: 3, name: 'Pro' })).toBeInTheDocument();
   });
 
   it('should render only the body when there is no title or description', async () => {
@@ -56,9 +56,8 @@ describe('Card', () => {
     expect(screen.queryByTestId('plan__title')).toBeNull();
   });
 
-  it('should render a 0 inside its parts', async () => {
-    render(<Card title={0} testId="plan">{0}</Card>);
-    expect(await screen.findByTestId('plan__title')).toHaveTextContent('0');
+  it('should render a 0 inside its body', async () => {
+    render(<Card testId="plan">{0}</Card>);
     expect(await screen.findByTestId('plan__body')).toHaveTextContent('0');
   });
 
@@ -88,12 +87,6 @@ describe('Card', () => {
   it.each(paddings)('should render the %s padding', async (padding) => {
     render(<Card padding={padding} testId="x" />);
     expect(await screen.findByTestId('x')).toMatchSnapshot();
-  });
-
-  // The two snapshots differ only in their element
-  it.each([2, 5] as const)('should give a level %i title the same look', async (level) => {
-    render(<Card title="Pro" level={level} />);
-    expect(await screen.findByRole('heading', { level })).toMatchSnapshot();
   });
 
   it('should have no axe violations with a title, description and buttons', async () => {

@@ -19,9 +19,9 @@ Work on `phase-3-compositions`, off `main`. This plan is committed there.
 | **The consumer positions ClickableText and Button, through `className`** | Your call. Neither gets an alignment prop, and ClickableText adds no alignment classes. `className` already wins over Button's `justify-center`, so Button needs no change for this. |
 | **ButtonGroup is a spaced row, not joined buttons** | It covers the common case, such as Cancel and Save. Joined buttons need their own corner, border and focus rules, and can come later as a new variant without breaking anything. |
 | **ButtonGroup doesn't set its buttons' size or color** | Doing that needs context inside Button, or cloning children. Each Button keeps its own props. |
-| **Card takes props (`title`, `description`), not parts (`<CardHeader>`)** | It's the spec's rule: tag the whole thing once and each part gets a derived ID. FormField will work the same way. |
+| **Card takes props (`title`, `description`), not parts (`<CardHeader>`)** | It's the spec's rule: tag the whole thing once and each part gets a derived ID. Both are optional strings (your call), because each one is only fed into Text. FormField will work the same way. |
 | **Card has no `footer` prop** | A ButtonGroup goes in `children`. A footer can be added later. |
-| **Card's title is a real heading, level 3 by default** | `level` changes only the element, never the look, so a card can fit any page outline. |
+| **Card's title is always a level 3 heading** | Your call: every card has the same heading, so there's no `level` prop. It fits cards inside a section with its own `<h2>`. A card directly under the page title skips a level. |
 | **Card uses Stack as well as Box and Text** | It needs gaps between its parts, and compositions can't use a raw `<div>`. |
 
 ## 1. Components
@@ -88,22 +88,18 @@ export const ButtonGroup = ({
 ### Card: a bordered surface with an optional heading
 ```tsx
 export type CardPadding = StackPadding;
-export type CardLevel = TextLevel;
 
 export type CardProps = Omit<StackProps, 'title' | 'direction' | 'gap' | 'align'> & {
-  /** Inline content only: it renders inside a heading */
-  title?: React.ReactNode;
-  /** Inline content only: it renders inside a paragraph */
-  description?: React.ReactNode;
-  /** The title's heading level. Changes the element, not the look */
-  level?: CardLevel;
+  /** Always a level 3 heading */
+  title?: string;
+  description?: string;
 };
 
 // Unlike a truthy check, keeps 0 and skips a list of only false or null
 const hasContent = (node: React.ReactNode) => Children.toArray(node).some((child) => child !== '');
 
 export const Card = ({
-  title, description, level = 3, padding = 'md', className, testId, trackingId, children, ...rest
+  title, description, padding = 'md', className, testId, trackingId, children, ...rest
 }: CardProps) => (
   <Stack
     padding={padding}
@@ -112,12 +108,12 @@ export const Card = ({
     trackingId={trackingId}
     {...rest}
   >
-    {(hasContent(title) || hasContent(description)) && (
+    {(title || description) && (
       <Stack gap="xs" testId={childId(testId, 'header')}>
-        {hasContent(title) && (
-          <Text level={level} size="subtitle" weight="semibold" testId={childId(testId, 'title')}>{title}</Text>
+        {title && (
+          <Text level={3} size="subtitle" weight="semibold" testId={childId(testId, 'title')}>{title}</Text>
         )}
-        {hasContent(description) && (
+        {description && (
           <Text size="caption" color="secondary" testId={childId(testId, 'description')}>{description}</Text>
         )}
       </Stack>
@@ -129,7 +125,7 @@ export const Card = ({
 - `title` replaces the HTML `title` attribute, which would show a tooltip.
 - `bg-background` and `text-primary` are set together, so text stays readable if a dark theme covers only part of the page.
 - `trackingId` goes on the card only. A tracked Button inside keeps its own.
-- `hasContent` (with `Children` from `react`) stays private to `Card.tsx`. With `children &&`, a `0` would print outside the body, and `{a && <X />}{b && <Y />}` with both false would leave an empty one.
+- `hasContent` (with `Children` from `react`) checks only `children`, since the other parts are strings. It stays private to `Card.tsx`. With `children &&`, a `0` would print outside the body, and `{a && <X />}{b && <Y />}` with both false would leave an empty one.
 
 ## 2. Wiring
 - **`src/compositions/index.ts`**: replace the placeholder comments and `export {}` with one `export *` line per component.
@@ -158,12 +154,12 @@ They follow `CLAUDE.md`: `async`, `findBy*`, `should …`, styling by snapshot o
 - **Card**
   - It should derive `plan__header`, `plan__title`, `plan__description` and `plan__body` from `testId="plan"`.
   - It should render no `data-testid` when there's no `testId`.
-  - It should render the title as a level 3 heading, and follow `level`.
+  - It should render the title as a level 3 heading (with a snapshot), and reject `level` (`@ts-expect-error`).
   - It should leave out each part whose prop is missing.
   - It should render a `0` inside `plan__body`, and leave the body out when its children are all `false` or `null`.
   - It should not set the HTML `title` attribute.
   - It should put `trackingId` on the card and not on its parts.
-  - Snapshots: each padding, and the title at two levels with the same classes.
+  - Snapshots: each padding.
   - It should have no axe violations with a title, description and ButtonGroup.
 
 ## 4. Stories
@@ -175,7 +171,6 @@ Titles are `Compositions/<Name>`. Each has a Playground with explicit `options`.
 
 ## Points to check while building
 - **Ghost on a dark background**: hover darkens the text, which lowers its contrast there. Phase 2 measured that for links (3.76:1 to 2.99:1). There's no dark theme until Phase 4, so fix the hover tokens then.
-- **Storybook controls**: `title` and `description` are `ReactNode`, so set them to `text` in `argTypes`.
 - **Long ClickableText**: a `<button>` wraps as a block, not word by word like a link. Check it in the In a sentence story. If it looks wrong, document it for short labels only, since no CSS fixes it.
 
 ## Changes from the spec

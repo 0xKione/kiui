@@ -3,10 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../../base/button';
 import { Text } from '../../../base/text';
 import { ButtonGroup } from '../../button-group';
-import { Card, type CardLevel, type CardPadding, type CardProps } from '../Card';
+import { Card, type CardPadding, type CardProps } from '../Card';
 
 const paddings: CardPadding[] = ['none', 'sm', 'md', 'lg'];
-const levels: CardLevel[] = [1, 2, 3, 4, 5, 6];
 
 const meta = {
   title: 'Compositions/Card',
@@ -16,7 +15,6 @@ const meta = {
     title: { control: 'text' },
     description: { control: 'text' },
     children: { control: 'text' },
-    level: { control: 'select', options: levels },
     padding: { control: 'select', options: paddings },
   },
   decorators: [(Story) => <div className="w-80"><Story /></div>],
@@ -25,7 +23,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = { args: { level: 3, padding: 'md' } };
+export const Playground: Story = { args: { padding: 'md' } };
 
 export const Paddings: Story = {
   parameters: { controls: { disable: true } },
