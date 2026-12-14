@@ -6,3 +6,4 @@ export * from './label';
 export * from './box';
 export * from './stack';
 export * from './icon';
+export * from './tag';

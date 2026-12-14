@@ -1,0 +1,101 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Tag > should be brand and md by default 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand px-3 py-1.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag > should render in brand 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand px-3 py-1.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag > should render in confirm 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-confirm px-3 py-1.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag > should render in danger 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-danger px-3 py-1.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag > should render in primary 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-primary px-3 py-1.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag > should render in secondary 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-secondary px-3 py-1.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag > should render in tertiary 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-tertiary px-3 py-1.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag > should render in warning 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-warning px-3 py-1.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag > should render the md size 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand px-3 py-1.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag > should render the sm size 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand px-2 py-0.5"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
+exports[`Tag contract > should merge className with its own classes 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand px-3 py-1.5 custom"
+  data-testid="x"
+  role="note"
+>
+  React
+</span>
+`;
