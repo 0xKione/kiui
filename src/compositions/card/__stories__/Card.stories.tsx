@@ -43,8 +43,8 @@ export const WithActions: Story = {
   args: {
     children: (
       <ButtonGroup aria-label="Plan actions" className="justify-end">
-        <Button variant="outline" color="primary">Cancel</Button>
-        <Button>Upgrade</Button>
+        <Button size="sm" variant="outline" color="primary">Cancel</Button>
+        <Button size="sm">Upgrade</Button>
       </ButtonGroup>
     ),
   },
