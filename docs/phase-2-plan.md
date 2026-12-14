@@ -53,14 +53,14 @@ Work on `phase-2-base-components`, off `main`. Save this plan there as `docs/pha
   ```
 
 **`src/base/button/Button.tsx`**
-- `variant` sets the shape and `color` the color, combined in `compoundVariants`. `unstyled` has no colors, so it ignores `color`.
+- `variant` sets the shape and `color` the color. Each color is a `tone-*` utility in `theme.css` that sets `--tone`, `--tone-foreground` and `--tone-hover`, and the shapes use `bg-tone`, `text-tone` and `hover:bg-tone-hover`. That replaces 14 `compoundVariants`, and a new color is one utility and one line. `unstyled` never uses the color.
 - Hover is plain `hover:`, with resets so a disabled button keeps its color:
 
-  | Variant | Look | Hover, for `brand` |
+  | Variant | Look | Hover |
   |---|---|---|
-  | **`solid`** | `bg-brand text-brand-foreground` | `hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand` |
-  | `outline` | `border border-current text-brand` | `hover:bg-brand/5 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent` |
-  | `ghost` | `text-brand` | Same as `outline` |
+  | **`solid`** | `bg-tone text-tone-foreground` | `hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone` |
+  | `outline` | `border border-current text-tone` | `hover:bg-tone/5 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent` |
+  | `ghost` | `text-tone` | Same as `outline` |
 
 - `outline` and `ghost` tint by only 5%. A 10% tint takes `danger` text from 4.83:1 to 4.14:1; 5% leaves it at 4.47:1 and `brand` at 4.83:1.
 - `outline` and `ghost` are hard to read in `warning` (2.15:1) and `tertiary` (2.6:1) on white. Use `solid` for those.
@@ -133,7 +133,7 @@ One new dependency, for Icon: `react-icons` ^5.7.0. `@radix-ui/react-slot` 1.5.3
 ## 4. Tests and stories
 Tests follow `CLAUDE.md`: `async`, `findBy*`, `should …`, styling by snapshot only.
 
-- **Button**: a snapshot of every `variant` and `color` pair.
+- **Button**: a snapshot of every `variant` and every `color`.
 - **All six**: the contract, plus one snapshot per value of each variant key.
   - Text, Box and Stack pass a `role` to the contract, per `CLAUDE.md`. Label passes only `children`: a role would replace its label semantics.
 - **Link**:

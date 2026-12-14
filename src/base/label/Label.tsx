@@ -21,12 +21,10 @@ export type LabelProps = React.ComponentProps<'label'> &
     required?: LabelRequired;
   };
 
-export function Label({ size, required, className, testId, trackingId, ...rest }: LabelProps) {
-  return (
-    <label
-      className={cn(labelVariants({ size, required }), className)}
-      {...dataIds({ testId, trackingId })}
-      {...rest}
-    />
-  );
-}
+export const Label = ({ size, required, className, testId, trackingId, ...rest }: LabelProps) => (
+  <label
+    className={cn(labelVariants({ size, required }), className)}
+    {...dataIds({ testId, trackingId })}
+    {...rest}
+  />
+);

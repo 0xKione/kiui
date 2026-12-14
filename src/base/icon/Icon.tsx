@@ -48,7 +48,7 @@ export type IconProps = Omit<React.ComponentProps<'svg'>, 'color' | 'type' | 'ch
       }
   );
 
-export function Icon({ type, icon, color, size, className, testId, trackingId, ...rest }: IconProps) {
+export const Icon = ({ type, icon, color, size, className, testId, trackingId, ...rest }: IconProps) => {
   const Comp = icon ?? icons[type];
   const isNamed = Boolean(rest['aria-label'] || rest['aria-labelledby'] || rest.title);
   return (
@@ -59,4 +59,4 @@ export function Icon({ type, icon, color, size, className, testId, trackingId, .
       {...rest}
     />
   );
-}
+};

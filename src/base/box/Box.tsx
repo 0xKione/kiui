@@ -14,6 +14,6 @@ export type BoxPadding = NonNullable<BoxVariants['padding']>;
 
 export type BoxProps = React.ComponentProps<'div'> & BoxVariants & BaseProps;
 
-export function Box({ padding, className, testId, trackingId, ...rest }: BoxProps) {
-  return <div className={cn(boxVariants({ padding }), className)} {...dataIds({ testId, trackingId })} {...rest} />;
-}
+export const Box = ({ padding, className, testId, trackingId, ...rest }: BoxProps) => (
+  <div className={cn(boxVariants({ padding }), className)} {...dataIds({ testId, trackingId })} {...rest} />
+);

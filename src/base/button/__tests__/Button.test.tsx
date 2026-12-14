@@ -5,7 +5,7 @@ import { axe } from 'vitest-axe';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { Button, type ButtonColor, type ButtonSize, type ButtonVariant } from '../Button';
 
-const shapes: ButtonVariant[] = ['solid', 'outline', 'ghost']; // the ones color applies to
+const variants: ButtonVariant[] = ['solid', 'outline', 'ghost', 'unstyled'];
 const colors: ButtonColor[] = ['brand', 'primary', 'secondary', 'tertiary', 'confirm', 'warning', 'danger'];
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 
@@ -28,16 +28,14 @@ describe('Button', () => {
     expect(screen.queryByTestId('from-prop')).toBeNull();
   });
 
-  // Variant and color combine, so every pair is covered. Size doesn't depend on either
-  describe.each(shapes)('%s', (variant) => {
-    it.each(colors)('should render in %s', async (color) => {
-      render(<Button variant={variant} color={color} testId="x">Save</Button>);
-      expect(await screen.findByTestId('x')).toMatchSnapshot();
-    });
+  // Variant, color and size classes don't depend on each other, so each is covered on its own
+  it.each(variants)('should render the %s variant', async (variant) => {
+    render(<Button variant={variant} testId="x">Save</Button>);
+    expect(await screen.findByTestId('x')).toMatchSnapshot();
   });
 
-  it('should add no colors when unstyled', async () => {
-    render(<Button variant="unstyled" color="danger" testId="x">Save</Button>);
+  it.each(colors)('should render in %s', async (color) => {
+    render(<Button color={color} testId="x">Save</Button>);
     expect(await screen.findByTestId('x')).toMatchSnapshot();
   });
 

@@ -2,7 +2,7 @@
 
 exports[`Link > should render an <a> carrying data-testid and classes when asChild wraps a router link 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-brand text-brand-foreground hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-10 px-4"
   data-testid="x"
   data-track-id="nav.pricing"
   href="/pricing"
@@ -13,7 +13,7 @@ exports[`Link > should render an <a> carrying data-testid and classes when asChi
 
 exports[`Link > should render in brand on a button variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-brand text-brand-foreground hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-10 px-4"
   data-testid="x"
   href="/pricing"
 >
@@ -23,7 +23,7 @@ exports[`Link > should render in brand on a button variant 1`] = `
 
 exports[`Link > should render in confirm on a button variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-confirm text-confirm-foreground hover:bg-confirm-hover disabled:hover:bg-confirm aria-disabled:hover:bg-confirm"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-confirm h-10 px-4"
   data-testid="x"
   href="/pricing"
 >
@@ -33,7 +33,7 @@ exports[`Link > should render in confirm on a button variant 1`] = `
 
 exports[`Link > should render in danger on a button variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-danger text-danger-foreground hover:bg-danger-hover disabled:hover:bg-danger aria-disabled:hover:bg-danger"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-danger h-10 px-4"
   data-testid="x"
   href="/pricing"
 >
@@ -43,7 +43,7 @@ exports[`Link > should render in danger on a button variant 1`] = `
 
 exports[`Link > should render in primary on a button variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-primary text-primary-foreground hover:bg-primary-hover disabled:hover:bg-primary aria-disabled:hover:bg-primary"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-primary h-10 px-4"
   data-testid="x"
   href="/pricing"
 >
@@ -53,7 +53,7 @@ exports[`Link > should render in primary on a button variant 1`] = `
 
 exports[`Link > should render in secondary on a button variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-secondary text-secondary-foreground hover:bg-secondary-hover disabled:hover:bg-secondary aria-disabled:hover:bg-secondary"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-secondary h-10 px-4"
   data-testid="x"
   href="/pricing"
 >
@@ -63,7 +63,7 @@ exports[`Link > should render in secondary on a button variant 1`] = `
 
 exports[`Link > should render in tertiary on a button variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-tertiary text-tertiary-foreground hover:bg-tertiary-hover disabled:hover:bg-tertiary aria-disabled:hover:bg-tertiary"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-tertiary h-10 px-4"
   data-testid="x"
   href="/pricing"
 >
@@ -73,7 +73,7 @@ exports[`Link > should render in tertiary on a button variant 1`] = `
 
 exports[`Link > should render in warning on a button variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-warning text-warning-foreground hover:bg-warning-hover disabled:hover:bg-warning aria-disabled:hover:bg-warning"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-warning h-10 px-4"
   data-testid="x"
   href="/pricing"
 >
@@ -83,7 +83,7 @@ exports[`Link > should render in warning on a button variant 1`] = `
 
 exports[`Link > should render the ghost variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-brand hover:bg-brand/5"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:bg-tone/5 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent tone-brand h-10 px-4"
   data-testid="x"
   href="/pricing"
 >
@@ -103,7 +103,7 @@ exports[`Link > should render the inline variant 1`] = `
 
 exports[`Link > should render the lg size on a button variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-12 px-6 text-lg bg-brand text-brand-foreground hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-12 px-6 text-lg"
   data-testid="x"
   href="/pricing"
 >
@@ -113,7 +113,7 @@ exports[`Link > should render the lg size on a button variant 1`] = `
 
 exports[`Link > should render the md size on a button variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-brand text-brand-foreground hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-10 px-4"
   data-testid="x"
   href="/pricing"
 >
@@ -123,7 +123,7 @@ exports[`Link > should render the md size on a button variant 1`] = `
 
 exports[`Link > should render the outline variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 border border-current disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-brand hover:bg-brand/5"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 border border-current text-tone hover:bg-tone/5 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent tone-brand h-10 px-4"
   data-testid="x"
   href="/pricing"
 >
@@ -133,7 +133,7 @@ exports[`Link > should render the outline variant 1`] = `
 
 exports[`Link > should render the sm size on a button variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-8 px-3 text-sm bg-brand text-brand-foreground hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-8 px-3 text-sm"
   data-testid="x"
   href="/pricing"
 >
@@ -143,7 +143,7 @@ exports[`Link > should render the sm size on a button variant 1`] = `
 
 exports[`Link > should render the solid variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-brand text-brand-foreground hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-10 px-4"
   data-testid="x"
   href="/pricing"
 >
@@ -163,7 +163,7 @@ exports[`Link > should render the standalone variant 1`] = `
 
 exports[`Link > should render the unstyled variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 tone-brand h-10 px-4"
   data-testid="x"
   href="/pricing"
 >

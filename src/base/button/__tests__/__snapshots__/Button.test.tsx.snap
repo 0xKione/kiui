@@ -1,158 +1,8 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Button > ghost > should render in brand 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-brand hover:bg-brand/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > ghost > should render in confirm 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-confirm hover:bg-confirm/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > ghost > should render in danger 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-danger hover:bg-danger/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > ghost > should render in primary 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-primary hover:bg-primary/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > ghost > should render in secondary 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-secondary hover:bg-secondary/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > ghost > should render in tertiary 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-tertiary hover:bg-tertiary/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > ghost > should render in warning 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-warning hover:bg-warning/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > outline > should render in brand 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 border border-current disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-brand hover:bg-brand/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > outline > should render in confirm 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 border border-current disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-confirm hover:bg-confirm/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > outline > should render in danger 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 border border-current disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-danger hover:bg-danger/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > outline > should render in primary 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 border border-current disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-primary hover:bg-primary/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > outline > should render in secondary 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 border border-current disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-secondary hover:bg-secondary/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > outline > should render in tertiary 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 border border-current disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-tertiary hover:bg-tertiary/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > outline > should render in warning 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 border border-current disabled:hover:bg-transparent aria-disabled:hover:bg-transparent h-10 px-4 text-warning hover:bg-warning/5"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > should add no colors when unstyled 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
 exports[`Button > should be solid brand by default 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-brand text-brand-foreground hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-10 px-4"
   data-testid="x"
   type="button"
 >
@@ -162,7 +12,87 @@ exports[`Button > should be solid brand by default 1`] = `
 
 exports[`Button > should let a caller's hover class replace its own 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 text-brand-foreground disabled:hover:bg-brand aria-disabled:hover:bg-brand bg-promo hover:bg-promo/90"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone-foreground disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-10 px-4 bg-promo hover:bg-promo/90"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render in brand 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render in confirm 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-confirm h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render in danger 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-danger h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render in primary 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-primary h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render in secondary 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-secondary h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render in tertiary 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-tertiary h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render in warning 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-warning h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render the ghost variant 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 text-tone hover:bg-tone/5 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent tone-brand h-10 px-4"
   data-testid="x"
   type="button"
 >
@@ -172,7 +102,7 @@ exports[`Button > should let a caller's hover class replace its own 1`] = `
 
 exports[`Button > should render the lg size 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-12 px-6 text-lg bg-brand text-brand-foreground hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-12 px-6 text-lg"
   data-testid="x"
   type="button"
 >
@@ -182,7 +112,17 @@ exports[`Button > should render the lg size 1`] = `
 
 exports[`Button > should render the md size 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-brand text-brand-foreground hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-10 px-4"
+  data-testid="x"
+  type="button"
+>
+  Save
+</button>
+`;
+
+exports[`Button > should render the outline variant 1`] = `
+<button
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 border border-current text-tone hover:bg-tone/5 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent tone-brand h-10 px-4"
   data-testid="x"
   type="button"
 >
@@ -192,7 +132,7 @@ exports[`Button > should render the md size 1`] = `
 
 exports[`Button > should render the sm size 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-8 px-3 text-sm bg-brand text-brand-foreground hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-8 px-3 text-sm"
   data-testid="x"
   type="button"
 >
@@ -200,9 +140,9 @@ exports[`Button > should render the sm size 1`] = `
 </button>
 `;
 
-exports[`Button > solid > should render in brand 1`] = `
+exports[`Button > should render the solid variant 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-brand text-brand-foreground hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-10 px-4"
   data-testid="x"
   type="button"
 >
@@ -210,59 +150,9 @@ exports[`Button > solid > should render in brand 1`] = `
 </button>
 `;
 
-exports[`Button > solid > should render in confirm 1`] = `
+exports[`Button > should render the unstyled variant 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-confirm text-confirm-foreground hover:bg-confirm-hover disabled:hover:bg-confirm aria-disabled:hover:bg-confirm"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > solid > should render in danger 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-danger text-danger-foreground hover:bg-danger-hover disabled:hover:bg-danger aria-disabled:hover:bg-danger"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > solid > should render in primary 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-primary text-primary-foreground hover:bg-primary-hover disabled:hover:bg-primary aria-disabled:hover:bg-primary"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > solid > should render in secondary 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-secondary text-secondary-foreground hover:bg-secondary-hover disabled:hover:bg-secondary aria-disabled:hover:bg-secondary"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > solid > should render in tertiary 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-tertiary text-tertiary-foreground hover:bg-tertiary-hover disabled:hover:bg-tertiary aria-disabled:hover:bg-tertiary"
-  data-testid="x"
-  type="button"
->
-  Save
-</button>
-`;
-
-exports[`Button > solid > should render in warning 1`] = `
-<button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-warning text-warning-foreground hover:bg-warning-hover disabled:hover:bg-warning aria-disabled:hover:bg-warning"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 tone-brand h-10 px-4"
   data-testid="x"
   type="button"
 >
@@ -272,7 +162,7 @@ exports[`Button > solid > should render in warning 1`] = `
 
 exports[`Button contract > should merge className with its own classes 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 h-10 px-4 bg-brand text-brand-foreground hover:bg-brand-hover disabled:hover:bg-brand aria-disabled:hover:bg-brand custom"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover disabled:hover:bg-tone aria-disabled:hover:bg-tone tone-brand h-10 px-4 custom"
   data-testid="x"
   type="button"
 >

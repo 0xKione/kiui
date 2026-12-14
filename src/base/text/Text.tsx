@@ -62,12 +62,12 @@ export type TextProps = Omit<React.ComponentProps<'p'>, 'ref' | 'color'> &
     | { asChild: true; level?: never } // the child is the element
   );
 
-export function Text({
+export const Text = ({
   asChild, level, size, color, weight, className, testId, trackingId, ...rest
-}: TextProps) {
+}: TextProps) => {
   // ElementType, because one ref type can't match p, h1–h6 and Slot at once
   const Comp = (asChild ? Slot : level ? `h${level}` : 'p') as React.ElementType;
   const defaults = level ? levelDefaults[level] : undefined;
   const look = textVariants({ size: size ?? defaults?.size, color, weight: weight ?? defaults?.weight });
   return <Comp className={cn(look, className)} {...dataIds({ testId, trackingId })} {...rest} />;
-}
+};

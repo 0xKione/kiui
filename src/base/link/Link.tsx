@@ -43,9 +43,9 @@ export type LinkProps = Omit<React.ComponentProps<'a'>, 'href' | 'color' | 'aria
     | { asChild: true; href?: never } // the child (a router link) owns the destination
   );
 
-export function Link({
+export const Link = ({
   asChild, variant = 'inline', color, size, href, className, testId, trackingId, ...rest
-}: LinkProps) {
+}: LinkProps) => {
   const Comp = asChild ? Slot : 'a';
   const look = isTextVariant(variant) ? linkVariants({ variant }) : buttonVariants({ variant, color, size });
   const isDisabled = rest['aria-disabled'] === true || rest['aria-disabled'] === 'true';
@@ -59,4 +59,4 @@ export function Link({
       {...rest}
     />
   );
-}
+};

@@ -54,6 +54,57 @@
 
   /* primary is already dark, so it moves toward the page instead. That works in dark themes too */
   --color-primary-hover: color-mix(in oklab, var(--color-primary) 85%, var(--color-background));
+
+  /* Whatever color a tone-* utility set, so bg-tone, text-tone and hover:bg-tone-hover follow it */
+  --color-tone: var(--tone);
+  --color-tone-foreground: var(--tone-foreground);
+  --color-tone-hover: var(--tone-hover);
+}
+
+/*
+ * A component's color, kept apart from its shape: its color variant picks the tone-* utility,
+ * and its other variants use bg-tone and text-tone. A new color is one utility here
+ */
+@utility tone-brand {
+  --tone: var(--color-brand);
+  --tone-foreground: var(--color-brand-foreground);
+  --tone-hover: --theme(--color-brand-hover);
+}
+
+@utility tone-primary {
+  --tone: var(--color-primary);
+  --tone-foreground: var(--color-primary-foreground);
+  --tone-hover: --theme(--color-primary-hover);
+}
+
+@utility tone-secondary {
+  --tone: var(--color-secondary);
+  --tone-foreground: var(--color-secondary-foreground);
+  --tone-hover: --theme(--color-secondary-hover);
+}
+
+@utility tone-tertiary {
+  --tone: var(--color-tertiary);
+  --tone-foreground: var(--color-tertiary-foreground);
+  --tone-hover: --theme(--color-tertiary-hover);
+}
+
+@utility tone-confirm {
+  --tone: var(--color-confirm);
+  --tone-foreground: var(--color-confirm-foreground);
+  --tone-hover: --theme(--color-confirm-hover);
+}
+
+@utility tone-warning {
+  --tone: var(--color-warning);
+  --tone-foreground: var(--color-warning-foreground);
+  --tone-hover: --theme(--color-warning-hover);
+}
+
+@utility tone-danger {
+  --tone: var(--color-danger);
+  --tone-foreground: var(--color-danger-foreground);
+  --tone-hover: --theme(--color-danger-hover);
 }
 
 /*

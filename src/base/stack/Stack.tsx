@@ -26,14 +26,12 @@ export type StackPadding = NonNullable<StackVariants['padding']>;
 
 export type StackProps = React.ComponentProps<'div'> & StackVariants & BaseProps;
 
-export function Stack({
+export const Stack = ({
   direction, gap, align, padding, className, testId, trackingId, ...rest
-}: StackProps) {
-  return (
-    <div
-      className={cn(stackVariants({ direction, gap, align, padding }), className)}
-      {...dataIds({ testId, trackingId })}
-      {...rest}
-    />
-  );
-}
+}: StackProps) => (
+  <div
+    className={cn(stackVariants({ direction, gap, align, padding }), className)}
+    {...dataIds({ testId, trackingId })}
+    {...rest}
+  />
+);
