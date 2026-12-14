@@ -3,44 +3,119 @@
 
 @theme {
   --color-background: oklch(1 0 0);
-  --color-foreground: oklch(0.21 0 0);
-  --color-muted: oklch(0.96 0 0);
-  --color-muted-foreground: oklch(0.55 0 0);
+  --color-muted: oklch(0.96 0 0); /* a background, not a text color */
   --color-border: oklch(0.92 0 0);
-  --color-secondary: oklch(0.96 0 0);
-  --color-secondary-foreground: oklch(0.21 0 0);
+
+  /*
+   * Neutrals: Tailwind's neutral-800, 600 and 400. primary and secondary meet WCAG AA as text.
+   * tertiary is 2.6:1 on white, so keep it for placeholders, decoration and disabled text
+   */
+  --color-primary: oklch(0.269 0 0);
+  --color-primary-foreground: oklch(0.99 0 0);
+  --color-secondary: oklch(0.439 0 0);
+  --color-secondary-foreground: oklch(0.99 0 0);
+  --color-tertiary: oklch(0.708 0 0);
+  --color-tertiary-foreground: oklch(0.21 0 0);
+
+  /* The color apps override. Hover, link and ring follow it */
+  --color-brand: #2563eb;
+  --color-brand-foreground: oklch(0.99 0 0);
 
   /* Intent colors. Each foreground meets WCAG AA (4.5:1) on its background */
-  --color-primary: #2563eb;
-  --color-primary-foreground: oklch(0.99 0 0);
   --color-confirm: #15803d;
   --color-confirm-foreground: oklch(0.99 0 0);
   --color-warning: #f59e0b;
   --color-warning-foreground: oklch(0.21 0 0);
   --color-danger: #dc2626;
   --color-danger-foreground: oklch(0.99 0 0);
-  --color-info: #0e7490;
-  --color-info-foreground: oklch(0.99 0 0);
   --radius-md: 0.5rem;
   --font-sans: system-ui, sans-serif;
 }
 
 /*
- * Tokens derived from other tokens are inlined, so utilities read var(--color-primary)
- * directly. A runtime override of --color-primary on any subtree ([data-tenant], inline
+ * Tokens derived from other tokens are inlined, so utilities read var(--color-brand)
+ * directly. A runtime override of --color-brand on any subtree ([data-tenant], inline
  * style) then reaches ring, link and hover colors too, instead of staying fixed at :root
  */
 @theme inline {
-  --color-ring: var(--color-primary);
-  --color-link: var(--color-primary);
+  --color-ring: var(--color-brand);
+  --color-link: var(--color-brand);
 
   /*
-   * Hover shades: each intent color mixed 10% toward black. Darkening keeps every foreground
-   * above 4.5:1 (5.9–6.5:1). Fading to /90 over a white page drops the light ones to about 4.1:1
+   * Hover shades for solid buttons: each color mixed 10% toward black. Darkening keeps every
+   * foreground above 4.5:1. Fading to /90 over a white page drops the light ones to about 4.1:1
    */
-  --color-primary-hover: color-mix(in oklab, var(--color-primary) 90%, black);
+  --color-brand-hover: color-mix(in oklab, var(--color-brand) 90%, black);
+  --color-secondary-hover: color-mix(in oklab, var(--color-secondary) 90%, black);
+  --color-tertiary-hover: color-mix(in oklab, var(--color-tertiary) 90%, black);
   --color-confirm-hover: color-mix(in oklab, var(--color-confirm) 90%, black);
   --color-warning-hover: color-mix(in oklab, var(--color-warning) 90%, black);
   --color-danger-hover: color-mix(in oklab, var(--color-danger) 90%, black);
-  --color-info-hover: color-mix(in oklab, var(--color-info) 90%, black);
+
+  /* primary is already dark, so it moves toward the page instead. That works in dark themes too */
+  --color-primary-hover: color-mix(in oklab, var(--color-primary) 85%, var(--color-background));
+
+  /* Whatever color a tone-* utility set, so bg-tone, text-tone and hover:bg-tone-hover follow it */
+  --color-tone: var(--tone);
+  --color-tone-foreground: var(--tone-foreground);
+  --color-tone-hover: var(--tone-hover);
+}
+
+/*
+ * A component's color, kept apart from its shape: its color variant picks the tone-* utility,
+ * and its other variants use bg-tone and text-tone. A new color is one utility here
+ */
+@utility tone-brand {
+  --tone: var(--color-brand);
+  --tone-foreground: var(--color-brand-foreground);
+  --tone-hover: --theme(--color-brand-hover);
+}
+
+@utility tone-primary {
+  --tone: var(--color-primary);
+  --tone-foreground: var(--color-primary-foreground);
+  --tone-hover: --theme(--color-primary-hover);
+}
+
+@utility tone-secondary {
+  --tone: var(--color-secondary);
+  --tone-foreground: var(--color-secondary-foreground);
+  --tone-hover: --theme(--color-secondary-hover);
+}
+
+@utility tone-tertiary {
+  --tone: var(--color-tertiary);
+  --tone-foreground: var(--color-tertiary-foreground);
+  --tone-hover: --theme(--color-tertiary-hover);
+}
+
+@utility tone-confirm {
+  --tone: var(--color-confirm);
+  --tone-foreground: var(--color-confirm-foreground);
+  --tone-hover: --theme(--color-confirm-hover);
+}
+
+@utility tone-warning {
+  --tone: var(--color-warning);
+  --tone-foreground: var(--color-warning-foreground);
+  --tone-hover: --theme(--color-warning-hover);
+}
+
+@utility tone-danger {
+  --tone: var(--color-danger);
+  --tone-foreground: var(--color-danger-foreground);
+  --tone-hover: --theme(--color-danger-hover);
+}
+
+/*
+ * Label's required marker. A utility, because cva() can't hold arbitrary values. The empty alt
+ * text keeps the marker out of the accessible name; older browsers use the first content line
+ */
+@utility required-marker {
+  &::after {
+    content: "*";
+    content: "*" / "";
+    color: var(--color-danger);
+    margin-inline-start: --spacing(0.5);
+  }
 }

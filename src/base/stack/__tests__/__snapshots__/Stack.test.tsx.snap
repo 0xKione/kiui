@@ -1,0 +1,121 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Stack > should render the baseline alignment 1`] = `
+<div
+  class="flex flex-col gap-4 items-baseline p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the center alignment 1`] = `
+<div
+  class="flex flex-col gap-4 items-center p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the column direction 1`] = `
+<div
+  class="flex flex-col gap-4 items-stretch p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the end alignment 1`] = `
+<div
+  class="flex flex-col gap-4 items-end p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the lg gap 1`] = `
+<div
+  class="flex flex-col gap-6 items-stretch p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the lg padding 1`] = `
+<div
+  class="flex flex-col gap-4 items-stretch p-6"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the md gap 1`] = `
+<div
+  class="flex flex-col gap-4 items-stretch p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the md padding 1`] = `
+<div
+  class="flex flex-col gap-4 items-stretch p-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the none gap 1`] = `
+<div
+  class="flex flex-col gap-0 items-stretch p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the none padding 1`] = `
+<div
+  class="flex flex-col gap-4 items-stretch p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the row direction 1`] = `
+<div
+  class="flex flex-row gap-4 items-stretch p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the sm gap 1`] = `
+<div
+  class="flex flex-col gap-2 items-stretch p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the sm padding 1`] = `
+<div
+  class="flex flex-col gap-4 items-stretch p-2"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the start alignment 1`] = `
+<div
+  class="flex flex-col gap-4 items-start p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the stretch alignment 1`] = `
+<div
+  class="flex flex-col gap-4 items-stretch p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the xs gap 1`] = `
+<div
+  class="flex flex-col gap-1 items-stretch p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack contract > should merge className with its own classes 1`] = `
+<div
+  class="flex flex-col gap-4 items-stretch p-0 custom"
+  data-testid="x"
+  role="group"
+/>
+`;

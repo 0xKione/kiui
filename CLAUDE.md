@@ -29,6 +29,7 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - `src/compositions/`: components built from base ones (FormField, …), exported as `kiui/compositions`
 - `src/forms/`: re-exports only
 - `src/theme/`, `src/tracking/`, `src/vite/`: self-contained
+- Write components as arrow functions: `export const Button = ({ … }: ButtonProps) => …`. Use a block body only when there's something before the `return`.
 - Use relative imports in `src/`. `kiui`, `kiui/*` and `@kiui/*` are for apps.
 - Layers only import downward. `kiui/layer-boundaries` enforces this; its allow-list is `LAYER_ALLOWS` in `tooling/oxlint/kiui-plugin.ts`.
 - Group `index.ts` files and everything in `src/forms/` only re-export (`export * from`, `export { … } from`).

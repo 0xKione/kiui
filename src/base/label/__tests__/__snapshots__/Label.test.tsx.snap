@@ -1,0 +1,82 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Label > should render the body size 1`] = `
+<label
+  class="text-base font-medium"
+  data-testid="x"
+>
+  Email
+</label>
+`;
+
+exports[`Label > should render the caption size 1`] = `
+<label
+  class="text-sm font-medium"
+  data-testid="x"
+>
+  Email
+</label>
+`;
+
+exports[`Label > should render the display size 1`] = `
+<label
+  class="text-4xl tracking-tight font-medium"
+  data-testid="x"
+>
+  Email
+</label>
+`;
+
+exports[`Label > should render the headline size 1`] = `
+<label
+  class="text-3xl tracking-tight font-medium"
+  data-testid="x"
+>
+  Email
+</label>
+`;
+
+exports[`Label > should render the subtitle size 1`] = `
+<label
+  class="text-lg font-medium"
+  data-testid="x"
+>
+  Email
+</label>
+`;
+
+exports[`Label > should render the title size 1`] = `
+<label
+  class="text-2xl tracking-tight font-medium"
+  data-testid="x"
+>
+  Email
+</label>
+`;
+
+exports[`Label > should render with required set to false 1`] = `
+<label
+  class="text-base font-medium"
+  data-testid="x"
+>
+  Email
+</label>
+`;
+
+exports[`Label > should render with required set to true 1`] = `
+<label
+  class="text-base font-medium required-marker"
+  data-testid="x"
+>
+  Email
+</label>
+`;
+
+exports[`Label contract > should merge className with its own classes 1`] = `
+<label
+  class="text-base font-medium custom"
+  data-testid="x"
+>
+  Email
+</label>
+`;
