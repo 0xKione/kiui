@@ -7,7 +7,10 @@ import { Button } from '../../button';
 import { Icon, icons, type IconColor, type IconSize, type IconType } from '../Icon';
 
 const types = Object.keys(icons) as IconType[];
-const colors: IconColor[] = ['default', 'primary', 'secondary', 'tertiary', 'brand', 'link', 'confirm', 'warning', 'danger'];
+const colors: IconColor[] = [
+  'default', 'primary', 'secondary', 'tertiary', 'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'link',
+  'confirm', 'warning', 'danger',
+];
 const sizes: IconSize[] = ['sm', 'md', 'lg'];
 
 itHonorsTheBaseContract('Icon', Icon, 'svg', { type: 'check' });

@@ -6,7 +6,10 @@ import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { Button, type ButtonColor, type ButtonSize, type ButtonVariant } from '../Button';
 
 const variants: ButtonVariant[] = ['solid', 'outline', 'ghost', 'unstyled'];
-const colors: ButtonColor[] = ['brand', 'primary', 'secondary', 'tertiary', 'confirm', 'warning', 'danger'];
+const colors: ButtonColor[] = [
+  'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'primary', 'secondary', 'tertiary',
+  'confirm', 'warning', 'danger',
+];
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 
 itHonorsTheBaseContract('Button', Button, 'button', { children: 'Save' });
@@ -39,7 +42,7 @@ describe('Button', () => {
     expect(await screen.findByTestId('x')).toMatchSnapshot();
   });
 
-  it('should be solid brand by default', async () => {
+  it('should be solid brand-primary by default', async () => {
     render(<Button testId="x">Save</Button>);
     expect(await screen.findByTestId('x')).toMatchSnapshot();
   });

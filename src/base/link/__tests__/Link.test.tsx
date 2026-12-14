@@ -6,7 +6,10 @@ import type { ButtonColor, ButtonSize } from '../../button';
 import { Link, type LinkVariant } from '../Link';
 
 const variants: LinkVariant[] = ['inline', 'standalone', 'solid', 'outline', 'ghost', 'unstyled'];
-const colors: ButtonColor[] = ['brand', 'primary', 'secondary', 'tertiary', 'confirm', 'warning', 'danger'];
+const colors: ButtonColor[] = [
+  'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'primary', 'secondary', 'tertiary',
+  'confirm', 'warning', 'danger',
+];
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 
 // Stands in for a router's Link: takes `to` and renders the <a> itself

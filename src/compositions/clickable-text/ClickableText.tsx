@@ -20,7 +20,7 @@ export const ClickableText = ({ size = null, weight = 'medium', className, ...re
     className={cn(
       // null adds no text size, so the text inherits
       textVariants({ size, weight }),
-      'underline-offset-4 hover:underline disabled:hover:no-underline aria-disabled:hover:no-underline',
+      'underline-offset-4 hover:underline',
       className,
     )}
     {...rest}

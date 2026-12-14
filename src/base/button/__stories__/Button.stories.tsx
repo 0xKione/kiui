@@ -5,7 +5,10 @@ import { Button, type ButtonColor, type ButtonSize, type ButtonVariant } from '.
 
 // Listed explicitly so the controls don't depend on docgen reading the union through VariantProps
 const variants: ButtonVariant[] = ['solid', 'outline', 'ghost', 'unstyled'];
-const colors: ButtonColor[] = ['brand', 'primary', 'secondary', 'tertiary', 'confirm', 'warning', 'danger'];
+const colors: ButtonColor[] = [
+  'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'primary', 'secondary', 'tertiary',
+  'confirm', 'warning', 'danger',
+];
 const shapes: ButtonVariant[] = ['solid', 'outline', 'ghost']; // the ones color applies to
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 
@@ -25,14 +28,14 @@ type Story = StoryObj<typeof meta>;
 
 // Every prop as a live control: change the variant, color, size, disabled state and label
 export const Playground: Story = {
-  args: { variant: 'solid', color: 'brand', size: 'md', disabled: false, children: 'Button' },
+  args: { variant: 'solid', color: 'brand-primary', size: 'md', disabled: false, children: 'Button' },
   argTypes: {
     disabled: { control: 'boolean' },
     children: { control: 'text' },
   },
 };
 
-// One row per color: each variant, then each one disabled, so hover and cursor can be checked side by side
+// One row per color: each variant, then each one disabled, so hover can be checked side by side. A disabled one ignores the pointer
 export const AllVariants: Story = {
   name: 'All variants',
   parameters: { controls: { disable: true } },
@@ -81,10 +84,10 @@ export const Sizes: Story = {
 
 export const Disabled: Story = { args: { disabled: true } };
 
-// A caller's own hover: class replaces KiUI's. If it can also be disabled, it needs its own disabled:hover: class
+// A caller's own hover: class replaces KiUI's
 export const CustomColors: Story = {
   name: 'Custom colors',
-  args: { className: 'bg-confirm hover:bg-confirm-hover disabled:hover:bg-confirm' },
+  args: { className: 'bg-confirm hover:bg-confirm-hover' },
 };
 
 // className positions it: the button itself, or the label inside a stretched one

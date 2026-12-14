@@ -6,7 +6,10 @@ import { Text, type TextSize } from '../../text';
 import { Icon, icons, type IconColor, type IconSize, type IconType } from '../Icon';
 
 const types = Object.keys(icons) as IconType[];
-const colors: IconColor[] = ['default', 'primary', 'secondary', 'tertiary', 'brand', 'link', 'confirm', 'warning', 'danger'];
+const colors: IconColor[] = [
+  'default', 'primary', 'secondary', 'tertiary', 'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'link',
+  'confirm', 'warning', 'danger',
+];
 const sizes: IconSize[] = ['sm', 'md', 'lg'];
 const buttonVariants: ButtonVariant[] = ['solid', 'outline', 'ghost', 'unstyled'];
 const textSizes: TextSize[] = ['caption', 'body', 'subtitle', 'title', 'headline', 'display'];

@@ -5,13 +5,13 @@ import { cn, dataIds, type BaseProps } from '../../core';
 import { buttonVariants, type ButtonColor, type ButtonSize, type ButtonVariant } from '../button';
 
 export const linkVariants = cva(
-  'underline-offset-4 focus-visible:outline-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+  'underline-offset-4 outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-50',
   {
     variants: {
       variant: {
         // Hover changes the underline, not the color, so contrast stays the same in every theme
-        inline: 'text-link underline hover:decoration-2 aria-disabled:hover:decoration-auto',
-        standalone: 'text-link font-medium hover:underline aria-disabled:hover:no-underline',
+        inline: 'text-link underline hover:decoration-2',
+        standalone: 'text-link font-medium hover:underline',
       },
     },
     defaultVariants: { variant: 'inline' },

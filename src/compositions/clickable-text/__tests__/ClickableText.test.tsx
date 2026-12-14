@@ -6,7 +6,10 @@ import {
   ClickableText, type ClickableTextColor, type ClickableTextSize, type ClickableTextWeight,
 } from '../ClickableText';
 
-const colors: ClickableTextColor[] = ['brand', 'primary', 'secondary', 'tertiary', 'confirm', 'warning', 'danger'];
+const colors: ClickableTextColor[] = [
+  'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'primary', 'secondary', 'tertiary',
+  'confirm', 'warning', 'danger',
+];
 const sizes: ClickableTextSize[] = ['caption', 'body', 'subtitle', 'title', 'headline', 'display'];
 const weights: ClickableTextWeight[] = ['normal', 'medium', 'semibold', 'bold'];
 
@@ -44,7 +47,7 @@ describe('ClickableText', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it('should be brand, medium weight and inherit its size by default', async () => {
+  it('should be brand-primary, medium weight and inherit its size by default', async () => {
     render(<ClickableText testId="x">Resend</ClickableText>);
     expect(await screen.findByTestId('x')).toMatchSnapshot();
   });

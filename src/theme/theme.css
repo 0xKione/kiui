@@ -17,9 +17,18 @@
   --color-tertiary: oklch(0.708 0 0);
   --color-tertiary-foreground: oklch(0.21 0 0);
 
-  /* The color apps override. Hover, link and ring follow it */
-  --color-brand: #2563eb;
-  --color-brand-foreground: oklch(0.99 0 0);
+  /*
+   * The colors apps override, each with its foreground. Hover follows each one, and link and ring
+   * follow brand-primary. All four meet WCAG AA as text on white, and under their foreground
+   */
+  --color-brand-primary: #2563eb;
+  --color-brand-primary-foreground: oklch(0.99 0 0);
+  --color-brand-secondary: #7c3aed;
+  --color-brand-secondary-foreground: oklch(0.99 0 0);
+  --color-brand-tertiary: #0e7490;
+  --color-brand-tertiary-foreground: oklch(0.99 0 0);
+  --color-brand-accent: #a21caf;
+  --color-brand-accent-foreground: oklch(0.99 0 0);
 
   /* Intent colors. Each foreground meets WCAG AA (4.5:1) on its background */
   --color-confirm: #15803d;
@@ -33,19 +42,22 @@
 }
 
 /*
- * Tokens derived from other tokens are inlined, so utilities read var(--color-brand)
- * directly. A runtime override of --color-brand on any subtree ([data-tenant], inline
+ * Tokens derived from other tokens are inlined, so utilities read var(--color-brand-primary)
+ * directly. A runtime override of --color-brand-primary on any subtree ([data-tenant], inline
  * style) then reaches ring, link and hover colors too, instead of staying fixed at :root
  */
 @theme inline {
-  --color-ring: var(--color-brand);
-  --color-link: var(--color-brand);
+  --color-ring: var(--color-brand-primary);
+  --color-link: var(--color-brand-primary);
 
   /*
    * Hover shades for solid buttons: each color mixed 10% toward black. Darkening keeps every
    * foreground above 4.5:1. Fading to /90 over a white page drops the light ones to about 4.1:1
    */
-  --color-brand-hover: color-mix(in oklab, var(--color-brand) 90%, black);
+  --color-brand-primary-hover: color-mix(in oklab, var(--color-brand-primary) 90%, black);
+  --color-brand-secondary-hover: color-mix(in oklab, var(--color-brand-secondary) 90%, black);
+  --color-brand-tertiary-hover: color-mix(in oklab, var(--color-brand-tertiary) 90%, black);
+  --color-brand-accent-hover: color-mix(in oklab, var(--color-brand-accent) 90%, black);
   --color-secondary-hover: color-mix(in oklab, var(--color-secondary) 90%, black);
   --color-tertiary-hover: color-mix(in oklab, var(--color-tertiary) 90%, black);
   --color-confirm-hover: color-mix(in oklab, var(--color-confirm) 90%, black);
@@ -65,10 +77,28 @@
  * A component's color, kept apart from its shape: its color variant picks the tone-* utility,
  * and its other variants use bg-tone and text-tone. A new color is one utility here
  */
-@utility tone-brand {
-  --tone: var(--color-brand);
-  --tone-foreground: var(--color-brand-foreground);
-  --tone-hover: --theme(--color-brand-hover);
+@utility tone-brand-primary {
+  --tone: var(--color-brand-primary);
+  --tone-foreground: var(--color-brand-primary-foreground);
+  --tone-hover: --theme(--color-brand-primary-hover);
+}
+
+@utility tone-brand-secondary {
+  --tone: var(--color-brand-secondary);
+  --tone-foreground: var(--color-brand-secondary-foreground);
+  --tone-hover: --theme(--color-brand-secondary-hover);
+}
+
+@utility tone-brand-tertiary {
+  --tone: var(--color-brand-tertiary);
+  --tone-foreground: var(--color-brand-tertiary-foreground);
+  --tone-hover: --theme(--color-brand-tertiary-hover);
+}
+
+@utility tone-brand-accent {
+  --tone: var(--color-brand-accent);
+  --tone-foreground: var(--color-brand-accent-foreground);
+  --tone-hover: --theme(--color-brand-accent-hover);
 }
 
 @utility tone-primary {
