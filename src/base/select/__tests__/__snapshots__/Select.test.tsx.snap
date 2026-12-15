@@ -1,0 +1,44 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Select > should render the default state 1`] = `
+<select
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 text-base border-input select-arrow pr-9"
+  data-testid="x"
+/>
+`;
+
+exports[`Select > should render the invalid state 1`] = `
+<select
+  aria-invalid="true"
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 text-base border-danger select-arrow pr-9"
+  data-testid="x"
+/>
+`;
+
+exports[`Select > should render the lg size 1`] = `
+<select
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-12 px-4 text-lg border-input select-arrow pr-9"
+  data-testid="x"
+/>
+`;
+
+exports[`Select > should render the md size 1`] = `
+<select
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 text-base border-input select-arrow pr-9"
+  data-testid="x"
+/>
+`;
+
+exports[`Select > should render the sm size 1`] = `
+<select
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-8 px-3 text-sm border-input select-arrow pr-9"
+  data-testid="x"
+/>
+`;
+
+exports[`Select contract > should merge className with its own classes 1`] = `
+<select
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 text-base border-input select-arrow pr-9 custom"
+  data-testid="x"
+/>
+`;

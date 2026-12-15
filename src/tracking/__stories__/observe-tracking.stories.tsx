@@ -1,11 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../base/button';
+import { Form } from '../../base/form';
+import { Input } from '../../base/input';
 import { Link } from '../../base/link';
 import { Stack } from '../../base/stack';
 import { Text } from '../../base/text';
 import { Card } from '../../compositions/card';
 import { ClickableText } from '../../compositions/clickable-text';
+import { FormCheckbox } from '../../compositions/form-checkbox';
 import { observeTracking, type TrackEvent } from '../observe-tracking';
 
 const TrackedPage = () => {
@@ -22,20 +25,20 @@ const TrackedPage = () => {
         <Link href="#pricing" trackingId="nav.pricing">See pricing</Link>
         {/* Ignores the pointer, so clicking it adds nothing to the list */}
         <Link href="#billing" trackingId="nav.billing" aria-disabled>Billing (disabled)</Link>
-        {/* The text inside has no tracking id, so a click on it counts as a click on the card */}
+        {/* A container keeps its tracking id as an attribute, but reports nothing, so clicking here adds nothing */}
         <Card title="Pro plan" trackingId="plan.card">
           <ClickableText>Compare plans</ClickableText>
         </Card>
-        <form data-track-id="signup.form" onSubmit={(event) => event.preventDefault()}>
-          <Stack direction="row" align="center">
-            <input
-              aria-label="Email"
-              data-track-id="signup.email"
-              className="rounded-md border border-border px-3 py-2"
-            />
-            <Button type="submit" trackingId="signup.submit">Sign up</Button>
+        {/* One event each: change for a field, click for the button, submit for the form */}
+        <Form trackingId="signup.form" onSubmit={(event) => event.preventDefault()}>
+          <Stack>
+            <Stack direction="row" align="center">
+              <Input aria-label="Email" trackingId="signup.email" />
+              <Button type="submit" trackingId="signup.submit" className="shrink-0">Sign up</Button>
+            </Stack>
+            <FormCheckbox label="Send me news" trackingId="signup.news" />
           </Stack>
-        </form>
+        </Form>
       </div>
       <Stack gap="xs">
         <Text weight="medium">Events</Text>

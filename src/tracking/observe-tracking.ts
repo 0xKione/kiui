@@ -1,9 +1,13 @@
 // src/tracking/observe-tracking.ts: published as kiui/tracking
-export type TrackAction = 'click' | 'change' | 'submit';
+// Only track.ts from core, so the build doesn't pull in cn() and its dependencies
+import { TRACK_EVENT, type TrackAction } from '../core/track';
+
+export { announce, type TrackAction } from '../core/track';
 
 export type TrackEvent = {
   /** `data-track-id` */
   id: string;
+  /** What the element reported: 'click', 'change', 'submit', or an app's own action */
   action: TrackAction;
   /** The tracked element's tag: 'button', 'a', … */
   element: string;
@@ -17,25 +21,28 @@ export type TrackEvent = {
 const isTrackProp = (key: string) => /^track[A-Z]/.test(key) && key !== 'trackId';
 const propName = (key: string) => key.charAt(5).toLowerCase() + key.slice(6);
 
-/** Reports events on tracked elements inside `root`. Returns a function that stops it */
+/**
+ * Reports what tracked KiUI components announce inside `root`, and what an app announces with `announce`.
+ * Returns a function that stops it. Pass `document`: a smaller root doesn't hear what a portal renders outside it
+ */
 export const observeTracking = (root: Document | HTMLElement, send: (event: TrackEvent) => void) => {
-  const report = (action: TrackAction) => (event: Event) => {
-    if (!(event.target instanceof Element)) return; // an event can be dispatched on document itself
-    const el = event.target.closest<HTMLElement>('[data-track-id]');
-    if (!el || !root.contains(el)) return;
+  const listener = (event: Event) => {
+    // Not event.target, which is the shadow host once the event leaves a shadow root
+    const el = event.composedPath()[0];
+    if (!(el instanceof HTMLElement) || !(event instanceof CustomEvent) || typeof event.detail !== 'string') return;
+    const id = el.dataset.trackId;
+    if (!id) return;
     const props = Object.entries(el.dataset)
       .filter(([key]) => isTrackProp(key))
       .map(([key, value]) => [propName(key), value ?? '']);
     send({
-      id: el.dataset.trackId ?? '',
-      action,
+      id,
+      action: event.detail,
       element: el.tagName.toLowerCase(),
       props: Object.fromEntries(props),
       href: el.getAttribute('href') ?? undefined,
     });
   };
-  const listeners = (['click', 'change', 'submit'] as const).map((type) => [type, report(type)] as const);
-  // Capture, so a handler that stops propagation doesn't hide the event
-  listeners.forEach(([type, listener]) => root.addEventListener(type, listener, { capture: true }));
-  return () => listeners.forEach(([type, listener]) => root.removeEventListener(type, listener, { capture: true }));
+  root.addEventListener(TRACK_EVENT, listener);
+  return () => root.removeEventListener(TRACK_EVENT, listener);
 };

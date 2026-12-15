@@ -1,0 +1,44 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Input > should render the default state 1`] = `
+<input
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 text-base border-input"
+  data-testid="x"
+/>
+`;
+
+exports[`Input > should render the invalid state 1`] = `
+<input
+  aria-invalid="true"
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 text-base border-danger"
+  data-testid="x"
+/>
+`;
+
+exports[`Input > should render the lg size 1`] = `
+<input
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-12 px-4 text-lg border-input"
+  data-testid="x"
+/>
+`;
+
+exports[`Input > should render the md size 1`] = `
+<input
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 text-base border-input"
+  data-testid="x"
+/>
+`;
+
+exports[`Input > should render the sm size 1`] = `
+<input
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-8 px-3 text-sm border-input"
+  data-testid="x"
+/>
+`;
+
+exports[`Input contract > should merge className with its own classes 1`] = `
+<input
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 text-base border-input custom"
+  data-testid="x"
+/>
+`;

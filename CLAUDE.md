@@ -25,11 +25,12 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - `oxlint`, `oxlint-tsgolint` and `tsdown` are pinned exactly. Upgrade them on purpose, not with a range bump.
 
 ## Source layout
-- `src/core/`: `cn`, `dataIds`, `childId`, `BaseProps`
+- `src/core/`: `cn`, `dataIds`, `childId`, `BaseProps`, and `announce` and `useTrackChange` for tracking
 - `src/base/`: base components (Button, Input, Link, …), exported as `kiui/base` and `kiui/<name>`
 - `src/compositions/`: components built from base ones (FormField, …), exported as `kiui/compositions`
 - `src/forms/`: re-exports only
-- `src/theme/`, `src/tracking/`, `src/vite/`: self-contained
+- `src/theme/`, `src/vite/`: self-contained
+- `src/tracking/`: uses only `src/core/track.ts`, which imports nothing, so `kiui/tracking` has no dependencies. React code for tracking goes in `src/core/track-change.ts`
 - Write components as arrow functions: `export const Button = ({ … }: ButtonProps) => …`. Use a block body only when there's something before the `return`.
 - Use relative imports in `src/`. `kiui`, `kiui/*` and `@kiui/*` are for apps.
 - Layers only import downward. `kiui/layer-boundaries` enforces this; its allow-list is `LAYER_ALLOWS` in `tooling/oxlint/kiui-plugin.ts`.
@@ -55,6 +56,7 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - Assert that something is absent with `queryBy*`: `expect(screen.queryByRole('alert')).toBeNull()`
 - Never assert on CSS: no `toHaveClass`, `toHaveStyle` or class-string checks on rendered elements. Cover styling with a snapshot (`toMatchSnapshot()`).
 - Every base component runs `itHonorsTheBaseContract` from `test-utils/base-contract.tsx`. Elements with no implicit role (`div`, `p`, `span`) pass one in `props`, because axe rejects `aria-label` without a role.
+- Every form control also runs `itHonorsTheFormContract` from `test-utils/form-contract.tsx`, and every `Form*` composition runs `itHonorsTheFieldContract` from `test-utils/field-contract.tsx`. FormField is the exception: it wraps any control, so it has its own tests.
 
 ## Git
 - Commit only when asked. Don't commit on `main`.

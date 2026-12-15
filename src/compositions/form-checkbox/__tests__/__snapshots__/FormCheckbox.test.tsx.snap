@@ -1,0 +1,119 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FormCheckbox > should line up the lg size with its label 1`] = `
+<div
+  class="flex flex-row gap-2 items-start p-0"
+  data-testid="news"
+>
+  <input
+    class="shrink-0 accent-brand-primary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 size-6 mt-0"
+    data-testid="news__input"
+    id="news"
+    type="checkbox"
+  />
+  <div
+    class="flex flex-col gap-1 items-stretch p-0"
+  >
+    <label
+      class="text-base font-medium"
+      data-testid="news__label"
+      for="news"
+    >
+      Send me news
+    </label>
+  </div>
+</div>
+`;
+
+exports[`FormCheckbox > should line up the md size with its label 1`] = `
+<div
+  class="flex flex-row gap-2 items-start p-0"
+  data-testid="news"
+>
+  <input
+    class="shrink-0 accent-brand-primary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 size-5 mt-0.5"
+    data-testid="news__input"
+    id="news"
+    type="checkbox"
+  />
+  <div
+    class="flex flex-col gap-1 items-stretch p-0"
+  >
+    <label
+      class="text-base font-medium"
+      data-testid="news__label"
+      for="news"
+    >
+      Send me news
+    </label>
+  </div>
+</div>
+`;
+
+exports[`FormCheckbox > should line up the sm size with its label 1`] = `
+<div
+  class="flex flex-row gap-2 items-start p-0"
+  data-testid="news"
+>
+  <input
+    class="shrink-0 accent-brand-primary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 size-4 mt-1"
+    data-testid="news__input"
+    id="news"
+    type="checkbox"
+  />
+  <div
+    class="flex flex-col gap-1 items-stretch p-0"
+  >
+    <label
+      class="text-base font-medium"
+      data-testid="news__label"
+      for="news"
+    >
+      Send me news
+    </label>
+  </div>
+</div>
+`;
+
+exports[`FormCheckbox field contract > should render with every part 1`] = `
+<div
+  class="flex flex-row gap-2 items-start p-0"
+  data-testid="x"
+>
+  <input
+    aria-describedby="field-hint field-error"
+    aria-invalid="true"
+    class="shrink-0 accent-brand-primary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 size-5 mt-0.5 custom"
+    data-testid="x__input"
+    id="field"
+    required=""
+    type="checkbox"
+  />
+  <div
+    class="flex flex-col gap-1 items-stretch p-0"
+  >
+    <label
+      class="text-base font-medium required-marker"
+      data-testid="x__label"
+      for="field"
+    >
+      Field
+    </label>
+    <p
+      class="text-sm font-normal text-secondary"
+      data-testid="x__hint"
+      id="field-hint"
+    >
+      A hint
+    </p>
+    <p
+      class="text-sm font-normal text-danger"
+      data-testid="x__error"
+      id="field-error"
+      role="alert"
+    >
+      An error
+    </p>
+  </div>
+</div>
+`;

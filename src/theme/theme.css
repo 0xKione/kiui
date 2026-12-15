@@ -50,6 +50,9 @@
   --color-ring: var(--color-brand-primary);
   --color-link: var(--color-brand-primary);
 
+  /* Control borders need 3:1 (WCAG 1.4.11), which --color-border doesn't meet. Halfway works in dark themes too */
+  --color-input: color-mix(in oklab, var(--color-primary) 50%, var(--color-background));
+
   /*
    * Hover shades for solid buttons: each color mixed 10% toward black. Darkening keeps every
    * foreground above 4.5:1. Fading to /90 over a white page drops the light ones to about 4.1:1
@@ -148,4 +151,15 @@
     color: var(--color-danger);
     margin-inline-start: --spacing(0.5);
   }
+}
+
+/* Select's arrow, drawn in its text color. A utility, because cva() can't hold arbitrary values */
+@utility select-arrow {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 1rem center, right 0.6875rem center;
+  background-size: 0.3125rem 0.3125rem;
+  background-repeat: no-repeat;
 }

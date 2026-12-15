@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
+import { itAnnouncesWhenTracked } from '../../../../test-utils/tracking-contract';
 import type { ButtonColor, ButtonSize } from '../../button';
 import { Link, type LinkVariant } from '../Link';
 
@@ -16,6 +17,20 @@ const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 const RouterLink = ({ to, ...rest }: React.ComponentProps<'a'> & { to: string }) => <a href={to} {...rest} />;
 
 itHonorsTheBaseContract('Link', Link, 'a', { href: '/pricing', children: 'Pricing' });
+
+itAnnouncesWhenTracked('Link', Link, {
+  props: { href: '#pricing', children: 'Pricing' },
+  action: 'click',
+  handler: 'onClick',
+  act: (user, el) => user.click(el),
+});
+
+itAnnouncesWhenTracked('Link with asChild', Link, {
+  props: { asChild: true, children: <a href="#pricing">Pricing</a> },
+  action: 'click',
+  handler: 'onClick',
+  act: (user, el) => user.click(el),
+});
 
 describe('Link', () => {
   it('should navigate to its href', async () => {
