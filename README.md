@@ -23,15 +23,22 @@ That's all the setup. TypeScript reads the types from the package, as long as `m
 
 ```tsx
 import { Button } from '@kiui/react/button';
-import { FormInput } from '@kiui/react/form-input';
+import { Form, FormInput } from '@kiui/react/forms';
 
-export const SignUp = () => (
-  <form>
-    <FormInput label="Email" name="email" type="email" required />
+type SignUpProps = {
+  action: (formData: FormData) => Promise<void>;
+  error?: string;
+};
+
+export const SignUp = ({ action, error }: SignUpProps) => (
+  <Form action={action} aria-label="Sign up">
+    <FormInput label="Email" name="email" type="email" required error={error} />
     <Button type="submit">Sign up</Button>
-  </form>
+  </Form>
 );
 ```
+
+`Form` is a native form that keeps its values after a React action, so an error is quick to fix. Pass `clearOnSubmit` to empty it instead.
 
 Every component has its own path. Groups import several at once:
 

@@ -41,7 +41,7 @@
     "check:size": "size-limit",
     "pack:local": "rm -rf .tmp && mkdir .tmp && npm pack --pack-destination .tmp && mv .tmp/kiui-*.tgz .tmp/kiui.tgz",
     "check:consumer": "pnpm pack:local && pnpm --dir examples/consumer install --force && pnpm check:consumer:app",
-    "wait:npm": "for i in 1 2 3 4 5 6; do npm view @kiui/react@$KIUI_VERSION version --prefer-online | grep -q . && exit 0; sleep 10; done; echo \"@kiui/react@$KIUI_VERSION is not on npm\" >&2; exit 1",
+    "wait:npm": "for i in $(seq 40); do npm view @kiui/react@$KIUI_VERSION version --prefer-online | grep -q . && exit 0; sleep 15; done; echo \"@kiui/react@$KIUI_VERSION is not on npm\" >&2; exit 1",
     "check:consumer:npm": "pnpm wait:npm && pnpm --dir examples/consumer add @kiui/react@$KIUI_VERSION && pnpm check:consumer:app",
     "check:consumer:app": "pnpm --dir examples/consumer typecheck && pnpm --dir examples/consumer build && pnpm --dir examples/consumer check:css",
     "verify": "pnpm build && pnpm lint && pnpm typecheck && pnpm test && pnpm check:publint && pnpm check:types && pnpm check:size && pnpm check:consumer",

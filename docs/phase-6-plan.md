@@ -5,11 +5,11 @@ Phase 5 is merged (`c105520`). Everything the spec lists for `1.0.0` is built, b
 
 **Done when** a new app installs `"@kiui/react": "^1.0.0"` from npm, adds the CSS imports, and imports `@kiui/react/button`.
 
-**Status:** the repo work (sections 1 to 6) is built on `phase-6-release`, and `pnpm verify` passes. Nothing is published. The runbook (section 7) comes next.
+**Status:** the repo work (sections 1 to 6) is built on `phase-6-release`, and `pnpm verify` passes. `0.0.0` is on npm, and the repo is public, which covers steps 1 to 4 of the runbook (section 7). Step 5 is next.
 
 ## What I checked
 - **`kiui` is probably blocked on npm.** An unrelated `ki-ui` exists, and npm rejects a new unscoped name that matches an existing one once punctuation is removed ([its rule](https://blog.npmjs.org/post/168978377570/new-package-moniker-rules.html)). A 404 for `kiui` doesn't show that.
-- **The repo is private.** npm only makes provenance from a public repo.
+- **The repo had to be public.** npm only makes provenance from a public repo.
 - **Trusted publishing** needs npm 11.5.1+, Node 22.14+, and a package that exists on npm. Each publisher names one workflow file. It allows only staged publishing unless "Allow npm publish" is ticked, and expires if it isn't used within 2 days. npm can't limit one to a dist-tag.
 - **npm tokens** are on the way out: npm's docs say publishing directly with one ends in January 2027.
 - **`changesets/action@v2`** uses `version-script` and `publish-script`, and the job's own GitHub token by default.
@@ -43,7 +43,7 @@ Phase 5 is merged (`c105520`). Everything the spec lists for `1.0.0` is built, b
 ## 2. Scripts
 - `verify` runs `typecheck`.
 - `check:consumer:app` typechecks and builds the consumer app. `check:consumer` runs it against the packed tarball, and `check:consumer:npm` against `KIUI_VERSION` from npm.
-- `wait:npm` waits up to a minute for that version to appear on npm.
+- `wait:npm` waits up to ten minutes for that version to appear on npm. `0.0.0` took about five.
 
 ## 3. Workflows (`.github/workflows/`)
 - **`ci.yml`**, on pull requests and `main`: `verify` and `build-storybook`. If a size budget fails, `tooling/size/size-report.ts` writes the table and `gh` posts it. One comment per PR, updated in place. Pull requests from forks get no comment.
@@ -70,7 +70,7 @@ Steps marked **(you)** happen on your machine, GitHub or npmjs.com, with your lo
 1. Commit, and run `pnpm verify`.
 2. **(you)** Turn on two-factor authentication for npm and create the free org `kiui`. If that name is taken, stop: the package name depends on it.
 3. **(you)** On `phase-6-release`: `npm login`, then `pnpm build && npm publish --tag canary --provenance=false`. This publishes `0.0.0`. The flag is needed because npm only makes provenance in CI. npm may also point `latest` at it until `1.0.0`.
-4. **(you)** Make the repo public. First decide about the first commit (`9200430`): its author is your personal email address, and that becomes public too. Keeping it is fine; hiding it means rewriting history.
+4. **(you)** Make the repo public. Done, with the history left as it is.
 5. **(you)** In the repo settings:
    - Actions > General: "Allow GitHub Actions to create and approve pull requests"
    - an environment `release`, limited to `main`
