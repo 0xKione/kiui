@@ -1,0 +1,39 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FormInput field contract > should render with every part 1`] = `
+<div
+  class="flex flex-col gap-1 items-stretch p-0"
+  data-testid="x"
+>
+  <label
+    class="text-base font-medium required-marker"
+    data-testid="x__label"
+    for="field"
+  >
+    Field
+  </label>
+  <input
+    aria-describedby="field-hint field-error"
+    aria-invalid="true"
+    class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 text-base border-danger custom"
+    data-testid="x__input"
+    id="field"
+    required=""
+  />
+  <p
+    class="text-sm font-normal text-secondary"
+    data-testid="x__hint"
+    id="field-hint"
+  >
+    A hint
+  </p>
+  <p
+    class="text-sm font-normal text-danger"
+    data-testid="x__error"
+    id="field-error"
+    role="alert"
+  >
+    An error
+  </p>
+</div>
+`;

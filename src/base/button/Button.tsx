@@ -1,6 +1,6 @@
 // src/base/button/Button.tsx: variants, types and component in one file
 import { cva, type VariantProps } from 'class-variance-authority';
-import { cn, dataIds, type BaseProps } from '../../core';
+import { announce, cn, dataIds, type BaseProps } from '../../core';
 
 export const buttonVariants = cva(
   'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50',
@@ -47,12 +47,16 @@ export type ButtonSize = NonNullable<ButtonVariants['size']>;       // 'sm' | 'm
 export type ButtonProps = Omit<React.ComponentProps<'button'>, 'color'> & ButtonVariants & BaseProps;
 
 export const Button = ({
-  variant, color, size, className, testId, trackingId, type = 'button', ...rest
+  variant, color, size, className, testId, trackingId, type = 'button', onClick, ...rest
 }: ButtonProps) => (
   <button
     type={type}
     className={cn(buttonVariants({ variant, color, size }), className)}
     {...dataIds({ testId, trackingId })}
     {...rest}
+    onClick={(event) => {
+      onClick?.(event);
+      if (trackingId) announce(event.currentTarget, 'click');
+    }}
   />
 );

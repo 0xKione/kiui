@@ -1,7 +1,7 @@
 // src/base/link/Link.tsx: navigates, and always renders an <a> (or the router link it wraps)
 import { Slot } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
-import { cn, dataIds, type BaseProps } from '../../core';
+import { announce, cn, dataIds, type BaseProps } from '../../core';
 import { buttonVariants, type ButtonColor, type ButtonSize, type ButtonVariant } from '../button';
 
 export const linkVariants = cva(
@@ -44,7 +44,7 @@ export type LinkProps = Omit<React.ComponentProps<'a'>, 'href' | 'color' | 'aria
   );
 
 export const Link = ({
-  asChild, variant = 'inline', color, size, href, className, testId, trackingId, ...rest
+  asChild, variant = 'inline', color, size, href, className, testId, trackingId, onClick, ...rest
 }: LinkProps) => {
   const Comp = asChild ? Slot : 'a';
   const look = isTextVariant(variant) ? linkVariants({ variant }) : buttonVariants({ variant, color, size });
@@ -57,6 +57,11 @@ export const Link = ({
       {...dataIds({ testId, trackingId })}
       {...(asChild ? undefined : destination)}
       {...rest}
+      // With asChild, Slot runs the child's own onClick first
+      onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
+        onClick?.(event);
+        if (trackingId) announce(event.currentTarget, 'click');
+      }}
     />
   );
 };

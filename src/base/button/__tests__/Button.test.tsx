@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
+import { itAnnouncesWhenTracked } from '../../../../test-utils/tracking-contract';
 import { Button, type ButtonColor, type ButtonSize, type ButtonVariant } from '../Button';
 
 const variants: ButtonVariant[] = ['solid', 'outline', 'ghost', 'unstyled'];
@@ -13,6 +14,13 @@ const colors: ButtonColor[] = [
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 
 itHonorsTheBaseContract('Button', Button, 'button', { children: 'Save' });
+
+itAnnouncesWhenTracked('Button', Button, {
+  props: { children: 'Save' },
+  action: 'click',
+  handler: 'onClick',
+  act: (user, el) => user.click(el),
+});
 
 describe('Button', () => {
   it('should default to type="button"', async () => {

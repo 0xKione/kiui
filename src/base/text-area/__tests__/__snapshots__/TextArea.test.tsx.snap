@@ -1,0 +1,65 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TextArea > should render the default state 1`] = `
+<textarea
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 text-base border-input h-auto py-2 resize-y"
+  data-testid="x"
+/>
+`;
+
+exports[`TextArea > should render the invalid state 1`] = `
+<textarea
+  aria-invalid="true"
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 text-base border-danger h-auto py-2 resize-y"
+  data-testid="x"
+/>
+`;
+
+exports[`TextArea > should render the lg size 1`] = `
+<textarea
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-4 text-lg border-input h-auto py-2.5 resize-y"
+  data-testid="x"
+/>
+`;
+
+exports[`TextArea > should render the md size 1`] = `
+<textarea
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 text-base border-input h-auto py-2 resize-y"
+  data-testid="x"
+/>
+`;
+
+exports[`TextArea > should render the sm size 1`] = `
+<textarea
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 text-sm border-input h-auto py-1.5 resize-y"
+  data-testid="x"
+/>
+`;
+
+exports[`TextArea > should render with resize set to both 1`] = `
+<textarea
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 text-base border-input h-auto py-2 resize"
+  data-testid="x"
+/>
+`;
+
+exports[`TextArea > should render with resize set to none 1`] = `
+<textarea
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 text-base border-input h-auto py-2 resize-none"
+  data-testid="x"
+/>
+`;
+
+exports[`TextArea > should render with resize set to vertical 1`] = `
+<textarea
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 text-base border-input h-auto py-2 resize-y"
+  data-testid="x"
+/>
+`;
+
+exports[`TextArea contract > should merge className with its own classes 1`] = `
+<textarea
+  class="w-full rounded-md border bg-background text-primary placeholder:text-tertiary outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 px-3 text-base border-input h-auto py-2 resize-y custom"
+  data-testid="x"
+/>
+`;

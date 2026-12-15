@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Form contract > should merge className with its own classes 1`] = `
+<form
+  aria-label="Sign up"
+  class="custom"
+  data-testid="x"
+/>
+`;

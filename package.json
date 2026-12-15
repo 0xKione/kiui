@@ -88,6 +88,7 @@
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
     "size-limit": "^14.3.0",
     "storybook": "^11.0.3",
     "tailwindcss": "^4.3.5",

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Input } from '../../input';
 import { Label, type LabelSize } from '../Label';
 
 const sizes: LabelSize[] = ['caption', 'body', 'subtitle', 'title', 'headline', 'display'];
@@ -45,7 +46,7 @@ export const WithInput: Story = {
   render: (args) => (
     <div className="grid max-w-xs gap-2">
       <Label {...args} />
-      <input id="email" required={args.required} className="rounded-md border border-border px-3 py-2" />
+      <Input id="email" required={args.required} />
     </div>
   ),
 };
