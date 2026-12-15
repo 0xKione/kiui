@@ -1,4 +1,4 @@
-// @kiui/base: the base components (Button, Input, Link, …)
+// @kiui/react/base: the base components (Button, Input, Link, …)
 export * from './button';
 export * from './link';
 export * from './text';

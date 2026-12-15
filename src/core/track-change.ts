@@ -1,4 +1,4 @@
-// src/core/track-change.ts: the React side of tracking, kept out of track.ts so kiui/tracking doesn't import React
+// src/core/track-change.ts: the React side of tracking, kept out of track.ts so @kiui/react/tracking doesn't import React
 import { useCallback } from 'react';
 import { announce } from './track';
 

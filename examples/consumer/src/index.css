@@ -1,2 +1,2 @@
 @import "tailwindcss";
-@import "kiui/theme.css";
+@import "@kiui/react/theme.css";

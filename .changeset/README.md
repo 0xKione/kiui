@@ -1,6 +1,6 @@
 # Changesets
 
-Every PR that changes what `kiui` ships adds a changeset: run `pnpm changeset`, pick
+Every PR that changes what `@kiui/react` ships adds a changeset: run `pnpm changeset`, pick
 patch, minor or major, and write a one-line summary. The release workflow turns the
 changesets into a version bump and a `CHANGELOG.md` entry.
 

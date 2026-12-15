@@ -1,8 +1,8 @@
 # KiUI
 
-React 19 component library: Tailwind v4 themes, `class-variance-authority` variants, one npm package (`kiui`) with an import path per component and per group.
+React 19 component library: Tailwind v4 themes, `class-variance-authority` variants, one npm package (`@kiui/react`) with an import path per component and per group.
 
-The spec is the **KiUI component library** Claude Doc (claude.ai artifact `4oa7toQKRrnCT7Mhqhwhpc`). `docs/phase-0-plan.md` records where the repo departs from it. Propose changes to the spec as suggestions in the doc, not direct edits.
+The spec is the **KiUI component library** Claude Doc (claude.ai artifact `4oa7toQKRrnCT7Mhqhwhpc`). `docs/phase-0-plan.md` records where the repo departs from it, and `docs/phase-6-plan.md` covers the move from `kiui` to `@kiui/react`. Propose changes to the spec as suggestions in the doc, not direct edits.
 
 ## Commands
 | Command | What it does |
@@ -13,8 +13,10 @@ The spec is the **KiUI component library** Claude Doc (claude.ai artifact `4oa7t
 | `pnpm test:update` | Vitest, rewriting snapshots to match. Add a name to limit it: `pnpm test:update Tag.test` |
 | `pnpm typecheck` | `tsc --noEmit` on TypeScript 7 |
 | `pnpm check:publint`, `pnpm check:types`, `pnpm check:size` | Package checks; run them after `pnpm build` |
+| `pnpm check:consumer` | Packs the library, then typechecks and builds `examples/consumer` against it |
+| `pnpm check:consumer:npm` | The same against a version on npm, from `KIUI_VERSION`. For CI: it edits `examples/consumer/package.json` |
 | `pnpm storybook` | Storybook on port 6006 |
-| `pnpm verify` | Everything a release runs |
+| `pnpm verify` | Everything a release runs: build, lint, typecheck, tests, the package checks and `check:consumer` |
 
 Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 
@@ -26,16 +28,18 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 
 ## Source layout
 - `src/core/`: `cn`, `dataIds`, `childId`, `BaseProps`, and `announce` and `useTrackChange` for tracking
-- `src/base/`: base components (Button, Input, Link, …), exported as `kiui/base` and `kiui/<name>`
-- `src/compositions/`: components built from base ones (FormField, …), exported as `kiui/compositions`
+- `src/base/`: base components (Button, Input, Link, …), exported as `@kiui/react/base` and `@kiui/react/<name>`
+- `src/compositions/`: components built from base ones (FormField, …), exported as `@kiui/react/compositions`
 - `src/forms/`: re-exports only
-- `src/theme/`, `src/vite/`: self-contained
-- `src/tracking/`: uses only `src/core/track.ts`, which imports nothing, so `kiui/tracking` has no dependencies. React code for tracking goes in `src/core/track-change.ts`
+- `src/theme/`: self-contained
+- `src/tracking/`: uses only `src/core/track.ts`, which imports nothing, so `@kiui/react/tracking` has no dependencies. React code for tracking goes in `src/core/track-change.ts`
 - Write components as arrow functions: `export const Button = ({ … }: ButtonProps) => …`. Use a block body only when there's something before the `return`.
-- Use relative imports in `src/`. `kiui`, `kiui/*` and `@kiui/*` are for apps.
+- Use relative imports in `src/`. `@kiui/react/*` is for apps.
 - Layers only import downward. `kiui/layer-boundaries` enforces this; its allow-list is `LAYER_ALLOWS` in `tooling/oxlint/kiui-plugin.ts`.
 - Group `index.ts` files and everything in `src/forms/` only re-export (`export * from`, `export { … } from`).
 - Variant classes in `cva()` use semantic tokens only (`bg-primary`, not `bg-blue-500` or `bg-[#1a73e8]`).
+- `cn()` only knows the Tailwind class groups in `src/core/merge-config.ts`. A utility that's new to KiUI may need its group added there, and `cn.test.ts` fails until it is.
+- A new export path needs a size budget in `.size-limit.ts`. `pnpm check:size` fails without one. Raise a budget only in the PR that needs it, with the reason in its description.
 
 ## Naming
 - Component files are PascalCase, folders lowercase: `button/Button.tsx`, `button/__tests__/Button.test.tsx`, `button/__stories__/Button.stories.tsx`.

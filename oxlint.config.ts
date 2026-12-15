@@ -16,14 +16,14 @@ export default defineConfig({
     {
       files: ['src/**'],
       rules: {
-        // Library code imports itself relatively; the @kiui/* prefix is for apps only
+        // Library code imports itself relatively; @kiui/react is for apps only
         'no-restricted-imports': [
           'error',
           {
             patterns: [
               {
-                group: ['kiui', 'kiui/*', '@kiui/*'],
-                message: 'Inside src/, import relatively (e.g. ../../base/input), never kiui or @kiui/*.',
+                group: ['@kiui/*'],
+                message: 'Inside src/, import relatively (e.g. ../../base/input), never @kiui/react.',
               },
             ],
           },

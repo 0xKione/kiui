@@ -29,7 +29,6 @@ export default defineConfig({
     'compositions/index': 'src/compositions/index.ts',
     'forms/index': 'src/forms/index.ts',
     'tracking/index': 'src/tracking/observe-tracking.ts',
-    'vite/index': 'src/vite/plugin.ts',
   },
   format: ['esm'],
   platform: 'neutral',
@@ -37,6 +36,6 @@ export default defineConfig({
   fixedExtension: false, // .js / .d.ts, matching the exports map
   tsconfig: 'tsconfig.build.json',
   clean: true,
-  deps: { neverBundle: [/^react(-dom)?(\/|$)/, /^vite(\/|$)/] },
+  deps: { neverBundle: [/^react(-dom)?(\/|$)/] },
   onSuccess: 'cp src/theme/theme.css dist/theme.css',
 });

@@ -1,4 +1,4 @@
-// @kiui/forms: re-exports the form-related base components and compositions
+// @kiui/react/forms: re-exports the form-related base components and compositions
 export * from '../base/input';
 export * from '../base/text-area';
 export * from '../base/select';
