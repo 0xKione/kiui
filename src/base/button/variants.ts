@@ -11,11 +11,11 @@ export const buttonVariants = cva(
       variant: {
         solid: 'bg-tone text-tone-foreground hover:bg-tone-hover',
         // Only a 5% tint on hover: a stronger one drops the text's contrast too far below 4.5:1
-        outline: 'border border-current text-tone hover:bg-tone/5',
-        ghost: 'text-tone hover:text-tone-hover',
+        outline: 'border border-tone text-tone-text hover:bg-tone/5',
+        ghost: 'text-tone-text hover:text-tone-text-hover',
         unstyled: '', // never uses the color
       },
-      // Each tone-* utility in theme.css sets the variables behind bg-tone and text-tone
+      // Each tone-* utility in theme.css sets the variables behind bg-tone and text-tone-text
       color: {
         'brand-primary': 'tone-brand-primary',
         'brand-secondary': 'tone-brand-secondary',

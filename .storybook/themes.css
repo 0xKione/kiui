@@ -1,23 +1,33 @@
-/* Storybook's sample themes, picked from the toolbar. Apps define their own the same way */
+/*
+ * Storybook's sample themes, picked from the toolbar. Apps define their own the same way.
+ * The dark one is the README's, and theme.test.ts keeps the two the same
+ */
 [data-theme='dark'] {
   color-scheme: dark; /* scrollbars and native controls */
-  --color-background: oklch(0.16 0 0);
-  --color-muted: oklch(0.26 0 0);
-  --color-border: oklch(0.3 0 0);
+  --color-background: #1f2227;
+  --color-surface: #282c33;
+  --color-surface-raised: #2e333b;
+  --color-surface-sunken: #181a1e;
+  --color-muted: #363b45;
+  --color-border: oklch(0.38 0 0);
+
   --color-primary: oklch(0.96 0 0);
   --color-primary-foreground: oklch(0.21 0 0);
-  --color-secondary: oklch(0.708 0 0);
+  --color-secondary: oklch(0.75 0 0);
   --color-secondary-foreground: oklch(0.21 0 0);
   --color-tertiary: oklch(0.556 0 0);
   --color-tertiary-foreground: oklch(0.99 0 0);
+
   --color-brand-primary: #60a5fa;
   --color-brand-primary-foreground: oklch(0.21 0 0);
-  --color-brand-secondary: #a78bfa;
-  --color-brand-secondary-foreground: oklch(0.21 0 0);
+  --color-brand-secondary: #8b5cf6;
+  --color-brand-secondary-foreground: oklch(0.16 0 0);
+  --color-brand-secondary-hover: #9d75f8; /* the default hover is darker, too dark for its foreground */
   --color-brand-tertiary: #22d3ee;
   --color-brand-tertiary-foreground: oklch(0.21 0 0);
   --color-brand-accent: #e879f9;
   --color-brand-accent-foreground: oklch(0.21 0 0);
+
   --color-confirm: #4ade80;
   --color-confirm-foreground: oklch(0.21 0 0);
   --color-danger: #f87171;

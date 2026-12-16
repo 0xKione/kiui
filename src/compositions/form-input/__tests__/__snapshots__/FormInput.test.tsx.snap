@@ -28,7 +28,7 @@ exports[`FormInput field contract > should render with every part 1`] = `
     A hint
   </p>
   <p
-    class="text-sm font-normal text-danger"
+    class="text-sm font-normal tone-danger text-tone-text"
     data-testid="x__error"
     id="field-error"
     role="alert"

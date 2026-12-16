@@ -4,7 +4,7 @@ import { cn, dataIds, type BaseProps } from '../../core';
 
 export const tagVariants = cva(
   // Only a 5% fill: a stronger one drops the text's contrast too far below 4.5:1
-  'inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone',
+  'inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone-text',
   {
     variants: {
       // The same tone-* utilities as Button. The border, fill and text all follow the one color

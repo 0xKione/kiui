@@ -3,7 +3,7 @@
 exports[`Icon > should render any react-icons icon passed as icon 1`] = `
 <svg
   aria-hidden="true"
-  class="inline-block shrink-0 align-text-bottom text-danger size-6"
+  class="inline-block shrink-0 align-text-bottom tone-danger text-tone-text size-6"
   data-testid="x"
   fill="none"
   height="1em"
@@ -81,7 +81,7 @@ exports[`Icon > should render the arrow-right icon 1`] = `
 exports[`Icon > should render the brand-accent color 1`] = `
 <svg
   aria-hidden="true"
-  class="inline-block shrink-0 align-text-bottom text-brand-accent"
+  class="inline-block shrink-0 align-text-bottom tone-brand-accent text-tone-text"
   data-testid="x"
   fill="none"
   height="1em"
@@ -102,7 +102,7 @@ exports[`Icon > should render the brand-accent color 1`] = `
 exports[`Icon > should render the brand-primary color 1`] = `
 <svg
   aria-hidden="true"
-  class="inline-block shrink-0 align-text-bottom text-brand-primary"
+  class="inline-block shrink-0 align-text-bottom tone-brand-primary text-tone-text"
   data-testid="x"
   fill="none"
   height="1em"
@@ -123,7 +123,7 @@ exports[`Icon > should render the brand-primary color 1`] = `
 exports[`Icon > should render the brand-secondary color 1`] = `
 <svg
   aria-hidden="true"
-  class="inline-block shrink-0 align-text-bottom text-brand-secondary"
+  class="inline-block shrink-0 align-text-bottom tone-brand-secondary text-tone-text"
   data-testid="x"
   fill="none"
   height="1em"
@@ -144,7 +144,7 @@ exports[`Icon > should render the brand-secondary color 1`] = `
 exports[`Icon > should render the brand-tertiary color 1`] = `
 <svg
   aria-hidden="true"
-  class="inline-block shrink-0 align-text-bottom text-brand-tertiary"
+  class="inline-block shrink-0 align-text-bottom tone-brand-tertiary text-tone-text"
   data-testid="x"
   fill="none"
   height="1em"
@@ -294,7 +294,7 @@ exports[`Icon > should render the close icon 1`] = `
 exports[`Icon > should render the confirm color 1`] = `
 <svg
   aria-hidden="true"
-  class="inline-block shrink-0 align-text-bottom text-confirm"
+  class="inline-block shrink-0 align-text-bottom tone-confirm text-tone-text"
   data-testid="x"
   fill="none"
   height="1em"
@@ -344,7 +344,7 @@ exports[`Icon > should render the copy icon 1`] = `
 exports[`Icon > should render the danger color 1`] = `
 <svg
   aria-hidden="true"
-  class="inline-block shrink-0 align-text-bottom text-danger"
+  class="inline-block shrink-0 align-text-bottom tone-danger text-tone-text"
   data-testid="x"
   fill="none"
   height="1em"
@@ -926,7 +926,7 @@ exports[`Icon > should render the user icon 1`] = `
 exports[`Icon > should render the warning color 1`] = `
 <svg
   aria-hidden="true"
-  class="inline-block shrink-0 align-text-bottom text-warning"
+  class="inline-block shrink-0 align-text-bottom tone-warning text-tone-text"
   data-testid="x"
   fill="none"
   height="1em"

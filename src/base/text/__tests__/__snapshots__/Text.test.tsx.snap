@@ -103,7 +103,7 @@ exports[`Text > should render the body size 1`] = `
 
 exports[`Text > should render the brand-accent color 1`] = `
 <p
-  class="text-base font-normal text-brand-accent"
+  class="text-base font-normal tone-brand-accent text-tone-text"
   data-testid="x"
 >
   Copy
@@ -112,7 +112,7 @@ exports[`Text > should render the brand-accent color 1`] = `
 
 exports[`Text > should render the brand-primary color 1`] = `
 <p
-  class="text-base font-normal text-brand-primary"
+  class="text-base font-normal tone-brand-primary text-tone-text"
   data-testid="x"
 >
   Copy
@@ -121,7 +121,7 @@ exports[`Text > should render the brand-primary color 1`] = `
 
 exports[`Text > should render the brand-secondary color 1`] = `
 <p
-  class="text-base font-normal text-brand-secondary"
+  class="text-base font-normal tone-brand-secondary text-tone-text"
   data-testid="x"
 >
   Copy
@@ -130,7 +130,7 @@ exports[`Text > should render the brand-secondary color 1`] = `
 
 exports[`Text > should render the brand-tertiary color 1`] = `
 <p
-  class="text-base font-normal text-brand-tertiary"
+  class="text-base font-normal tone-brand-tertiary text-tone-text"
   data-testid="x"
 >
   Copy
@@ -158,7 +158,7 @@ exports[`Text > should render the child element with its classes, IDs and ref wh
 
 exports[`Text > should render the confirm color 1`] = `
 <p
-  class="text-base font-normal text-confirm"
+  class="text-base font-normal tone-confirm text-tone-text"
   data-testid="x"
 >
   Copy
@@ -167,7 +167,7 @@ exports[`Text > should render the confirm color 1`] = `
 
 exports[`Text > should render the danger color 1`] = `
 <p
-  class="text-base font-normal text-danger"
+  class="text-base font-normal tone-danger text-tone-text"
   data-testid="x"
 >
   Copy
@@ -257,7 +257,7 @@ exports[`Text > should render the title size 1`] = `
 
 exports[`Text > should render the warning color 1`] = `
 <p
-  class="text-base font-normal text-warning"
+  class="text-base font-normal tone-warning text-tone-text"
   data-testid="x"
 >
   Copy
