@@ -81,7 +81,67 @@ Override the brand colors after the imports. Give each one a foreground that's r
 }
 ```
 
-Hover shades, links and the focus ring follow the brand color. To theme part of a page, set the same variables on any selector, such as `[data-theme='acme']`.
+Hover shades, links and the focus ring follow the brand color. So does colored text. `text-brand-primary` and `text-danger` are mixed toward `--color-primary` to make them easier to read, so they're a slightly different shade from `bg-brand-primary` and `bg-danger`. To choose the shade yourself, set `--text-color-brand-primary`.
+
+On a light page, pick brand colors dark enough to read. Bright yellows, greens and cyans need a darker shade.
+
+`tertiary` is for placeholders and decoration. It's too faint for text that people need to read.
+
+### Dark theme
+
+KiUI doesn't ship a dark theme, because most apps have their own colors. Copy this one to start from:
+
+```css
+[data-theme='dark'] {
+  color-scheme: dark; /* scrollbars and native controls */
+  --color-background: #1f2227;
+  --color-surface: #282c33;
+  --color-surface-raised: #2e333b;
+  --color-surface-sunken: #181a1e;
+  --color-muted: #363b45;
+  --color-border: oklch(0.38 0 0);
+
+  --color-primary: oklch(0.96 0 0);
+  --color-primary-foreground: oklch(0.21 0 0);
+  --color-secondary: oklch(0.75 0 0);
+  --color-secondary-foreground: oklch(0.21 0 0);
+  --color-tertiary: oklch(0.556 0 0);
+  --color-tertiary-foreground: oklch(0.99 0 0);
+
+  --color-brand-primary: #60a5fa;
+  --color-brand-primary-foreground: oklch(0.21 0 0);
+  --color-brand-secondary: #8b5cf6;
+  --color-brand-secondary-foreground: oklch(0.16 0 0);
+  --color-brand-secondary-hover: #9d75f8; /* the default hover is darker, too dark for its foreground */
+  --color-brand-tertiary: #22d3ee;
+  --color-brand-tertiary-foreground: oklch(0.21 0 0);
+  --color-brand-accent: #e879f9;
+  --color-brand-accent-foreground: oklch(0.21 0 0);
+
+  --color-confirm: #4ade80;
+  --color-confirm-foreground: oklch(0.21 0 0);
+  --color-danger: #f87171;
+  --color-danger-foreground: oklch(0.21 0 0);
+}
+```
+
+Turn it on with `<html data-theme="dark">`, and give `<body>` the page's colors with `class="bg-background text-primary"`.
+
+- **Set a theme on `<html>`**, not on `<body>` or a section. Links, hover shades and the focus ring are worked out from your colors there, so a theme further down wouldn't reach them.
+- **Use lighter brand colors than in a light theme.** Colored text adjusts itself, but the light theme's colors are still too dark to read easily on a raised surface, and some are on a Card too.
+- **To follow the system setting**, put the same variables on `:root` inside `@media (prefers-color-scheme: dark)`.
+
+Each background has a job:
+
+| Token | Use it for |
+|---|---|
+| `background` | The page |
+| `surface` | Panels, such as Card |
+| `surface-raised` | Anything that floats above the page, such as a menu |
+| `surface-sunken` | Inset areas, such as a code block |
+| `muted` | Quiet fills. Colored text can be hard to read on it |
+
+Until a theme sets them, `surface` and `surface-raised` match the page, and `surface-sunken` is the page's color with a hint of the text color.
 
 ## Styling with `className`
 

@@ -21,7 +21,7 @@ export const Card = ({
 }: CardProps) => (
   <Stack
     padding={padding}
-    className={cn('rounded-md border border-border bg-background text-primary', className)}
+    className={cn('rounded-md border border-border bg-surface text-primary', className)}
     testId={testId}
     trackingId={trackingId}
     {...rest}

@@ -52,18 +52,3 @@ export const WithIcon: Story = {
     </Tag>
   ),
 };
-
-// An app's own brand color on a dark page: the border, fill and text all follow it
-export const CustomBrand: Story = {
-  name: 'Custom brand',
-  parameters: { controls: { disable: true } },
-  render: () => (
-    <div
-      className="flex gap-2 bg-background p-6"
-      style={{ '--color-brand-primary': '#a78bfa', '--color-background': '#1f2227' } as React.CSSProperties}
-    >
-      <Tag>React</Tag>
-      <Tag>TypeScript</Tag>
-    </div>
-  ),
-};

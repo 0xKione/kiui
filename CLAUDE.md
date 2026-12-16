@@ -47,6 +47,10 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - Layers only import downward. `kiui/layer-boundaries` enforces this; its allow-list is `LAYER_ALLOWS` in `tooling/oxlint/kiui-plugin.ts`.
 - Group `index.ts` files and everything in `src/forms/` only re-export (`export * from`, `export { … } from`).
 - Variant classes in `cva()` use semantic tokens only (`bg-primary`, not `bg-blue-500` or `bg-[#1a73e8]`).
+- `tone` is whichever color a component was given. A component with a `color` prop sets `tone-*` for that color, and draws with `bg-tone`, `border-tone` and `text-tone`. A part with one fixed color uses it directly, such as `border-danger`.
+- `text-danger` is a readable version of `bg-danger`, not the same shade. `text-*` classes use `--text-color-*` from `theme.css` when there is one, and every other class uses `--color-*`. A new color needs both.
+- Panels use `bg-surface`, not `bg-background`.
+- A theme goes on `<html>`, never on part of a page, because derived tokens are worked out there. `theme.test.ts` checks contrast in the light, dark and Acme themes. The README and `.storybook/themes.css` hold the same dark theme, so change both.
 - `cn()` only knows the Tailwind class groups in `src/core/merge-config.ts`. A utility that's new to KiUI may need its group added there, and `cn.test.ts` fails until it is.
 - A new export path needs a size budget in `.size-limit.ts`. `pnpm check:size` fails without one. Raise a budget only in the PR that needs it, with the reason in its description.
 

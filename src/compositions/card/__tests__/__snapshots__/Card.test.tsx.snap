@@ -10,35 +10,35 @@ exports[`Card > should render its title as a level 3 heading 1`] = `
 
 exports[`Card > should render the lg padding 1`] = `
 <div
-  class="flex flex-col gap-4 items-stretch p-6 rounded-md border border-border bg-background text-primary"
+  class="flex flex-col gap-4 items-stretch p-6 rounded-md border border-border bg-surface text-primary"
   data-testid="x"
 />
 `;
 
 exports[`Card > should render the md padding 1`] = `
 <div
-  class="flex flex-col gap-4 items-stretch p-4 rounded-md border border-border bg-background text-primary"
+  class="flex flex-col gap-4 items-stretch p-4 rounded-md border border-border bg-surface text-primary"
   data-testid="x"
 />
 `;
 
 exports[`Card > should render the none padding 1`] = `
 <div
-  class="flex flex-col gap-4 items-stretch p-0 rounded-md border border-border bg-background text-primary"
+  class="flex flex-col gap-4 items-stretch p-0 rounded-md border border-border bg-surface text-primary"
   data-testid="x"
 />
 `;
 
 exports[`Card > should render the sm padding 1`] = `
 <div
-  class="flex flex-col gap-4 items-stretch p-2 rounded-md border border-border bg-background text-primary"
+  class="flex flex-col gap-4 items-stretch p-2 rounded-md border border-border bg-surface text-primary"
   data-testid="x"
 />
 `;
 
 exports[`Card contract > should merge className with its own classes 1`] = `
 <div
-  class="flex flex-col gap-4 items-stretch p-4 rounded-md border border-border bg-background text-primary custom"
+  class="flex flex-col gap-4 items-stretch p-4 rounded-md border border-border bg-surface text-primary custom"
   data-testid="x"
   role="group"
 />

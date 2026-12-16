@@ -1,10 +1,22 @@
 /* src/theme/theme.css, imported as @kiui/react/theme.css */
 @source "./";   /* Tailwind scans the KiUI build this file ships in */
 
+/*
+ * Set a theme on <html>, never on part of a page. Tokens derived from other tokens are worked out
+ * there, so a theme further down the page would leave links, rings and hover colors behind
+ */
 @theme {
   --color-background: oklch(1 0 0);
   --color-muted: oklch(0.96 0 0); /* a background, not a text color */
   --color-border: oklch(0.92 0 0);
+
+  /*
+   * Surfaces follow the page until a theme sets them: surface for panels such as Card, raised for
+   * what floats above them, and sunken for inset areas
+   */
+  --color-surface: var(--color-background);
+  --color-surface-raised: var(--color-surface);
+  --color-surface-sunken: color-mix(in oklab, var(--color-background) 97%, var(--color-primary));
 
   /*
    * Neutrals: Tailwind's neutral-800, 600 and 400. primary and secondary meet WCAG AA as text.
@@ -37,25 +49,41 @@
   --color-warning-foreground: oklch(0.21 0 0);
   --color-danger: #dc2626;
   --color-danger-foreground: oklch(0.99 0 0);
-  --radius-md: 0.5rem;
-  --font-sans: system-ui, sans-serif;
-}
 
-/*
- * Tokens derived from other tokens are inlined, so utilities read var(--color-brand-primary)
- * directly. A runtime override of --color-brand-primary on any subtree ([data-tenant], inline
- * style) then reaches ring, link and hover colors too, instead of staying fixed at :root
- */
-@theme inline {
   --color-ring: var(--color-brand-primary);
-  --color-link: var(--color-brand-primary);
+  --color-link: var(--text-color-brand-primary);
+
+  /*
+   * What text-* classes use, so text-danger is a readable version of bg-danger. Tailwind looks for
+   * --text-color-* before --color-*, and only for text.
+   *
+   * A good fill can be hard to read as text, so each color is mixed toward --color-primary, the page's
+   * text color. That darkens it in a light theme and lightens it in a dark one. Warning is so light
+   * that it needs more
+   */
+  --text-color-brand-primary: color-mix(in oklab, var(--color-brand-primary) 70%, var(--color-primary));
+  --text-color-brand-secondary: color-mix(in oklab, var(--color-brand-secondary) 70%, var(--color-primary));
+  --text-color-brand-tertiary: color-mix(in oklab, var(--color-brand-tertiary) 70%, var(--color-primary));
+  --text-color-brand-accent: color-mix(in oklab, var(--color-brand-accent) 70%, var(--color-primary));
+  --text-color-confirm: color-mix(in oklab, var(--color-confirm) 70%, var(--color-primary));
+  --text-color-warning: color-mix(in oklab, var(--color-warning) 50%, var(--color-primary));
+  --text-color-danger: color-mix(in oklab, var(--color-danger) 70%, var(--color-primary));
+
+  --text-color-brand-primary-hover: color-mix(in oklab, var(--color-brand-primary) 50%, var(--color-primary));
+  --text-color-brand-secondary-hover: color-mix(in oklab, var(--color-brand-secondary) 50%, var(--color-primary));
+  --text-color-brand-tertiary-hover: color-mix(in oklab, var(--color-brand-tertiary) 50%, var(--color-primary));
+  --text-color-brand-accent-hover: color-mix(in oklab, var(--color-brand-accent) 50%, var(--color-primary));
+  --text-color-confirm-hover: color-mix(in oklab, var(--color-confirm) 50%, var(--color-primary));
+  --text-color-warning-hover: color-mix(in oklab, var(--color-warning) 30%, var(--color-primary));
+  --text-color-danger-hover: color-mix(in oklab, var(--color-danger) 50%, var(--color-primary));
 
   /* Control borders need 3:1 (WCAG 1.4.11), which --color-border doesn't meet. Halfway works in dark themes too */
   --color-input: color-mix(in oklab, var(--color-primary) 50%, var(--color-background));
 
   /*
    * Hover shades for solid buttons: each color mixed 10% toward black. Darkening keeps every
-   * foreground above 4.5:1. Fading to /90 over a white page drops the light ones to about 4.1:1
+   * foreground above 4.5:1. Fading to /90 over a white page drops the light ones to about 4.1:1.
+   * A theme with a dark foreground on a mid-tone color needs a lighter hover of its own
    */
   --color-brand-primary-hover: color-mix(in oklab, var(--color-brand-primary) 90%, black);
   --color-brand-secondary-hover: color-mix(in oklab, var(--color-brand-secondary) 90%, black);
@@ -70,74 +98,103 @@
   /* primary is already dark, so it moves toward the page instead. That works in dark themes too */
   --color-primary-hover: color-mix(in oklab, var(--color-primary) 85%, var(--color-background));
 
-  /* Whatever color a tone-* utility set, so bg-tone, text-tone and hover:bg-tone-hover follow it */
-  --color-tone: var(--tone);
-  --color-tone-foreground: var(--tone-foreground);
-  --color-tone-hover: var(--tone-hover);
+  /* The current color: brand-primary until a tone-* utility sets another */
+  --color-tone: var(--color-brand-primary);
+  --color-tone-foreground: var(--color-brand-primary-foreground);
+  --color-tone-hover: var(--color-brand-primary-hover);
+  --text-color-tone: var(--text-color-brand-primary);
+  --text-color-tone-hover: var(--text-color-brand-primary-hover);
+
+  --radius-md: 0.5rem;
+  --font-sans: system-ui, sans-serif;
 }
 
 /*
- * A component's color, kept apart from its shape: its color variant picks the tone-* utility,
- * and its other variants use bg-tone and text-tone. A new color is one utility here
+ * A component's color, kept apart from its shape: its color variant picks the tone-* utility, and
+ * its other variants use bg-tone, border-tone and text-tone. A new color is one utility here, with its
+ * tokens above.
+ *
+ * secondary and tertiary mix their text here, because text-secondary and text-tertiary are the colors
+ * themselves. tertiary still falls short of 4.5:1, so keep it for placeholders and decoration
  */
 @utility tone-brand-primary {
-  --tone: var(--color-brand-primary);
-  --tone-foreground: var(--color-brand-primary-foreground);
-  --tone-hover: --theme(--color-brand-primary-hover);
+  --color-tone: var(--color-brand-primary);
+  --color-tone-foreground: var(--color-brand-primary-foreground);
+  --color-tone-hover: var(--color-brand-primary-hover);
+  --text-color-tone: var(--text-color-brand-primary);
+  --text-color-tone-hover: var(--text-color-brand-primary-hover);
 }
 
 @utility tone-brand-secondary {
-  --tone: var(--color-brand-secondary);
-  --tone-foreground: var(--color-brand-secondary-foreground);
-  --tone-hover: --theme(--color-brand-secondary-hover);
+  --color-tone: var(--color-brand-secondary);
+  --color-tone-foreground: var(--color-brand-secondary-foreground);
+  --color-tone-hover: var(--color-brand-secondary-hover);
+  --text-color-tone: var(--text-color-brand-secondary);
+  --text-color-tone-hover: var(--text-color-brand-secondary-hover);
 }
 
 @utility tone-brand-tertiary {
-  --tone: var(--color-brand-tertiary);
-  --tone-foreground: var(--color-brand-tertiary-foreground);
-  --tone-hover: --theme(--color-brand-tertiary-hover);
+  --color-tone: var(--color-brand-tertiary);
+  --color-tone-foreground: var(--color-brand-tertiary-foreground);
+  --color-tone-hover: var(--color-brand-tertiary-hover);
+  --text-color-tone: var(--text-color-brand-tertiary);
+  --text-color-tone-hover: var(--text-color-brand-tertiary-hover);
 }
 
 @utility tone-brand-accent {
-  --tone: var(--color-brand-accent);
-  --tone-foreground: var(--color-brand-accent-foreground);
-  --tone-hover: --theme(--color-brand-accent-hover);
+  --color-tone: var(--color-brand-accent);
+  --color-tone-foreground: var(--color-brand-accent-foreground);
+  --color-tone-hover: var(--color-brand-accent-hover);
+  --text-color-tone: var(--text-color-brand-accent);
+  --text-color-tone-hover: var(--text-color-brand-accent-hover);
 }
 
 @utility tone-primary {
-  --tone: var(--color-primary);
-  --tone-foreground: var(--color-primary-foreground);
-  --tone-hover: --theme(--color-primary-hover);
+  --color-tone: var(--color-primary);
+  --color-tone-foreground: var(--color-primary-foreground);
+  --color-tone-hover: var(--color-primary-hover);
+  --text-color-tone: var(--color-primary);
+  --text-color-tone-hover: var(--color-primary-hover);
 }
 
 @utility tone-secondary {
-  --tone: var(--color-secondary);
-  --tone-foreground: var(--color-secondary-foreground);
-  --tone-hover: --theme(--color-secondary-hover);
+  --color-tone: var(--color-secondary);
+  --color-tone-foreground: var(--color-secondary-foreground);
+  --color-tone-hover: var(--color-secondary-hover);
+  --text-color-tone: color-mix(in oklab, var(--color-secondary) 70%, var(--color-primary));
+  --text-color-tone-hover: color-mix(in oklab, var(--color-secondary) 50%, var(--color-primary));
 }
 
 @utility tone-tertiary {
-  --tone: var(--color-tertiary);
-  --tone-foreground: var(--color-tertiary-foreground);
-  --tone-hover: --theme(--color-tertiary-hover);
+  --color-tone: var(--color-tertiary);
+  --color-tone-foreground: var(--color-tertiary-foreground);
+  --color-tone-hover: var(--color-tertiary-hover);
+  --text-color-tone: color-mix(in oklab, var(--color-tertiary) 70%, var(--color-primary));
+  --text-color-tone-hover: color-mix(in oklab, var(--color-tertiary) 50%, var(--color-primary));
 }
 
 @utility tone-confirm {
-  --tone: var(--color-confirm);
-  --tone-foreground: var(--color-confirm-foreground);
-  --tone-hover: --theme(--color-confirm-hover);
+  --color-tone: var(--color-confirm);
+  --color-tone-foreground: var(--color-confirm-foreground);
+  --color-tone-hover: var(--color-confirm-hover);
+  --text-color-tone: var(--text-color-confirm);
+  --text-color-tone-hover: var(--text-color-confirm-hover);
 }
 
 @utility tone-warning {
-  --tone: var(--color-warning);
-  --tone-foreground: var(--color-warning-foreground);
-  --tone-hover: --theme(--color-warning-hover);
+  --color-tone: var(--color-warning);
+  --color-tone-foreground: var(--color-warning-foreground);
+  --color-tone-hover: var(--color-warning-hover);
+  --text-color-tone: var(--text-color-warning);
+  --text-color-tone-hover: var(--text-color-warning-hover);
 }
 
 @utility tone-danger {
-  --tone: var(--color-danger);
-  --tone-foreground: var(--color-danger-foreground);
-  --tone-hover: --theme(--color-danger-hover);
+  --color-tone: var(--color-danger);
+  --color-tone-foreground: var(--color-danger-foreground);
+  --color-tone-hover: var(--color-danger-hover);
+  --text-color-tone: var(--text-color-danger);
+  --text-color-tone-hover: var(--text-color-danger-hover);
 }
 
 /*
@@ -148,7 +205,7 @@
   &::after {
     content: "*";
     content: "*" / "";
-    color: var(--color-danger);
+    color: var(--text-color-danger);
     margin-inline-start: --spacing(0.5);
   }
 }
