@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { itHonorsTheFormContract } from '../../../../test-utils/form-contract';
 import { itAnnouncesChangeOnBlur, itAnnouncesWhenTracked } from '../../../../test-utils/tracking-contract';
-import { Input, type InputSize, type InputState } from '../Input';
+import { Input, type InputSize, type InputState } from '..';
 
 const sizes: InputSize[] = ['sm', 'md', 'lg'];
 const states: InputState[] = ['default', 'invalid'];

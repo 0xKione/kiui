@@ -1,5 +1,0 @@
-{
-  "compilerOptions": {
-    "paths": { "@kiui/*": ["../dist/*/index.d.ts"] }
-  }
-}

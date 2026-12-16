@@ -84,7 +84,7 @@ tester.run('layer-boundaries', rules['layer-boundaries'], {
     { code: "import { observeTracking } from '../tracking';", filename: file('src/base/index.ts'), errors: [{ messageId: 'forbidden' }] },
     { code: "export * from '../../forms';", filename: file('src/compositions/card/index.ts'), errors: [{ messageId: 'forbidden' }] },
     { code: "import { Button } from '../base/button';", filename: file('src/core/x.ts'), errors: [{ messageId: 'forbidden' }] },
-    { code: "const m = import('../../vite/plugin');", filename: file('src/compositions/card/Card.tsx'), errors: [{ messageId: 'forbidden' }] },
+    { code: "const m = import('../../tracking/observe-tracking');", filename: file('src/compositions/card/Card.tsx'), errors: [{ messageId: 'forbidden' }] },
     { code: "import x from '../../../test-utils/x';", filename: file('src/base/button/Button.tsx'), errors: [{ messageId: 'outsideSrc' }] },
     { code: "import { cn } from '../core';", filename: file('src/widgets/thing.ts'), errors: [{ messageId: 'unknownLayer' }] },
   ],

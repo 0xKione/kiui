@@ -1,4 +1,4 @@
-// test-utils/tracking-contract.tsx: what a component that reports to kiui/tracking does
+// test-utils/tracking-contract.tsx: what a component that reports to @kiui/react/tracking does
 import { render, screen } from '@testing-library/react';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createRef, StrictMode } from 'react';

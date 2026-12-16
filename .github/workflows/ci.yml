@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm verify
+      - run: pnpm build-storybook
+
+      # dist/ is already built, so this only measures again. It comments when a size budget is what failed.
+      # Pull requests from forks get a read-only token, so they get no comment
+      - name: Comment on a failed size budget
+        if: failure() && github.event_name == 'pull_request'
+        run: |
+          pnpm --silent size-limit --json > size.json || true
+          node tooling/size/size-report.ts size.json > size.md
+          if [ -s size.md ]; then
+            gh pr comment "$PR" --body-file size.md --edit-last --create-if-none
+          fi
+
+      # Updates the comment above, and does nothing on a PR that never had one
+      - name: Update the size comment
+        if: success() && github.event_name == 'pull_request'
+        run: gh pr comment "$PR" --edit-last --body "Every entry is within its size budget again." || true

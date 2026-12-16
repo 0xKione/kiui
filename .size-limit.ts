@@ -1,0 +1,66 @@
+// Size budgets: `pnpm check:size`, after `pnpm build`.
+// Raising one belongs in the same PR as the change that needs it, with the reason in the description.
+// Node loads this file with type stripping, so keep to erasable TypeScript syntax
+import { existsSync, globSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import type { SizeLimitConfig } from 'size-limit';
+
+/** Each entry's own code: the measured size plus 20%, rounded up to 0.25 kB */
+const BUDGETS: Record<string, string> = {
+  base: '3.25 kB',
+  box: '0.5 kB',
+  button: '1 kB',
+  'button-group': '0.5 kB',
+  card: '1.25 kB',
+  checkbox: '0.5 kB',
+  'clickable-text': '1.25 kB',
+  compositions: '3 kB',
+  form: '0.5 kB',
+  'form-checkbox': '1.75 kB',
+  'form-field': '1.5 kB',
+  'form-input': '2 kB',
+  'form-select': '1.75 kB',
+  'form-text-area': '2 kB',
+  forms: '2.5 kB',
+  icon: '1 kB',
+  input: '0.75 kB',
+  label: '0.75 kB',
+  link: '1 kB',
+  select: '0.75 kB',
+  stack: '0.5 kB',
+  tag: '0.5 kB',
+  text: '0.75 kB',
+  'text-area': '1 kB',
+  tracking: '0.5 kB',
+};
+
+const entries = globSync('dist/*/index.js', { cwd: import.meta.dirname }).map((file) => path.basename(path.dirname(file))).sort();
+if (entries.length === 0) throw new Error('dist/ is empty: run pnpm build first');
+
+const missing = entries.filter((entry) => !(entry in BUDGETS));
+if (missing.length > 0) throw new Error(`No size budget for ${missing.join(', ')}: add one to BUDGETS in .size-limit.ts`);
+
+// cn() has its own budget below, so entries leave it out
+const sharedFile = /\/core\/cn\.js$/;
+if (!existsSync(new URL('./dist/core/cn.js', import.meta.url))) {
+  throw new Error('No dist/core/cn.js: the build moved cn(), so update sharedFile in .size-limit.ts');
+}
+
+const { dependencies } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as {
+  dependencies: Record<string, string>;
+};
+
+/** size-limit's own `external`, which holds peer dependencies and `ignore`, plus cn() */
+const withoutCn = (config: { external?: RegExp }) => ({ ...config, external: [config.external, sharedFile] });
+
+export default [
+  ...entries.map((entry) => ({
+    name: `@kiui/react/${entry}`,
+    path: `dist/${entry}/index.js`,
+    limit: BUDGETS[entry],
+    ignore: Object.keys(dependencies),
+    modifyRolldownConfig: withoutCn,
+  })),
+  { name: 'cn(), shared by every component', path: 'src/core/cn.ts', limit: '5.25 kB' },
+  { name: 'An app that uses only Button', path: 'dist/button/index.js', limit: '6.25 kB' },
+] satisfies SizeLimitConfig;

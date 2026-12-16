@@ -119,7 +119,6 @@ export const LAYER_ALLOWS: Record<string, readonly string[]> = {
   compositions: ['core', 'base', 'compositions'],
   forms: ['forms', 'base', 'compositions'],
   tracking: ['tracking', 'core'],
-  vite: ['vite'],
   theme: ['theme'],
 };
 

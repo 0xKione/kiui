@@ -29,7 +29,6 @@ export default defineConfig({
     'compositions/index': 'src/compositions/index.ts',
     'forms/index': 'src/forms/index.ts',
     'tracking/index': 'src/tracking/observe-tracking.ts',
-    'vite/index': 'src/vite/plugin.ts',
   },
   format: ['esm'],
   platform: 'neutral',
@@ -37,6 +36,10 @@ export default defineConfig({
   fixedExtension: false, // .js / .d.ts, matching the exports map
   tsconfig: 'tsconfig.build.json',
   clean: true,
-  deps: { neverBundle: [/^react(-dom)?(\/|$)/, /^vite(\/|$)/] },
+  // One file per source file: merging them would drop 'use client'
+  unbundle: true,
+  // It warns that the line may be lost. check:client makes sure it isn't
+  suppressWarnings: /MODULE_LEVEL_DIRECTIVE/,
+  deps: { neverBundle: [/^react(-dom)?(\/|$)/] },
   onSuccess: 'cp src/theme/theme.css dist/theme.css',
 });

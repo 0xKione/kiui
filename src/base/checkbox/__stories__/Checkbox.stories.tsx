@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Checkbox, type CheckboxSize } from '../Checkbox';
+import { Checkbox, type CheckboxSize } from '..';
 
 const sizes: CheckboxSize[] = ['sm', 'md', 'lg'];
 

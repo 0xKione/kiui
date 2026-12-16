@@ -1,4 +1,4 @@
-// @kiui/compositions: components composed from base ones (Card, ButtonGroup, …)
+// @kiui/react/compositions: base components combined to solve a general pattern, for any product (Card, ButtonGroup, …)
 export * from './clickable-text';
 export * from './button-group';
 export * from './card';

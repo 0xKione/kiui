@@ -1,0 +1,42 @@
+name: Canary
+
+on:
+  pull_request:
+    types: [labeled, synchronize]
+
+concurrency:
+  group: canary-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  canary:
+    # Adding some other label to a canary PR shouldn't publish again
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'canary') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'canary')
+    runs-on: ubuntu-latest
+    # Waits for a reviewer. A PR can edit this file and the release scripts, and npm can't limit
+    # a trusted publisher to the canary tag, so the approval is what keeps a PR from publishing to latest
+    environment: canary
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+
+      # Fails without a pending changeset, because there is nothing to version
+      - run: pnpm release:snapshot
+      - id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Install the canary from npm
+        run: pnpm check:consumer:npm
+        env:
+          KIUI_VERSION: ${{ steps.version.outputs.version }}
+      - run: echo "Published @kiui/react@${{ steps.version.outputs.version }} on the canary tag" >> "$GITHUB_STEP_SUMMARY"

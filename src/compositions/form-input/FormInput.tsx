@@ -1,3 +1,4 @@
+'use client';
 // src/compositions/form-input/FormInput.tsx: an Input with a label, a hint and an error
 import { Input, type InputProps } from '../../base/input';
 import { FormField, type FieldProps } from '../form-field';

@@ -1,4 +1,4 @@
-// src/tracking/observe-tracking.ts: published as kiui/tracking
+// src/tracking/observe-tracking.ts: published as @kiui/react/tracking
 // Only track.ts from core, so the build doesn't pull in cn() and its dependencies
 import { TRACK_EVENT, type TrackAction } from '../core/track';
 

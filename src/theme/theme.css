@@ -1,4 +1,4 @@
-/* src/theme/theme.css, imported as kiui/theme.css */
+/* src/theme/theme.css, imported as @kiui/react/theme.css */
 @source "./";   /* Tailwind scans the KiUI build this file ships in */
 
 @theme {

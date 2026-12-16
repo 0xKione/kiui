@@ -1,4 +1,4 @@
-// src/core/track.ts: how tracked components tell kiui/tracking that they acted. No React here, so kiui/tracking has no dependencies
+// src/core/track.ts: how tracked components tell @kiui/react/tracking that they acted. No React here, so @kiui/react/tracking has no dependencies
 
 /** The actions KiUI components report. Apps can announce their own, such as 'open' or 'view' */
 export type TrackAction = 'click' | 'change' | 'submit' | (string & {});

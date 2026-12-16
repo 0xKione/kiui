@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { itHonorsTheFormContract } from '../../../../test-utils/form-contract';
 import { itAnnouncesChangeOnBlur, itAnnouncesWhenTracked } from '../../../../test-utils/tracking-contract';
-import { TextArea, type TextAreaResize, type TextAreaSize, type TextAreaState } from '../TextArea';
+import { TextArea, type TextAreaResize, type TextAreaSize, type TextAreaState } from '..';
 
 const sizes: TextAreaSize[] = ['sm', 'md', 'lg'];
 const states: TextAreaState[] = ['default', 'invalid'];

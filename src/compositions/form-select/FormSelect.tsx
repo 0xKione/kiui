@@ -1,3 +1,4 @@
+'use client';
 // src/compositions/form-select/FormSelect.tsx: a Select with a label, a hint and an error
 import { Select, type SelectProps } from '../../base/select';
 import { FormField, type FieldProps } from '../form-field';
