@@ -1,3 +1,4 @@
+'use client';
 // src/compositions/form-field/FormField.tsx: gives any control a label, a hint and an error
 import type { InputState } from '../../base/input';
 import { Label } from '../../base/label';

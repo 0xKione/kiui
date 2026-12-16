@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { itAnnouncesWhenTracked } from '../../../../test-utils/tracking-contract';
-import { Button, type ButtonColor, type ButtonSize, type ButtonVariant } from '../Button';
+import { Button, type ButtonColor, type ButtonSize, type ButtonVariant } from '..';
 
 const variants: ButtonVariant[] = ['solid', 'outline', 'ghost', 'unstyled'];
 const colors: ButtonColor[] = [

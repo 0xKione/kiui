@@ -1,3 +1,4 @@
+'use client';
 // src/base/form/Form.tsx: a native form that keeps its values after a server action
 import { useRef } from 'react';
 import { announce, dataIds, type BaseProps } from '../../core';

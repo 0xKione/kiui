@@ -1,3 +1,4 @@
+'use client';
 // src/compositions/form-text-area/FormTextArea.tsx: a TextArea with a label, a hint and an error
 import { TextArea, type TextAreaProps } from '../../base/text-area';
 import { FormField, type FieldProps } from '../form-field';

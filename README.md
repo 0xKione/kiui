@@ -50,6 +50,12 @@ Every component has its own path. Groups import several at once:
 | `@kiui/react/forms` | Everything for forms. Works with plain forms and any form library |
 | `@kiui/react/tracking` | `observeTracking` and `announce` |
 
+## Next.js
+
+Components work in server components with no extra setup. The ones that need the browser, such as Button and Form, are already marked `'use client'`.
+
+`FormField` is the exception. It takes a function as its child, so use it in a file that starts with `'use client'`. FormInput and the other fields don't need that.
+
 ## Theme
 
 Override the brand colors after the imports. Give each one a foreground that's readable on it:

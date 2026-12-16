@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { TextArea, type TextAreaResize, type TextAreaSize, type TextAreaState } from '../TextArea';
+import { TextArea, type TextAreaResize, type TextAreaSize, type TextAreaState } from '..';
 
 const sizes: TextAreaSize[] = ['sm', 'md', 'lg'];
 const states: TextAreaState[] = ['default', 'invalid'];

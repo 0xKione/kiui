@@ -1,22 +1,9 @@
+'use client';
 // src/base/link/Link.tsx: navigates, and always renders an <a> (or the router link it wraps)
 import { Slot } from '@radix-ui/react-slot';
-import { cva } from 'class-variance-authority';
 import { announce, cn, dataIds, type BaseProps } from '../../core';
 import { buttonVariants, type ButtonColor, type ButtonSize, type ButtonVariant } from '../button';
-
-export const linkVariants = cva(
-  'underline-offset-4 outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-50',
-  {
-    variants: {
-      variant: {
-        // Hover changes the underline, not the color, so contrast stays the same in every theme
-        inline: 'text-link underline hover:decoration-2',
-        standalone: 'text-link font-medium hover:underline',
-      },
-    },
-    defaultVariants: { variant: 'inline' },
-  },
-);
+import { linkVariants } from './variants';
 
 export type LinkTextVariant = 'inline' | 'standalone';
 export type LinkVariant = LinkTextVariant | ButtonVariant;

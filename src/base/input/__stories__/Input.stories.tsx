@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../../button';
 import { Select } from '../../select';
 import { Stack } from '../../stack';
-import { Input, type InputSize, type InputState } from '../Input';
+import { Input, type InputSize, type InputState } from '..';
 
 const sizes: InputSize[] = ['sm', 'md', 'lg'];
 const states: InputState[] = ['default', 'invalid'];

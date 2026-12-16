@@ -8,7 +8,7 @@ const knows = (merge: (classes: string) => string, cls: string) => merge(`${cls}
 
 /** Every string in KiUI's components, split into words. Only some of them are classes */
 const words = new Set(
-  globSync('src/{base,compositions}/**/*.tsx')
+  globSync('src/{base,compositions}/**/*.{ts,tsx}')
     .filter((file) => !/__(tests|stories)__/.test(file))
     .flatMap((file) => [...readFileSync(file, 'utf8').matchAll(/(['"`])((?:(?!\1)[^\n])*)\1/g)])
     .flatMap((match) => match[2]!.split(/\s+/)),

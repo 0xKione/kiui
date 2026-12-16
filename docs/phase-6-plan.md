@@ -5,7 +5,7 @@ Phase 5 is merged (`c105520`). Everything the spec lists for `1.0.0` is built, b
 
 **Done when** a new app installs `"@kiui/react": "^1.0.0"` from npm, adds the CSS imports, and imports `@kiui/react/button`.
 
-**Status:** the repo work (sections 1 to 6) is built on `phase-6-release`, and `pnpm verify` passes. `0.0.0` is on npm, and the repo is public, which covers steps 1 to 4 of the runbook (section 7). Step 5 is next.
+**Status:** the repo work (sections 1 to 7) is built on `phase-6-release`, and `pnpm verify` passes. `0.0.0` is on npm, and the repo is public, which covers steps 1 to 4 of the runbook (section 8). Step 5 is next.
 
 ## What I checked
 - **`kiui` is probably blocked on npm.** An unrelated `ki-ui` exists, and npm rejects a new unscoped name that matches an existing one once punctuation is removed ([its rule](https://blog.npmjs.org/post/168978377570/new-package-moniker-rules.html)). A 404 for `kiui` doesn't show that.
@@ -57,15 +57,22 @@ Phase 5 is merged (`c105520`). Everything the spec lists for `1.0.0` is built, b
 - `cn.test.ts` reads every class KiUI writes and merges it with samples from all 388 of tailwind-merge's groups. The results must match the full config. Removing a needed group fails it.
 
 ## 5. Size budgets (`.size-limit.ts`)
-- Each entry's own code, at +20% rounded up to 0.25 kB, without its dependencies or the shared `cn()` chunk. For example Button 1 kB, FormInput 2 kB, `base` 3.25 kB.
+- Each entry's own code, at +20% rounded up to 0.25 kB, without its dependencies or `cn()`. For example Button 1 kB, FormInput 2 kB, `base` 3.25 kB.
 - `cn()`: 5.25 kB. An app that uses only Button: 6.25 kB (5.08 kB today, 8.78 kB before).
-- `check:size` fails if an entry has no budget, or if tsdown renames the shared chunk.
+- `check:size` fails if an entry has no budget, or if the build moves `cn()`.
 
 ## 6. Changesets and README
 - `first-release.md` (major) makes `1.0.0`. `class-name.md` describes how `className` merges.
 - `README.md` becomes the npm page: install, use, import paths, theme, `className`, tracking and versions.
 
-## 7. Release runbook
+## 7. Server components
+- In `0.0.0`, a plain `<Button>` on a Next.js server page failed the build. The 12 components that use hooks, event handlers or a function as a child now start with `'use client'`. Text, Stack, Box, Label, Icon, Tag, Card, ButtonGroup and ClickableText don't need it.
+- tsdown's `unbundle` writes one file per source file, because merging them drops the line. `dist/core/cn.js` replaces the hashed chunk.
+- Button, Link, Input, TextArea and Checkbox keep their variants in `variants.ts`, so `buttonVariants()` still works on the server.
+- `use-client.test.ts` checks the source, and `check:client` (in `verify`) checks the build.
+- `FormField` takes a function as its child, so it only works from a client file.
+
+## 8. Release runbook
 Steps marked **(you)** happen on your machine, GitHub or npmjs.com, with your login.
 1. Commit, and run `pnpm verify`.
 2. **(you)** Turn on two-factor authentication for npm and create the free org `kiui`. If that name is taken, stop: the package name depends on it.
@@ -82,11 +89,11 @@ Steps marked **(you)** happen on your machine, GitHub or npmjs.com, with your lo
 9. **(you)** On npm, add the second trusted publisher: `release.yml`, environment `release`, "Allow npm publish". Then choose "Require two-factor authentication and disallow tokens".
 10. Merge "Version Packages". `1.0.0` publishes, and the consumer check installs it from npm.
 
-## 8. Spec suggestions, after the release
+## 9. Spec suggestions, after the release
 - Packages and imports: the name `@kiui/react`, direct imports, and no setup lines or bundler table
 - Principles: `className` takes one class of each kind
 - Releases: trusted publishing, the three workflows, and canaries that need a label and an approval
-- Tooling decisions: the slim `cn()`, and no `engines` row
+- Tooling decisions: the slim `cn()`, `'use client'` with the unbundled build, and no `engines` row
 - Consumer check, the placeholder URL follow-up, and Phase 6's checklist and "done when"
 
 ## Left out
@@ -107,9 +114,10 @@ Steps marked **(you)** happen on your machine, GitHub or npmjs.com, with your lo
 ## Verified
 | Check | Result |
 |---|---|
-| `pnpm verify` | ✅ 532 tests, no snapshot changes |
+| `pnpm verify` | ✅ 534 tests, no snapshot changes |
+| A Next.js 16 server page with every component, and all the variant functions | ✅ builds and renders. `FormField` is in a client file |
 | A new Vite app outside the repo, from the packed tarball | ✅ typechecks and builds with no plugin or tsconfig mapping |
 | A missing budget, and one set too low | ✅ `check:size` fails, and the report names the entry |
 | Removing `outline-style` or `resize` from the merge config | ✅ `cn.test.ts` fails |
 | `changeset version`, real and snapshot, in a copy | ✅ `1.0.0` and `0.0.0-canary-<date>` |
-| The workflow files | ✅ valid YAML. They haven't run yet |
+| `ci.yml` | ✅ passed on the PR. `canary.yml` and `release.yml` have not run yet |

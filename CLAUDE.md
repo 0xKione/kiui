@@ -7,12 +7,12 @@ The spec is the **KiUI component library** Claude Doc (claude.ai artifact `4oa7t
 ## Commands
 | Command | What it does |
 |---|---|
-| `pnpm build` | tsdown → `dist/`, one `index.js` + `index.d.ts` per export path, plus `theme.css` |
+| `pnpm build` | tsdown → `dist/`, one file per source file, with an `index.js` + `index.d.ts` per export path, plus `theme.css` |
 | `pnpm lint` | Oxlint, including KiUI's own rules |
 | `pnpm test` | Vitest (jsdom) |
 | `pnpm test:update` | Vitest, rewriting snapshots to match. Add a name to limit it: `pnpm test:update Tag.test` |
 | `pnpm typecheck` | `tsc --noEmit` on TypeScript 7 |
-| `pnpm check:publint`, `pnpm check:types`, `pnpm check:size` | Package checks; run them after `pnpm build` |
+| `pnpm check:publint`, `pnpm check:types`, `pnpm check:client`, `pnpm check:size` | Package checks; run them after `pnpm build` |
 | `pnpm check:consumer` | Packs the library, then typechecks and builds `examples/consumer` against it |
 | `pnpm check:consumer:npm` | The same against a version on npm, from `KIUI_VERSION`. For CI: it edits `examples/consumer/package.json` |
 | `pnpm storybook` | Storybook on port 6006 |
@@ -34,6 +34,8 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - `src/theme/`: self-contained
 - `src/tracking/`: uses only `src/core/track.ts`, which imports nothing, so `@kiui/react/tracking` has no dependencies. React code for tracking goes in `src/core/track-change.ts`
 - Write components as arrow functions: `export const Button = ({ … }: ButtonProps) => …`. Use a block body only when there's something before the `return`.
+- A component that uses a hook, an event handler or a function as a child starts with `'use client';`, so it works on a Next.js server page. Display-only components leave it out. `use-client.test.ts` checks both, and `check:client` checks that the build keeps it.
+- A client component's `cva()` goes in `variants.ts` beside it, because a server component can't call what a `'use client'` file exports.
 - Use relative imports in `src/`. `@kiui/react/*` is for apps.
 - Layers only import downward. `kiui/layer-boundaries` enforces this; its allow-list is `LAYER_ALLOWS` in `tooling/oxlint/kiui-plugin.ts`.
 - Group `index.ts` files and everything in `src/forms/` only re-export (`export * from`, `export { … } from`).

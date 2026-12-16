@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { itHonorsTheFormContract } from '../../../../test-utils/form-contract';
 import { itAnnouncesWhenTracked } from '../../../../test-utils/tracking-contract';
-import { Checkbox, type CheckboxProps, type CheckboxSize } from '../Checkbox';
+import { Checkbox, type CheckboxProps, type CheckboxSize } from '..';
 
 const sizes: CheckboxSize[] = ['sm', 'md', 'lg'];
 

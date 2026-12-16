@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Fragment } from 'react';
 import { Stack } from '../../stack';
-import { Button, type ButtonColor, type ButtonSize, type ButtonVariant } from '../Button';
+import { Button, type ButtonColor, type ButtonSize, type ButtonVariant } from '..';
 
 // Listed explicitly so the controls don't depend on docgen reading the union through VariantProps
 const variants: ButtonVariant[] = ['solid', 'outline', 'ghost', 'unstyled'];

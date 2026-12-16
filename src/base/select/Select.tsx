@@ -1,3 +1,4 @@
+'use client';
 // src/base/select/Select.tsx: the browser's own select, with KiUI's border and arrow
 import { announce, cn, dataIds, type BaseProps } from '../../core';
 import { inputVariants, type InputSize, type InputState, type InputVariants } from '../input';

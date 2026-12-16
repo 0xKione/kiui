@@ -1,21 +1,8 @@
+'use client';
 // src/base/text-area/TextArea.tsx: a text field with several lines
-import { cva, type VariantProps } from 'class-variance-authority';
 import { cn, dataIds, useTrackChange, type BaseProps } from '../../core';
-import { inputVariants, type InputSize, type InputState } from '../input';
-
-// The look comes from inputVariants. The native rows attribute sets the height, so Input's is dropped
-export const textAreaVariants = cva('h-auto', {
-  variants: {
-    size: { sm: 'py-1.5', md: 'py-2', lg: 'py-2.5' },
-    resize: { none: 'resize-none', vertical: 'resize-y', both: 'resize' },
-  },
-  defaultVariants: { size: 'md', resize: 'vertical' },
-});
-
-export type TextAreaVariants = VariantProps<typeof textAreaVariants>;
-export type TextAreaSize = InputSize;
-export type TextAreaState = InputState;
-export type TextAreaResize = NonNullable<TextAreaVariants['resize']>;
+import { inputVariants } from '../input';
+import { textAreaVariants, type TextAreaState, type TextAreaVariants } from './variants';
 
 export type TextAreaProps = React.ComponentProps<'textarea'> &
   TextAreaVariants &

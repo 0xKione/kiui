@@ -1,3 +1,4 @@
+'use client';
 // src/compositions/form-checkbox/FormCheckbox.tsx: a Checkbox with a label beside it, a hint and an error
 import { Checkbox, type CheckboxProps, type CheckboxSize } from '../../base/checkbox';
 import { Label } from '../../base/label';
