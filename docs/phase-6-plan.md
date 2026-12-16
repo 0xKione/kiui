@@ -1,11 +1,13 @@
-# Phase 6: First release
+# Phase 6: Packaging and publishing
 
 ## Context
-Phase 5 is merged (`c105520`). Everything the spec lists for `1.0.0` is built, but nothing publishes it: there's no CI, `verify` skips `typecheck`, the size budgets are a placeholder, and the README is two lines.
+Phase 5 is merged (`c105520`). The components work, but nothing could publish them: there was no CI, `verify` skipped `typecheck`, the size budgets were a placeholder, and the README was two lines.
 
-**Done when** a new app installs `"@kiui/react": "^1.0.0"` from npm, adds the CSS imports, and imports `@kiui/react/button`.
+`1.0.0` was part of this phase, and moved to Phase 10 so the library can still change first. This phase proves that publishing works.
 
-**Status:** the repo work (sections 1 to 7) is built on `phase-6-release`, and `pnpm verify` passes. `0.0.0` is on npm, and the repo is public, which covers steps 1 to 4 of the runbook (section 8). Step 5 is next.
+**Done when** a canary published from a pull request installs from npm, and the consumer app typechecks and builds with it.
+
+**Status:** done on `phase-6-release` (PR #7), and ready to merge. On npm, `canary` is `0.0.0-canary-20261216191346`, and `latest` is `0.0.0`, which only exists to create the package.
 
 ## What I checked
 - **`kiui` is probably blocked on npm.** An unrelated `ki-ui` exists, and npm rejects a new unscoped name that matches an existing one once punctuation is removed ([its rule](https://blog.npmjs.org/post/168978377570/new-package-moniker-rules.html)). A 404 for `kiui` doesn't show that.
@@ -21,13 +23,14 @@ Phase 5 is merged (`c105520`). Everything the spec lists for `1.0.0` is built, b
 |---|---|
 | **The package is `@kiui/react`** | You chose this. It avoids the blocked name, and leaves room for `@kiui/vue` and `@kiui/web-components` under one npm org. |
 | **No alias** | You chose this. Apps import `@kiui/react/button`, which the package's `exports` already resolves. An alias for `@kiui/*` would also catch `@kiui/vue`, and needed setting up in every bundler. |
-| **One package for `1.0.0`** | Other frameworks aren't planned yet. Moving to a monorepo later doesn't change any import. See "Left out". |
+| **One package for now** | Other frameworks aren't planned yet. Moving to a monorepo later doesn't change any import. See "Left out". |
 | **The first publish is from your laptop** | You chose this. It creates the package, so both trusted publishers can be added, with no token to store. |
 | **Trusted publishing after that** | You chose this. No token to leak or rotate. |
 | **A canary only on PRs labelled `canary`, approved by you** | You chose this. A PR can edit the workflow and the release scripts, so the approval is what stops one from publishing to `latest`. |
 | **A `release` environment, limited to `main`** | `release.yml`'s trusted publisher names it, so no other branch can use that publisher. |
 | **`verify` runs `typecheck`** | You chose this. A release can't ship type errors. |
-| **`1.0.0` comes from a major changeset** | From `0.0.0`, the minor changesets alone would make `0.1.0`. |
+| **`1.0.0` waits for Phase 10** | You chose this. Until then, every changeset is a minor or a patch, because a major one would make `1.0.0`. |
+| **Nothing installs KiUI before Phase 10** | You chose this, so there are no `0.x` releases, and canaries only when you want one. |
 | **KiUI stays Tailwind-only** | You chose this. |
 | **`cn()` uses a slim tailwind-merge** | You chose this. It's 3.7 kB lighter in every app, and keeps every override of KiUI's own classes. |
 | **Budgets: each entry's own code, +20%** | You chose this, with one budget for `cn()` and one for an app that uses only Button. |
@@ -61,9 +64,10 @@ Phase 5 is merged (`c105520`). Everything the spec lists for `1.0.0` is built, b
 - `cn()`: 5.25 kB. An app that uses only Button: 6.25 kB (5.08 kB today, 8.78 kB before).
 - `check:size` fails if an entry has no budget, or if the build moves `cn()`.
 
-## 6. Changesets and README
-- `first-release.md` (major) makes `1.0.0`. `class-name.md` describes how `className` merges.
-- `README.md` becomes the npm page: install, use, import paths, theme, `className`, tracking and versions.
+## 6. Changesets and docs
+- `class-name.md` describes how `className` merges, and `server-components.md` covers `'use client'`. Neither is a major, so `1.0.0` can't happen by accident.
+- `README.md` becomes the npm page: install, use, how base, compositions and the app divide up, Next.js, theme, `className`, tracking and versions.
+- `CLAUDE.md` has the rules for what belongs in base, in compositions and in the app, and for changesets before `1.0.0`.
 
 ## 7. Server components
 - In `0.0.0`, a plain `<Button>` on a Next.js server page failed the build. The 12 components that use hooks, event handlers or a function as a child now start with `'use client'`. Text, Stack, Box, Label, Icon, Tag, Card, ButtonGroup and ClickableText don't need it.
@@ -72,29 +76,33 @@ Phase 5 is merged (`c105520`). Everything the spec lists for `1.0.0` is built, b
 - `use-client.test.ts` checks the source, and `check:client` (in `verify`) checks the build.
 - `FormField` takes a function as its child, so it only works from a client file.
 
-## 8. Release runbook
-Steps marked **(you)** happen on your machine, GitHub or npmjs.com, with your login.
-1. Commit, and run `pnpm verify`.
-2. **(you)** Turn on two-factor authentication for npm and create the free org `kiui`. If that name is taken, stop: the package name depends on it.
-3. **(you)** On `phase-6-release`: `npm login`, then `pnpm build && npm publish --tag canary --provenance=false`. This publishes `0.0.0`. The flag is needed because npm only makes provenance in CI. npm may also point `latest` at it until `1.0.0`.
-4. **(you)** Make the repo public. Done, with the history left as it is.
-5. **(you)** In the repo settings:
-   - Actions > General: "Allow GitHub Actions to create and approve pull requests"
-   - an environment `release`, limited to `main`
-   - an environment `canary`, with you as required reviewer and "Prevent self-review" off
-   - a label `canary`
-6. **(you)** On npm, in the package's settings, add a trusted publisher: GitHub Actions, `0xKione/kiui`, `canary.yml`, environment `canary`, "Allow npm publish".
-7. Open the PR and label it `canary`. **(you)** Approve the run. It should publish with provenance, and install from npm.
-8. Merge the PR. `release.yml` opens "Version Packages" with `1.0.0`. `ci.yml` doesn't run on that PR, because GitHub starts no workflows for a PR its own token opened. `release` runs `verify` before it publishes.
-9. **(you)** On npm, add the second trusted publisher: `release.yml`, environment `release`, "Allow npm publish". Then choose "Require two-factor authentication and disallow tokens".
-10. Merge "Version Packages". `1.0.0` publishes, and the consumer check installs it from npm.
+## 8. Publishing setup
+All done:
+1. Two-factor authentication on npm, and the org `kiui`.
+2. `0.0.0`, published from your laptop to create the package.
+3. The repo is public, with its history left as it was.
+4. On GitHub: Actions can open pull requests, the `release` environment is limited to `main`, the `canary` environment waits for your approval, and there's a `canary` label.
+5. On npm: a trusted publisher for `canary.yml`, environment `canary`.
+6. The first canary, from PR #7, with provenance.
 
-## 9. Spec suggestions, after the release
+## 9. Left for Phase 10
+Merging PR #7 opens a "Version Packages" PR for `0.1.0`. Leave it open: it collects the changesets from phases 7 to 9, and merging it is what publishes.
+
+To release `1.0.0`:
+1. Add a major changeset: "First stable release. From here on, removing or renaming a prop, variant, theme token, type or import path is a major version". Remove the pre-`1.0.0` notes from `README.md`, `CLAUDE.md` and `.changeset/README.md`. Once that merges, "Version Packages" changes to `1.0.0`.
+2. **(you)** On npm, add the second trusted publisher: `release.yml`, environment `release`, "Allow npm publish". It expires if it isn't used within 2 days, so do this just before step 4.
+3. **(you)** In the package's settings, choose "Require two-factor authentication and disallow tokens".
+4. Merge "Version Packages". CI doesn't run on that PR, because GitHub starts no workflows for a PR its own token opened. `release` runs `verify` before it publishes, then installs the new version from npm.
+5. In a new app: `npm install @kiui/react`, add the CSS imports, and import `@kiui/react/button`.
+
+## 10. Spec suggestions, once PR #7 merges
 - Packages and imports: the name `@kiui/react`, direct imports, and no setup lines or bundler table
 - Principles: `className` takes one class of each kind
 - Releases: trusted publishing, the three workflows, and canaries that need a label and an approval
 - Tooling decisions: the slim `cn()`, `'use client'` with the unbundled build, and no `engines` row
-- Consumer check, the placeholder URL follow-up, and Phase 6's checklist and "done when"
+- Layers: what belongs in base, in compositions and in the app
+- Consumer check, and the placeholder URL follow-up
+- Build phases: Phase 6's new scope and "done when", and `1.0.0` in Phase 10
 
 ## Left out
 - **A monorepo.** When a second framework is real:
@@ -107,9 +115,7 @@ Steps marked **(you)** happen on your machine, GitHub or npmjs.com, with your lo
 - **A stylesheet for apps without Tailwind.**
 
 ## Still to confirm
-- npm's docs don't say whether trusted publishing accepts `pull_request` runs. Step 7 tests it before `1.0.0`. If it's refused, the canary moves to `workflow_dispatch`.
-- `gh pr comment --edit-last` should find the bot's own comment. Test it on the PR by lowering Button's budget, then reverting.
-- npm in CI should be 11.5.1 or later. The canary's log shows it.
+- `gh pr comment --edit-last` should find the bot's own comment. No size budget has failed in CI yet. To test it, lower Button's budget on a PR, then revert.
 
 ## Verified
 | Check | Result |
@@ -120,4 +126,6 @@ Steps marked **(you)** happen on your machine, GitHub or npmjs.com, with your lo
 | A missing budget, and one set too low | ✅ `check:size` fails, and the report names the entry |
 | Removing `outline-style` or `resize` from the merge config | ✅ `cn.test.ts` fails |
 | `changeset version`, real and snapshot, in a copy | ✅ `1.0.0` and `0.0.0-canary-<date>` |
-| `ci.yml` | ✅ passed on the PR. `canary.yml` and `release.yml` have not run yet |
+| `ci.yml` | ✅ passes on PR #7, with npm 11.19.1 |
+| `canary.yml` | ✅ published from a pull request, with no token and with provenance, then installed from npm |
+| `release.yml` | Hasn't run yet. It first runs when PR #7 merges |
