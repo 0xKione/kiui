@@ -50,6 +50,18 @@ Every component has its own path. Groups import several at once:
 | `@kiui/react/forms` | Everything for forms. Works with plain forms and any form library |
 | `@kiui/react/tracking` | `observeTracking` and `announce` |
 
+## How it's organized
+
+KiUI has two layers, and your app is the third:
+
+| Layer | What it is | Examples |
+|---|---|---|
+| **Base** | A building block: one element, with KiUI's look | Button, Input, Text, Stack |
+| **Composition** | Base components combined to solve a general pattern, for any product | FormInput, Card, ButtonGroup |
+| **Your app** | Anything that knows your product: its data, wording or rules | PricingCard, LoginForm |
+
+Start with a composition if one fits, and use base components if none does. Build product-specific components in your app, from both. KiUI won't have a PricingCard, because only your product knows what goes in it.
+
 ## Next.js
 
 Components work in server components with no extra setup. The ones that need the browser, such as Button and Form, are already marked `'use client'`.

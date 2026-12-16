@@ -26,6 +26,13 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - One exception: Storybook's prop tables read TypeScript 6, installed as `@typescript/typescript6` and wired in through `typescript.docgenSpecifier` in `.storybook/main.ts`. Nothing else uses it.
 - `oxlint`, `oxlint-tsgolint` and `tsdown` are pinned exactly. Upgrade them on purpose, not with a range bump.
 
+## Base or composition
+- **Base** (`src/base/`): a building block that renders one element. It knows nothing about where it's used.
+- **Composition** (`src/compositions/`): combines base components to solve a general pattern, such as a field with a label and an error, or a surface with a title. It's use-case agnostic: no product names, data fetching, fixed copy or business rules.
+- Before adding a composition, ask whether two unrelated products could use it unchanged. If not, it belongs in the app. `Card` passes, and `PricingCard` doesn't.
+- Name a composition after the pattern, not the use case. Its content comes in through props and children.
+- A composition never renders raw HTML. If it needs an element that no base component renders, add the base component first.
+
 ## Source layout
 - `src/core/`: `cn`, `dataIds`, `childId`, `BaseProps`, and `announce` and `useTrackChange` for tracking
 - `src/base/`: base components (Button, Input, Link, …), exported as `@kiui/react/base` and `@kiui/react/<name>`
