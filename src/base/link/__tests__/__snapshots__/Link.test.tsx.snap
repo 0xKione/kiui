@@ -113,7 +113,7 @@ exports[`Link > should render in warning on a button variant 1`] = `
 
 exports[`Link > should render the ghost variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone-text hover:text-tone-text-hover tone-brand-primary"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary"
   data-testid="x"
   href="/pricing"
 >
@@ -153,7 +153,7 @@ exports[`Link > should render the md size on a button variant 1`] = `
 
 exports[`Link > should render the outline variant 1`] = `
 <a
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 border border-tone text-tone-text hover:bg-tone/5 tone-brand-primary h-10 px-4"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 border border-tone text-tone hover:bg-tone/5 tone-brand-primary h-10 px-4"
   data-testid="x"
   href="/pricing"
 >

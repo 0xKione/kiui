@@ -51,8 +51,31 @@
   --color-danger-foreground: oklch(0.99 0 0);
 
   --color-ring: var(--color-brand-primary);
-  /* Mixed toward the page's text color, like all colored text. See the tone-* utilities */
-  --color-link: color-mix(in oklab, var(--color-brand-primary) 70%, var(--color-primary));
+  --color-link: var(--text-color-brand-primary);
+
+  /*
+   * What text-* classes use, so text-danger is a readable version of bg-danger. Tailwind looks for
+   * --text-color-* before --color-*, and only for text.
+   *
+   * A good fill can be hard to read as text, so each color is mixed toward --color-primary, the page's
+   * text color. That darkens it in a light theme and lightens it in a dark one. Warning is so light
+   * that it needs more
+   */
+  --text-color-brand-primary: color-mix(in oklab, var(--color-brand-primary) 70%, var(--color-primary));
+  --text-color-brand-secondary: color-mix(in oklab, var(--color-brand-secondary) 70%, var(--color-primary));
+  --text-color-brand-tertiary: color-mix(in oklab, var(--color-brand-tertiary) 70%, var(--color-primary));
+  --text-color-brand-accent: color-mix(in oklab, var(--color-brand-accent) 70%, var(--color-primary));
+  --text-color-confirm: color-mix(in oklab, var(--color-confirm) 70%, var(--color-primary));
+  --text-color-warning: color-mix(in oklab, var(--color-warning) 50%, var(--color-primary));
+  --text-color-danger: color-mix(in oklab, var(--color-danger) 70%, var(--color-primary));
+
+  --text-color-brand-primary-hover: color-mix(in oklab, var(--color-brand-primary) 50%, var(--color-primary));
+  --text-color-brand-secondary-hover: color-mix(in oklab, var(--color-brand-secondary) 50%, var(--color-primary));
+  --text-color-brand-tertiary-hover: color-mix(in oklab, var(--color-brand-tertiary) 50%, var(--color-primary));
+  --text-color-brand-accent-hover: color-mix(in oklab, var(--color-brand-accent) 50%, var(--color-primary));
+  --text-color-confirm-hover: color-mix(in oklab, var(--color-confirm) 50%, var(--color-primary));
+  --text-color-warning-hover: color-mix(in oklab, var(--color-warning) 30%, var(--color-primary));
+  --text-color-danger-hover: color-mix(in oklab, var(--color-danger) 50%, var(--color-primary));
 
   /* Control borders need 3:1 (WCAG 1.4.11), which --color-border doesn't meet. Halfway works in dark themes too */
   --color-input: color-mix(in oklab, var(--color-primary) 50%, var(--color-background));
@@ -79,8 +102,8 @@
   --color-tone: var(--color-brand-primary);
   --color-tone-foreground: var(--color-brand-primary-foreground);
   --color-tone-hover: var(--color-brand-primary-hover);
-  --color-tone-text: color-mix(in oklab, var(--color-brand-primary) 70%, var(--color-primary));
-  --color-tone-text-hover: color-mix(in oklab, var(--color-brand-primary) 50%, var(--color-primary));
+  --text-color-tone: var(--text-color-brand-primary);
+  --text-color-tone-hover: var(--text-color-brand-primary-hover);
 
   --radius-md: 0.5rem;
   --font-sans: system-ui, sans-serif;
@@ -88,93 +111,90 @@
 
 /*
  * A component's color, kept apart from its shape: its color variant picks the tone-* utility, and
- * its other variants fill with bg-tone and write with text-tone-text. A new color is one utility here.
+ * its other variants use bg-tone, border-tone and text-tone. A new color is one utility here, with its
+ * tokens above.
  *
- * A good fill can be hard to read as text, so text is mixed toward --color-primary, the page's text
- * color. That darkens it in a light theme and lightens it in a dark one. Warning is so light that it
- * needs more. tertiary still falls short of 4.5:1, so keep it for placeholders and decoration.
- *
- * Each mix names its own color, not --color-tone: Tailwind works out a fallback for older browsers
- * from the theme, where --color-tone is always brand-primary
+ * secondary and tertiary mix their text here, because text-secondary and text-tertiary are the colors
+ * themselves. tertiary still falls short of 4.5:1, so keep it for placeholders and decoration
  */
 @utility tone-brand-primary {
   --color-tone: var(--color-brand-primary);
   --color-tone-foreground: var(--color-brand-primary-foreground);
   --color-tone-hover: var(--color-brand-primary-hover);
-  --color-tone-text: color-mix(in oklab, var(--color-brand-primary) 70%, var(--color-primary));
-  --color-tone-text-hover: color-mix(in oklab, var(--color-brand-primary) 50%, var(--color-primary));
+  --text-color-tone: var(--text-color-brand-primary);
+  --text-color-tone-hover: var(--text-color-brand-primary-hover);
 }
 
 @utility tone-brand-secondary {
   --color-tone: var(--color-brand-secondary);
   --color-tone-foreground: var(--color-brand-secondary-foreground);
   --color-tone-hover: var(--color-brand-secondary-hover);
-  --color-tone-text: color-mix(in oklab, var(--color-brand-secondary) 70%, var(--color-primary));
-  --color-tone-text-hover: color-mix(in oklab, var(--color-brand-secondary) 50%, var(--color-primary));
+  --text-color-tone: var(--text-color-brand-secondary);
+  --text-color-tone-hover: var(--text-color-brand-secondary-hover);
 }
 
 @utility tone-brand-tertiary {
   --color-tone: var(--color-brand-tertiary);
   --color-tone-foreground: var(--color-brand-tertiary-foreground);
   --color-tone-hover: var(--color-brand-tertiary-hover);
-  --color-tone-text: color-mix(in oklab, var(--color-brand-tertiary) 70%, var(--color-primary));
-  --color-tone-text-hover: color-mix(in oklab, var(--color-brand-tertiary) 50%, var(--color-primary));
+  --text-color-tone: var(--text-color-brand-tertiary);
+  --text-color-tone-hover: var(--text-color-brand-tertiary-hover);
 }
 
 @utility tone-brand-accent {
   --color-tone: var(--color-brand-accent);
   --color-tone-foreground: var(--color-brand-accent-foreground);
   --color-tone-hover: var(--color-brand-accent-hover);
-  --color-tone-text: color-mix(in oklab, var(--color-brand-accent) 70%, var(--color-primary));
-  --color-tone-text-hover: color-mix(in oklab, var(--color-brand-accent) 50%, var(--color-primary));
+  --text-color-tone: var(--text-color-brand-accent);
+  --text-color-tone-hover: var(--text-color-brand-accent-hover);
 }
 
 @utility tone-primary {
   --color-tone: var(--color-primary);
   --color-tone-foreground: var(--color-primary-foreground);
   --color-tone-hover: var(--color-primary-hover);
-  --color-tone-text: var(--color-primary);
-  --color-tone-text-hover: var(--color-primary-hover);
+  --text-color-tone: var(--color-primary);
+  --text-color-tone-hover: var(--color-primary-hover);
 }
 
 @utility tone-secondary {
   --color-tone: var(--color-secondary);
   --color-tone-foreground: var(--color-secondary-foreground);
   --color-tone-hover: var(--color-secondary-hover);
-  --color-tone-text: color-mix(in oklab, var(--color-secondary) 70%, var(--color-primary));
-  --color-tone-text-hover: color-mix(in oklab, var(--color-secondary) 50%, var(--color-primary));
+  --text-color-tone: color-mix(in oklab, var(--color-secondary) 70%, var(--color-primary));
+  --text-color-tone-hover: color-mix(in oklab, var(--color-secondary) 50%, var(--color-primary));
 }
 
 @utility tone-tertiary {
   --color-tone: var(--color-tertiary);
   --color-tone-foreground: var(--color-tertiary-foreground);
   --color-tone-hover: var(--color-tertiary-hover);
-  --color-tone-text: color-mix(in oklab, var(--color-tertiary) 70%, var(--color-primary));
-  --color-tone-text-hover: color-mix(in oklab, var(--color-tertiary) 50%, var(--color-primary));
+  --text-color-tone: color-mix(in oklab, var(--color-tertiary) 70%, var(--color-primary));
+  --text-color-tone-hover: color-mix(in oklab, var(--color-tertiary) 50%, var(--color-primary));
 }
 
 @utility tone-confirm {
   --color-tone: var(--color-confirm);
   --color-tone-foreground: var(--color-confirm-foreground);
   --color-tone-hover: var(--color-confirm-hover);
-  --color-tone-text: color-mix(in oklab, var(--color-confirm) 70%, var(--color-primary));
-  --color-tone-text-hover: color-mix(in oklab, var(--color-confirm) 50%, var(--color-primary));
+  --text-color-tone: var(--text-color-confirm);
+  --text-color-tone-hover: var(--text-color-confirm-hover);
 }
 
 @utility tone-warning {
   --color-tone: var(--color-warning);
   --color-tone-foreground: var(--color-warning-foreground);
   --color-tone-hover: var(--color-warning-hover);
-  --color-tone-text: color-mix(in oklab, var(--color-warning) 50%, var(--color-primary));
-  --color-tone-text-hover: color-mix(in oklab, var(--color-warning) 30%, var(--color-primary));
+  --text-color-tone: var(--text-color-warning);
+  --text-color-tone-hover: var(--text-color-warning-hover);
 }
 
 @utility tone-danger {
   --color-tone: var(--color-danger);
   --color-tone-foreground: var(--color-danger-foreground);
   --color-tone-hover: var(--color-danger-hover);
-  --color-tone-text: color-mix(in oklab, var(--color-danger) 70%, var(--color-primary));
-  --color-tone-text-hover: color-mix(in oklab, var(--color-danger) 50%, var(--color-primary));
+  --text-color-tone: var(--text-color-danger);
+  --text-color-tone-hover: var(--text-color-danger-hover);
 }
 
 /*
@@ -185,7 +205,7 @@
   &::after {
     content: "*";
     content: "*" / "";
-    color: color-mix(in oklab, var(--color-danger) 70%, var(--color-primary));
+    color: var(--text-color-danger);
     margin-inline-start: --spacing(0.5);
   }
 }

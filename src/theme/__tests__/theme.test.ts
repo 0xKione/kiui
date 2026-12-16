@@ -31,6 +31,9 @@ const TINT = 0.05;
 
 const token = (name: string, theme: Declarations) => resolveColor(`var(--color-${name})`, theme);
 
+/** What a text-* class uses, when the theme has a text color of that name */
+const textToken = (name: string, theme: Declarations) => resolveColor(`var(--text-color-${name})`, theme);
+
 /** The pairs that fall short, as 'danger on surface: 4.21', so a failure names each one */
 const tooLow = (minimum: number, pairs: [label: string, ratio: number][]) =>
   pairs.filter(([, ratio]) => ratio < minimum).map(([label, ratio]) => `${label}: ${ratio.toFixed(2)}`);
@@ -53,7 +56,7 @@ describe.each(themes)('the %s theme', (_, theme) => {
     const pairs = textTones.flatMap(([name, tone]) =>
       SURFACES.flatMap((surface): [string, number][] => {
         const vars = { ...theme, ...tone };
-        const text = token('tone-text', vars);
+        const text = textToken('tone', vars);
         const background = token(surface, vars);
         return [
           [`${name} on ${surface}`, contrast(text, background)],
@@ -71,7 +74,7 @@ describe.each(themes)('the %s theme', (_, theme) => {
         [`link on ${surface}`, contrast(token('link', theme), background)],
         ...textTones.map(([name, tone]): [string, number] => [
           `${name} hover on ${surface}`,
-          contrast(token('tone-text-hover', { ...theme, ...tone }), background),
+          contrast(textToken('tone-hover', { ...theme, ...tone }), background),
         ]),
       ];
     });

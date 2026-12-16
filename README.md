@@ -81,7 +81,7 @@ Override the brand colors after the imports. Give each one a foreground that's r
 }
 ```
 
-Hover shades, links and the focus ring follow the brand color. Colored text, such as a Tag's or a link's, is mixed toward `--color-primary`, so it comes out a little deeper than the color itself.
+Hover shades, links and the focus ring follow the brand color. So does colored text. `text-brand-primary` and `text-danger` are mixed toward `--color-primary` to make them easier to read, so they're a slightly different shade from `bg-brand-primary` and `bg-danger`. To choose the shade yourself, set `--text-color-brand-primary`.
 
 On a light page, pick brand colors dark enough to read. Bright yellows, greens and cyans need a darker shade.
 

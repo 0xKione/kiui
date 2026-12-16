@@ -132,7 +132,7 @@ exports[`Button > should render in warning 1`] = `
 
 exports[`Button > should render the ghost variant 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone-text hover:text-tone-text-hover tone-brand-primary"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary"
   data-testid="x"
   type="button"
 >
@@ -162,7 +162,7 @@ exports[`Button > should render the md size 1`] = `
 
 exports[`Button > should render the outline variant 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 border border-tone text-tone-text hover:bg-tone/5 tone-brand-primary h-10 px-4"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 border border-tone text-tone hover:bg-tone/5 tone-brand-primary h-10 px-4"
   data-testid="x"
   type="button"
 >
@@ -202,7 +202,7 @@ exports[`Button > should render the unstyled variant 1`] = `
 
 exports[`Button > should use the size passed to the ghost variant 1`] = `
 <button
-  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone-text hover:text-tone-text-hover tone-brand-primary h-10 px-4"
+  class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary h-10 px-4"
   data-testid="x"
   type="button"
 >
