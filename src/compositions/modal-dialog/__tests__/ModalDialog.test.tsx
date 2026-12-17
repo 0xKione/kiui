@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { Button } from '../../../base/button';
-import { DialogBody, DialogFooter, DialogHeader, ModalDialog, type ModalDialogProps } from '../ModalDialog';
+import { ModalDialogBody, ModalDialogFooter, ModalDialogHeader, ModalDialog, type ModalDialogProps } from '../ModalDialog';
 
 const onClose = vi.fn<() => void>();
 
@@ -22,12 +22,12 @@ const Settings = (props: Partial<ModalDialogProps>) => {
         testId="settings"
         {...props}
       >
-        <DialogHeader closeLabel="Close settings" testId="settings-header">Settings</DialogHeader>
-        <DialogBody testId="settings-body">Choose a theme.</DialogBody>
-        <DialogFooter testId="settings-footer">
+        <ModalDialogHeader title="Settings" closeLabel="Close settings" testId="settings-header" />
+        <ModalDialogBody testId="settings-body">Choose a theme.</ModalDialogBody>
+        <ModalDialogFooter testId="settings-footer">
           <Button variant="outline">Cancel</Button>
           <Button>Save</Button>
-        </DialogFooter>
+        </ModalDialogFooter>
       </ModalDialog>
     </>
   );
@@ -49,8 +49,8 @@ describe('ModalDialog', () => {
   it('should give each ModalDialog its own heading ID', async () => {
     render(
       <>
-        <ModalDialog open onClose={() => {}}><DialogHeader closeLabel="Close">First</DialogHeader></ModalDialog>
-        <ModalDialog><DialogHeader closeLabel="Close">Second</DialogHeader></ModalDialog>
+        <ModalDialog open onClose={() => {}}><ModalDialogHeader title="First" closeLabel="Close" /></ModalDialog>
+        <ModalDialog><ModalDialogHeader title="Second" closeLabel="Close" /></ModalDialog>
       </>,
     );
     const [first, second] = await screen.findAllByRole('heading', { hidden: true });
@@ -70,7 +70,7 @@ describe('ModalDialog', () => {
   });
 
   it('should be named by aria-label without a header', async () => {
-    render(<ModalDialog open onClose={() => {}} aria-label="Confirm"><DialogBody>Sure?</DialogBody></ModalDialog>);
+    render(<ModalDialog open onClose={() => {}} aria-label="Confirm"><ModalDialogBody>Sure?</ModalDialogBody></ModalDialog>);
     expect(await screen.findByRole('dialog', { name: 'Confirm' })).toBeInTheDocument();
   });
 
@@ -82,8 +82,17 @@ describe('ModalDialog', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  // The browser focuses an autofocus element when a dialog opens. jsdom doesn't, so this checks the attribute
+  it('should have the browser focus its title, not the close button, when it opens', async () => {
+    render(<ModalDialog open onClose={() => {}}><ModalDialogHeader title="Filters" closeLabel="Close" /></ModalDialog>);
+    const title = await screen.findByRole('heading', { name: 'Filters' });
+    expect(title).toHaveAttribute('autofocus');
+    expect(title).toHaveAttribute('tabindex', '-1');
+    expect(screen.getByRole('button', { name: 'Close' })).not.toHaveAttribute('autofocus');
+  });
+
   it('should take another heading level', async () => {
-    render(<ModalDialog open onClose={() => {}}><DialogHeader level={3} closeLabel="Close">Filters</DialogHeader></ModalDialog>);
+    render(<ModalDialog open onClose={() => {}}><ModalDialogHeader title="Filters" level={3} closeLabel="Close" /></ModalDialog>);
     expect(await screen.findByRole('heading', { level: 3, name: 'Filters' })).toBeInTheDocument();
   });
 
@@ -97,7 +106,7 @@ describe('ModalDialog', () => {
   });
 
   it('should render a header with no ID outside a ModalDialog', async () => {
-    render(<DialogHeader closeLabel="Close">Settings</DialogHeader>);
+    render(<ModalDialogHeader title="Settings" closeLabel="Close" />);
     expect(await screen.findByRole('heading', { name: 'Settings' })).not.toHaveAttribute('id');
   });
 
@@ -110,9 +119,9 @@ describe('ModalDialog', () => {
     render(
       <ModalDialog open onClose={() => {}}>
         {/* @ts-expect-error: the close button needs a name */}
-        <DialogHeader>Settings</DialogHeader>
+        <ModalDialogHeader title="Settings" />
         {/* @ts-expect-error: each part sets its own padding */}
-        <DialogBody padding="sm">Body</DialogBody>
+        <ModalDialogBody padding="sm">Body</ModalDialogBody>
       </ModalDialog>,
     );
     expect(await screen.findByRole('heading', { name: 'Settings' })).toBeInTheDocument();

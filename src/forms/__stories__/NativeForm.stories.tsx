@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useActionState } from 'react';
 import { Button } from '../../base/button';
-import { Link } from '../../base/link';
 import { Stack } from '../../base/stack';
 import { Text } from '../../base/text';
 import { ButtonGroup } from '../../compositions/button-group';
@@ -30,7 +29,7 @@ const SignUpForm = () => {
           <option value="free">Free</option>
           <option value="pro">Pro</option>
         </FormSelect>
-        <FormCheckbox label={<>I accept the <Link href="#terms">terms</Link></>} name="terms" required />
+        <FormCheckbox label="I accept the terms" name="terms" required />
         {/* Clear is disabled while the action runs: Form can't tell its reset from React's */}
         <ButtonGroup aria-label="Form actions">
           <Button type="submit" disabled={isPending}>Sign up</Button>

@@ -12,7 +12,7 @@ export type CodeBlockProps = Omit<StackProps, 'title' | 'children' | 'direction'
   /** Colored code, such as a highlighter's output, with the same lines as `code` */
   children?: React.ReactNode;
   /** Shown above the code, such as a file name. It names the block for screen readers too */
-  title?: React.ReactNode;
+  title?: string;
   /** Beside the title, such as a CopyButton */
   actions?: React.ReactNode;
   /** A column of numbers that screen readers skip, and that isn't copied with the code */
@@ -28,7 +28,7 @@ export const CodeBlock = ({
 }: CodeBlockProps) => {
   const autoId = useId();
   const titleId = `${id ?? autoId}-title`;
-  const hasTitle = title !== undefined && title !== null && title !== false && title !== '';
+  const hasTitle = Boolean(title);
   const hasActions = actions !== undefined && actions !== null && actions !== false;
   return (
     <Stack

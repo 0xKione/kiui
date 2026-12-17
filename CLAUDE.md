@@ -2,7 +2,7 @@
 
 React 19 component library: Tailwind v4 themes, `class-variance-authority` variants, one npm package (`@kiui/react`) with an import path per component and per group.
 
-The spec is the **KiUI component library** Claude Doc (claude.ai artifact `4oa7toQKRrnCT7Mhqhwhpc`). `docs/phase-0-plan.md` records where the repo departs from it, and `docs/phase-6-plan.md` covers the move from `kiui` to `@kiui/react`. Propose changes to the spec as suggestions in the doc, not direct edits.
+The spec is the **KiUI component library** Claude Doc (claude.ai artifact `4oa7toQKRrnCT7Mhqhwhpc`). Phase plans aren't kept in the repo. Propose changes to the spec as suggestions in the doc, not direct edits.
 
 ## Commands
 | Command | What it does |
@@ -47,7 +47,7 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - What `cva()` can't hold goes in `theme.css` as an `@utility`, such as `grid-fit-*` or `meter-bar`.
 - A component that needs a name for screen readers, such as Dialog or Meter, uses the `AccessibleName` type.
 - Checkbox and Meter with a `label` are the exception to "one element": a Stack holds the control and its label. `className`, `ref`, `testId` and `trackingId` stay on the control.
-- A part finds what it closes with `closest()`, not context: a MenuItem closes `closest('[popover]')`, and DialogHeader's button `closest('dialog')`. Context only wires IDs, such as the title ID that ModalDialog gives its DialogHeader.
+- A part finds what it closes with `closest()`, not context: a MenuItem closes `closest('[popover]')`, and ModalDialogHeader's button `closest('dialog')`. Context only wires IDs, such as the title ID that ModalDialog gives its ModalDialogHeader.
 - A composition's `testId` goes on the control a test acts on, and each part it renders gets `x__part`. Parts that repeat use their keys, such as `x__row-<rowKey>`. Anything the caller passes in keeps its own.
 - Use relative imports in `src/`. `@kiui/react/*` is for apps.
 - Layers only import downward. `kiui/layer-boundaries` enforces this; its allow-list is `LAYER_ALLOWS` in `tooling/oxlint/kiui-plugin.ts`.

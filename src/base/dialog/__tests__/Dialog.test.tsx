@@ -97,6 +97,35 @@ describe('Dialog', () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 
+  // fireEvent.click focuses nothing, as Safari's click doesn't, and the jsdom stand-in for close() moves no focus
+  it('should return focus to the button that opened it, when the click left focus nowhere', async () => {
+    const dialog = await (async () => {
+      render(<App />);
+      const open = await screen.findByRole('button', { name: 'Open' });
+      fireEvent.pointerDown(open);
+      fireEvent.click(open);
+      return screen.findByRole('dialog', { name: 'Settings' });
+    })();
+    const done = await screen.findByRole('button', { name: 'Done' });
+    done.focus();
+    fireEvent.click(done);
+    await waitFor(() => expect(dialog).not.toBeVisible());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Open' })).toHaveFocus());
+  });
+
+  it('should leave focus alone when something outside the dialog has it after closing', async () => {
+    render(<><App /><input aria-label="Search" /></>);
+    const open = await screen.findByRole('button', { name: 'Open' });
+    fireEvent.pointerDown(open);
+    fireEvent.click(open);
+    await screen.findByRole('dialog', { name: 'Settings' });
+    const search = screen.getByRole('textbox', { name: 'Search' });
+    fireEvent.click(await screen.findByRole('button', { name: 'Done' }));
+    search.focus();
+    await settle();
+    expect(search).toHaveFocus();
+  });
+
   it('should open and close by ref', async () => {
     const ref = createRef<HTMLDialogElement>();
     render(<Dialog aria-label="Settings" ref={ref} onClose={onClose} />);

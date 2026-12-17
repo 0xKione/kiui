@@ -1,2 +1,3 @@
 export * from './Checkbox';
-export * from './variants';
+// checkboxOffsetVariants stays internal
+export { checkboxVariants, type CheckboxSize, type CheckboxVariants } from './variants';

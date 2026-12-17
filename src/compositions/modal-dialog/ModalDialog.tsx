@@ -8,20 +8,20 @@ import { Dialog, type DialogProps } from '../../base/dialog';
 import { Icon } from '../../base/icon';
 import { Stack, type StackProps } from '../../base/stack';
 import { Text, type TextLevel } from '../../base/text';
-import { childId, cn, type AccessibleName, type DistributiveOmit } from '../../core';
-import { dialogBodyVariants, dialogFooterVariants, dialogHeaderVariants, modalDialogVariants } from './variants';
+import { childId, cn, focusWhenDialogOpens, type AccessibleName, type DistributiveOmit } from '../../core';
+import { modalDialogBodyVariants, modalDialogFooterVariants, modalDialogHeaderVariants, modalDialogVariants } from './variants';
 
-/** The ID ModalDialog names itself after, for DialogHeader's heading. Context wires IDs, and closest() closes */
-const DialogTitleContext = createContext<string | undefined>(undefined);
+/** The ID ModalDialog names itself after, for ModalDialogHeader's heading. Context wires IDs, and closest() closes */
+const ModalDialogTitleContext = createContext<string | undefined>(undefined);
 
 export type ModalDialogProps = DistributiveOmit<DialogProps, keyof AccessibleName> & {
-  /** Only without a DialogHeader, which names the dialog otherwise */
+  /** Only without a ModalDialogHeader, which names the dialog otherwise */
   'aria-label'?: string;
   'aria-labelledby'?: string;
 };
 
 /**
- * Dialog's props. Put a DialogHeader, a DialogBody and a DialogFooter in it, in that order. Only the body scrolls.
+ * Dialog's props. Put a ModalDialogHeader, a ModalDialogBody and a ModalDialogFooter in it, in that order. Only the body scrolls.
  * The test ID goes on the dialog, and each part takes its own
  */
 export const ModalDialog = ({
@@ -32,36 +32,49 @@ export const ModalDialog = ({
   const name: AccessibleName = label ? { 'aria-label': label, 'aria-labelledby': labelledBy } : { 'aria-labelledby': labelledBy ?? titleId };
   return (
     <Dialog id={id} {...name} className={cn(modalDialogVariants(), className)} {...rest}>
-      <DialogTitleContext value={titleId}>{children}</DialogTitleContext>
+      <ModalDialogTitleContext value={titleId}>{children}</ModalDialogTitleContext>
     </Dialog>
   );
 };
 
-// The parts set their own padding, so a padding prop would do nothing
-export type DialogHeaderProps = Omit<StackProps, 'direction' | 'padding' | 'children'> & {
+// The parts set their own padding, so a padding prop would do nothing. The header holds only its title and button
+export type ModalDialogHeaderProps = Omit<StackProps, 'direction' | 'padding' | 'children' | 'title'> & {
   /** 2 by default. Changes the heading, not its size */
   level?: TextLevel;
   /** The close button's name for screen readers, such as "Close" */
   closeLabel: string;
-  /** The title, which names the ModalDialog */
-  children: React.ReactNode;
+  /** Names the ModalDialog */
+  title: string;
 };
 
-/** The title and a close button. Its test ID's parts are `<testId>__title` and `<testId>__close` */
-export const DialogHeader = ({
-  level = 2, closeLabel, gap = 'sm', align = 'center', className, testId, children, ...rest
-}: DialogHeaderProps) => {
-  const titleId = use(DialogTitleContext);
+/**
+ * The title and a close button. The title takes focus when the dialog opens, so screen readers read the dialog's name
+ * before the button's. Its test ID's parts are `<testId>__title` and `<testId>__close`
+ */
+export const ModalDialogHeader = ({
+  level = 2, closeLabel, title, gap = 'sm', align = 'center', className, testId, ...rest
+}: ModalDialogHeaderProps) => {
+  const titleId = use(ModalDialogTitleContext);
   return (
     <Stack
       direction="row"
       gap={gap}
       align={align}
-      className={cn(dialogHeaderVariants(), className)}
+      className={cn(modalDialogHeaderVariants(), className)}
       testId={testId}
       {...rest}
     >
-      <Text id={titleId} level={level} size="title" testId={childId(testId, 'title')}>{children}</Text>
+      <Text
+        ref={focusWhenDialogOpens}
+        id={titleId}
+        tabIndex={-1}
+        level={level}
+        size="title"
+        className="outline-none"
+        testId={childId(testId, 'title')}
+      >
+        {title}
+      </Text>
       <Button
         variant="ghost"
         color="primary"
@@ -79,16 +92,16 @@ export const DialogHeader = ({
   );
 };
 
-export type DialogBodyProps = Omit<BoxProps, 'padding'>;
+export type ModalDialogBodyProps = Omit<BoxProps, 'padding'>;
 
 /** Scrolls when the content is taller than the screen, while the header and footer stay put */
-export const DialogBody = ({ className, ...rest }: DialogBodyProps) => (
-  <Box className={cn(dialogBodyVariants(), className)} {...rest} />
+export const ModalDialogBody = ({ className, ...rest }: ModalDialogBodyProps) => (
+  <Box className={cn(modalDialogBodyVariants(), className)} {...rest} />
 );
 
-export type DialogFooterProps = Omit<StackProps, 'direction' | 'padding'>;
+export type ModalDialogFooterProps = Omit<StackProps, 'direction' | 'padding'>;
 
 /** A row at the end, for actions such as Cancel and Save. It wraps on narrow screens */
-export const DialogFooter = ({ gap = 'sm', align = 'center', className, ...rest }: DialogFooterProps) => (
-  <Stack direction="row" wrap gap={gap} align={align} className={cn(dialogFooterVariants(), className)} {...rest} />
+export const ModalDialogFooter = ({ gap = 'sm', align = 'center', className, ...rest }: ModalDialogFooterProps) => (
+  <Stack direction="row" wrap gap={gap} align={align} className={cn(modalDialogFooterVariants(), className)} {...rest} />
 );

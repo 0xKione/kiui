@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox, type CheckboxSize } from '..';
-import { Link } from '../../link';
 
 const sizes: CheckboxSize[] = ['sm', 'md', 'lg'];
 
@@ -44,7 +43,7 @@ export const WithLabel: Story = {
       {sizes.map((size) => (
         <Checkbox key={size} size={size} label={`Send me news, at size ${size}, with a label that runs onto two lines`} />
       ))}
-      <Checkbox required label={<>I accept the <Link href="#terms">terms</Link></>} />
+      <Checkbox required label="I accept the terms" />
     </div>
   ),
 };

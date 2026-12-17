@@ -12,7 +12,7 @@ const SHOWN_FOR = 2000;
 export type CopyButtonProps = Omit<ButtonProps, 'value' | 'children'> & {
   /** The text to copy */
   value: string;
-  /** Shown and announced once the text is copied, such as "Copied" */
+  /** Shown and announced once the text is copied, such as "Copied". VoiceOver in Safari doesn't announce it */
   copiedLabel: string;
   /** Runs when the browser refuses. Without it, the error is reported like any uncaught one */
   onCopyError?: (error: unknown) => void;
@@ -33,6 +33,7 @@ export const CopyButton = ({
   value, copiedLabel, onCopyError, onClick, testId, children, ...rest
 }: CopyButtonProps) => {
   const [copied, setCopied] = useState(false);
+  const [copies, setCopies] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -46,6 +47,7 @@ export const CopyButton = ({
       return;
     }
     setCopied(true);
+    setCopies((count) => count + 1);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), SHOWN_FOR);
   };
@@ -64,7 +66,8 @@ export const CopyButton = ({
         {children !== undefined && (copied ? copiedLabel : children)}
       </Button>
       {/* Rendered empty first, so the message is read when it appears */}
-      <Status testId={childId(testId, 'status')}>{copied ? copiedLabel : ''}</Status>
+      {/* Every other copy ends in a no-break space, so copying again while it shows changes the message, and it's read again */}
+      <Status testId={childId(testId, 'status')}>{copied ? `${copiedLabel}${copies % 2 ? '' : '\u00A0'}` : ''}</Status>
     </>
   );
 };

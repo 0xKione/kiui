@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -100,14 +100,12 @@ describe('Menu', () => {
     expect(await screen.findByRole('menuitem', { name: 'Rename' })).toHaveFocus();
   });
 
-  it('should close on Tab, and focus the trigger before moving on', async () => {
+  it('should close on Tab, and keep focus on the trigger', async () => {
     render(<Options />);
     const { menu, trigger } = await openMenu();
-    const focused: Element[] = [];
-    trigger.addEventListener('focus', () => focused.push(trigger));
     await userEvent.keyboard('{Tab}');
     expect(isOpen(menu)).toBe(false);
-    expect(focused).toEqual([trigger]);
+    expect(trigger).toHaveFocus();
   });
 
   // hidePopover() stands in for Escape, which jsdom doesn't handle
@@ -139,6 +137,16 @@ describe('Menu', () => {
     expect(seen).toEqual([false, trigger]);
   });
 
+  // fireEvent.click focuses nothing, as Safari's click doesn't
+  it('should focus the trigger after a click that leaves focus outside the menu, as in Safari', async () => {
+    render(<Options />);
+    const { trigger } = await openMenu();
+    const item = await screen.findByRole('menuitem', { name: 'Rename' });
+    (document.activeElement as HTMLElement).blur();
+    fireEvent.click(item);
+    expect(trigger).toHaveFocus();
+  });
+
   it('should stay open after an item with closeOnClick={false}', async () => {
     const onClick = vi.fn<() => void>();
     render(<Options><MenuItem closeOnClick={false} onClick={onClick}>Wrap lines</MenuItem></Options>);
@@ -163,6 +171,24 @@ describe('Menu', () => {
     expect(item).not.toBeChecked();
     await user.click(item);
     expect(item).toBeChecked();
+  });
+
+  it('should focus an item that stays open after a click that leaves focus outside the menu, as in Safari', async () => {
+    const Wrap = () => {
+      const [wrap, setWrap] = useState(false);
+      return (
+        <Options>
+          <MenuItem checked={wrap} closeOnClick={false} onClick={() => setWrap(!wrap)}>Wrap lines</MenuItem>
+        </Options>
+      );
+    };
+    render(<Wrap />);
+    await openMenu();
+    const item = await screen.findByRole('menuitemcheckbox', { name: 'Wrap lines' });
+    (document.activeElement as HTMLElement).blur();
+    fireEvent.click(item);
+    expect(item).toBeChecked();
+    expect(item).toHaveFocus();
   });
 
   it('should close when a MenuLink is clicked', async () => {

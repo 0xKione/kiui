@@ -12,7 +12,7 @@ const BUDGETS: Record<string, string> = {
   box: '0.5 kB',
   button: '1 kB',
   'button-group': '0.5 kB',
-  card: '1.25 kB',
+  card: '3 kB', // Link and Icon, for the title's link-out
   checkbox: '1.5 kB',
   'clickable-text': '1.25 kB',
   'copy-button': '2 kB',

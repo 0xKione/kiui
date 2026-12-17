@@ -74,8 +74,8 @@ describe('Meter', () => {
     expect(await screen.findByRole('meter', { name: 'TypeScript skill' })).toBeInTheDocument();
   });
 
-  it.each([null, false, ''])('should render the bar alone when label is %o', async (label) => {
-    const { container } = render(<Meter label={label} value={0.8} aria-label="TypeScript" />);
+  it('should render the bar alone when its label is empty', async () => {
+    const { container } = render(<Meter label="" value={0.8} aria-label="TypeScript" />);
     expect(container.firstChild).toBe(await screen.findByRole('meter'));
   });
 

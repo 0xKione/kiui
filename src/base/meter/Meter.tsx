@@ -38,10 +38,10 @@ type MeterName =
   | (AccessibleName & { label?: never })
   | {
       /**
-       * Any content, shown above the bar, which it names. With one, a Stack holds the two, and className, ref,
+       * Text above the bar, which it names. With one, a Stack holds the two, and className, ref,
        * testId and trackingId stay on the bar. The label's test ID is `<testId>__label`
        */
-      label: React.ReactNode;
+      label: string;
       'aria-label'?: string;
       'aria-labelledby'?: string;
     };
@@ -68,7 +68,7 @@ export const Meter = ({
 }: MeterProps) => {
   const autoId = useId();
   const labelId = rest.id ? `${rest.id}-label` : autoId;
-  const hasLabel = label !== undefined && label !== null && label !== false && label !== '';
+  const hasLabel = Boolean(label);
   const now = Math.min(Math.max(value, 0), max);
   const vars = { '--meter-value': `${max > 0 ? (now / max) * 100 : 0}%`, '--meter-steps': steps };
   const bar = (
@@ -86,7 +86,7 @@ export const Meter = ({
     />
   );
   if (!hasLabel) return bar;
-  // A Box, because a <label> can't name a div, and a Text paragraph can't hold block content
+  // A Box, because a <label> can't name a div
   return (
     <Stack gap="xs">
       <Box id={labelId} className="font-medium" testId={childId(testId, 'label')}>{label}</Box>

@@ -3,7 +3,7 @@
 exports[`Drawer > should render against the end side 1`] = `
 <dialog
   aria-labelledby="site-menu-title"
-  class="border-border bg-surface-raised text-primary scroll-lock backdrop:bg-overlay m-0 h-full max-h-none w-full max-w-xs overflow-hidden rounded-none border-0 p-0 open:flex open:flex-col transition-transform duration-200 ease-out motion-reduce:transition-none ms-auto border-s starting:open:translate-x-full rtl:starting:open:-translate-x-full"
+  class="border-border bg-surface-raised text-primary scroll-lock backdrop:bg-overlay m-0 h-full max-h-none w-full max-w-xs overflow-hidden rounded-none border-0 p-0 open:flex open:flex-col transition-transform duration-200 ease-out motion-reduce:transition-none ms-auto border-s slide-in-end"
   data-testid="menu"
   id="site-menu"
   open=""
@@ -13,9 +13,11 @@ exports[`Drawer > should render against the end side 1`] = `
     data-testid="menu-header"
   >
     <h2
-      class="text-lg font-semibold"
+      autofocus=""
+      class="text-lg font-semibold outline-none"
       data-testid="menu-header__title"
       id="site-menu-title"
+      tabindex="-1"
     >
       Menu
     </h2>
@@ -95,7 +97,7 @@ exports[`Drawer > should render against the end side 1`] = `
 exports[`Drawer > should render against the start side 1`] = `
 <dialog
   aria-labelledby="site-menu-title"
-  class="border-border bg-surface-raised text-primary scroll-lock backdrop:bg-overlay m-0 h-full max-h-none w-full max-w-xs overflow-hidden rounded-none border-0 p-0 open:flex open:flex-col transition-transform duration-200 ease-out motion-reduce:transition-none me-auto border-e starting:open:-translate-x-full rtl:starting:open:translate-x-full"
+  class="border-border bg-surface-raised text-primary scroll-lock backdrop:bg-overlay m-0 h-full max-h-none w-full max-w-xs overflow-hidden rounded-none border-0 p-0 open:flex open:flex-col transition-transform duration-200 ease-out motion-reduce:transition-none me-auto border-e slide-in-start"
   data-testid="menu"
   id="site-menu"
   open=""
@@ -105,9 +107,11 @@ exports[`Drawer > should render against the start side 1`] = `
     data-testid="menu-header"
   >
     <h2
-      class="text-lg font-semibold"
+      autofocus=""
+      class="text-lg font-semibold outline-none"
       data-testid="menu-header__title"
       id="site-menu-title"
+      tabindex="-1"
     >
       Menu
     </h2>

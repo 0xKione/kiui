@@ -11,10 +11,10 @@ export type CheckboxProps = Omit<React.ComponentProps<'input'>, 'type' | 'size'>
   CheckboxVariants &
   BaseProps & {
     /**
-     * Any content, such as text with a link to the terms, beside the box. With one, a Stack holds the two,
-     * and className, ref, testId and trackingId stay on the box. The label's test ID is `<testId>__label`
+     * Text beside the box. With one, a Stack holds the two, and className, ref, testId and trackingId stay on the
+     * box. The label's test ID is `<testId>__label`
      */
-    label?: React.ReactNode;
+    label?: string;
   };
 
 /** Without a label it renders one element. Name it with `aria-label` then */
@@ -22,7 +22,7 @@ export const Checkbox = ({
   label, id, size, required, className, testId, trackingId, onChange, ...rest
 }: CheckboxProps) => {
   const autoId = useId();
-  const hasLabel = label !== undefined && label !== null && label !== false && label !== '';
+  const hasLabel = Boolean(label);
   const inputId = hasLabel ? (id ?? autoId) : id;
   const box = (
     <input

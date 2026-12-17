@@ -36,7 +36,7 @@ export const NavListLink = ({ className, ...rest }: NavListLinkProps) => (
 
 export type NavListGroupProps = Omit<DisclosureProps, 'title'> & {
   /** The group's name, which opens and closes it */
-  label: React.ReactNode;
+  label: string;
 };
 
 /**

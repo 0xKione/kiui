@@ -30,7 +30,7 @@ const SiteMenu = ({ side, closeOnBackdropClick, groups = 1 }: { side?: DrawerSid
         <Icon type="menu" size="md" /> Menu
       </Button>
       <Drawer side={side} closeOnBackdropClick={closeOnBackdropClick} open={open} onClose={close}>
-        <DrawerHeader closeLabel="Close menu">Menu</DrawerHeader>
+        <DrawerHeader title="Menu" closeLabel="Close menu" />
         <DrawerBody>
           <NavList aria-label="Main">
             {/* A router link would close the drawer here, as the page changes */}
@@ -62,4 +62,14 @@ export const Playground: Story = {
 export const LongContent: Story = {
   name: 'Long content',
   render: (args) => <SiteMenu side={args.side ?? undefined} closeOnBackdropClick={args.closeOnBackdropClick} groups={6} />,
+};
+
+// On a right-to-left page, start is the right side, and the drawer slides in from there
+export const RightToLeft: Story = {
+  name: 'Right to left',
+  render: (args) => (
+    <div dir="rtl">
+      <SiteMenu side={args.side ?? undefined} closeOnBackdropClick={args.closeOnBackdropClick} />
+    </div>
+  ),
 };

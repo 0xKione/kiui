@@ -26,7 +26,8 @@ const meta = {
     children: { control: 'text' },
     padding: { control: 'select', options: paddings },
   },
-  decorators: [(Story) => <div className="w-80"><Story /></div>],
+  // Typed, because Storybook infers no args from a decorator on a component whose props are a union
+  decorators: [(Story: React.ComponentType) => <div className="w-80"><Story /></div>],
 } satisfies Meta<typeof Card>;
 
 export default meta;
@@ -115,16 +116,21 @@ export const WithLinkedMedia: Story = {
   },
 };
 
-// An Article makes it a post or a project. The linked title is the one link, so the card isn't read twice
+// Only the title is a link, and it opens in a new tab
+export const Linked: Story = {
+  args: { href: 'https://example.com', newTabLabel: 'Opens in a new tab', meta: 'March 2026' },
+};
+
+// An Article makes it a post or a project
 export const AsAnArticle: Story = {
   name: 'As an article',
   args: { children: undefined },
   render: (args) => (
-    <Article aria-labelledby="lake-map">
+    <Article aria-label="Lake map">
       <Card
         {...args}
         media={<Image src={picture} alt="" ratio="16/9" />}
-        title={<Link href="#lake-map" id="lake-map">Lake map</Link>}
+        title="Lake map"
         titleLevel={2}
         meta="March 2026"
         description="A map of the lake, drawn from survey data"

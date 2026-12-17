@@ -3,12 +3,12 @@ import { useState } from 'react';
 import { Button } from '../../../base/button';
 import { Stack } from '../../../base/stack';
 import { Text } from '../../../base/text';
-import { DialogBody, DialogFooter, DialogHeader, ModalDialog, type ModalDialogProps } from '../ModalDialog';
+import { ModalDialogBody, ModalDialogFooter, ModalDialogHeader, ModalDialog, type ModalDialogProps } from '../ModalDialog';
 
 const meta = {
   title: 'Compositions/ModalDialog',
   component: ModalDialog,
-  subcomponents: { DialogHeader, DialogBody, DialogFooter },
+  subcomponents: { ModalDialogHeader, ModalDialogBody, ModalDialogFooter },
   args: { size: 'md', closeOnBackdropClick: true },
   argTypes: {
     size: { control: 'select', options: ['sm', 'md', 'lg'] },
@@ -31,8 +31,8 @@ const Demo = ({ paragraphs = 1, header = true, ...props }: DemoProps) => {
     <>
       <Button onClick={() => setOpen(true)}>Open settings</Button>
       <ModalDialog {...props} aria-label={header ? undefined : 'Settings'} open={open} onClose={close}>
-        {header && <DialogHeader closeLabel="Close settings">Settings</DialogHeader>}
-        <DialogBody>
+        {header && <ModalDialogHeader title="Settings" closeLabel="Close settings" />}
+        <ModalDialogBody>
           <Stack gap="sm">
             {Array.from({ length: paragraphs }, (_, index) => (
               <Text key={index}>
@@ -40,11 +40,11 @@ const Demo = ({ paragraphs = 1, header = true, ...props }: DemoProps) => {
               </Text>
             ))}
           </Stack>
-        </DialogBody>
-        <DialogFooter>
+        </ModalDialogBody>
+        <ModalDialogFooter>
           <Button variant="outline" onClick={close}>Cancel</Button>
           <Button onClick={close}>Save</Button>
-        </DialogFooter>
+        </ModalDialogFooter>
       </ModalDialog>
     </>
   );
@@ -58,7 +58,7 @@ export const LongContent: Story = {
   render: (args) => <Demo size={args.size} closeOnBackdropClick={args.closeOnBackdropClick} paragraphs={40} />,
 };
 
-// Without a DialogHeader it needs an aria-label, and the footer's Cancel is the way out
+// Without a ModalDialogHeader it needs an aria-label, and the footer's Cancel is the way out
 export const WithoutAHeader: Story = {
   name: 'Without a header',
   render: (args) => <Demo size={args.size} closeOnBackdropClick={args.closeOnBackdropClick} header={false} />,

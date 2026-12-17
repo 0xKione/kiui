@@ -8,7 +8,7 @@ import { Dialog, type DialogProps } from '../../base/dialog';
 import { Icon } from '../../base/icon';
 import { Stack, type StackProps } from '../../base/stack';
 import { Text, type TextLevel } from '../../base/text';
-import { childId, cn, type AccessibleName, type DistributiveOmit } from '../../core';
+import { childId, cn, focusWhenDialogOpens, type AccessibleName, type DistributiveOmit } from '../../core';
 import {
   drawerBodyVariants, drawerFooterVariants, drawerHeaderVariants, drawerVariants, type DrawerVariants,
 } from './variants';
@@ -41,19 +41,22 @@ export const Drawer = ({
   );
 };
 
-// The parts set their own padding, so a padding prop would do nothing
-export type DrawerHeaderProps = Omit<StackProps, 'direction' | 'padding' | 'children'> & {
+// The parts set their own padding, so a padding prop would do nothing. The header holds only its title and button
+export type DrawerHeaderProps = Omit<StackProps, 'direction' | 'padding' | 'children' | 'title'> & {
   /** 2 by default. Changes the heading, not its size */
   level?: TextLevel;
   /** The close button's name for screen readers, such as "Close menu" */
   closeLabel: string;
-  /** The title, which names the Drawer */
-  children: React.ReactNode;
+  /** Names the Drawer */
+  title: string;
 };
 
-/** The title and a close button. Its test ID's parts are `<testId>__title` and `<testId>__close` */
+/**
+ * The title and a close button. The title takes focus when the drawer opens, so screen readers read the drawer's name
+ * before the button's. Its test ID's parts are `<testId>__title` and `<testId>__close`
+ */
 export const DrawerHeader = ({
-  level = 2, closeLabel, gap = 'sm', align = 'center', className, testId, children, ...rest
+  level = 2, closeLabel, title, gap = 'sm', align = 'center', className, testId, ...rest
 }: DrawerHeaderProps) => {
   const titleId = use(DrawerTitleContext);
   return (
@@ -65,8 +68,17 @@ export const DrawerHeader = ({
       testId={testId}
       {...rest}
     >
-      <Text id={titleId} level={level} size="subtitle" weight="semibold" testId={childId(testId, 'title')}>
-        {children}
+      <Text
+        ref={focusWhenDialogOpens}
+        id={titleId}
+        tabIndex={-1}
+        level={level}
+        size="subtitle"
+        weight="semibold"
+        className="outline-none"
+        testId={childId(testId, 'title')}
+      >
+        {title}
       </Text>
       <Button
         variant="ghost"

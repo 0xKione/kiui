@@ -57,7 +57,7 @@ Every component has its own path. Groups import several at once:
 `Container` centers the content and adds side padding, `Grid` makes columns, and `Stack` spaces things out:
 
 ```tsx
-import { Article, Container, Grid, Image, Link, Stack, Text } from '@kiui/react/base';
+import { Article, Container, Grid, Image, Stack, Text } from '@kiui/react/base';
 import { Card } from '@kiui/react/card';
 
 export const Projects = () => (
@@ -65,10 +65,12 @@ export const Projects = () => (
     <Stack gap="xl">
       <Text level={1}>Projects</Text>
       <Grid minChildWidth="xs" gap="lg">
-        <Article aria-labelledby="lake">
+        <Article aria-label="Lake map">
           <Card
             media={<Image src="/lake.jpg" alt="" ratio="16/9" />}
-            title={<Link id="lake" href="/projects/lake">Lake map</Link>}
+            title="Lake map"
+            href="https://lake.example.com"
+            newTabLabel="Opens in a new tab"
             titleLevel={2}
             meta="2026"
           >
@@ -80,6 +82,8 @@ export const Projects = () => (
   </Container>
 );
 ```
+
+With `href`, a Card's title links out, in a new tab, with an icon that `newTabLabel` names. Titles, labels and captions throughout KiUI are plain text.
 
 `minChildWidth` fits as many columns as it can, down to one on a phone. `columns` is the same on every screen. The side padding is the `--spacing-gutter` token, so your theme can change it, and `px-gutter` lines up anything outside a Container.
 
@@ -177,27 +181,27 @@ export const About = () => {
 
 Escape and a click outside close it, and `onClose` tells your app. Pass `closeOnBackdropClick={false}` if a stray click would lose someone's work. Close one Dialog before opening another: nesting them isn't supported.
 
-`ModalDialog` lays a Dialog out for you, with a `DialogHeader`, a `DialogBody` and a `DialogFooter`. The header's title names the dialog, and its button closes it: people using a screen reader on a phone have no Escape key, so give every dialog a way out. Only the body scrolls, so the title and the actions stay in view:
+`ModalDialog` lays a Dialog out for you, with a `ModalDialogHeader`, a `ModalDialogBody` and a `ModalDialogFooter`. The header's title names the dialog, and its button closes it: people using a screen reader on a phone have no Escape key, so give every dialog a way out. Only the body scrolls, so the title and the actions stay in view:
 
 ```tsx
-import { DialogBody, DialogFooter, DialogHeader, ModalDialog } from '@kiui/react/modal-dialog';
+import { ModalDialogBody, ModalDialogFooter, ModalDialogHeader, ModalDialog } from '@kiui/react/modal-dialog';
 
 <ModalDialog open={open} onClose={() => setOpen(false)}>
-  <DialogHeader closeLabel="Close">About this site</DialogHeader>
-  <DialogBody>…</DialogBody>
-  <DialogFooter>
+  <ModalDialogHeader title="About this site" closeLabel="Close" />
+  <ModalDialogBody>…</ModalDialogBody>
+  <ModalDialogFooter>
     <Button onClick={() => setOpen(false)}>Done</Button>
-  </DialogFooter>
+  </ModalDialogFooter>
 </ModalDialog>
 ```
 
-Without a DialogHeader, name it with `aria-label`. ModalDialog takes Dialog's props, such as `size` and `closeOnBackdropClick`.
+The header's title takes focus when the dialog opens, so screen readers read its name before the close button. Without a ModalDialogHeader, name it with `aria-label`, and focus goes to the first control inside. ModalDialog takes Dialog's props, such as `size` and `closeOnBackdropClick`.
 
 `Drawer` slides in from the `start` side of the screen, or the `end`, such as a site's menu on a phone. It has its own `DrawerHeader`, `DrawerBody` and `DrawerFooter`, which work the same way. A Drawer stays open when a link inside it changes the page, so close it in the link's `onClick` or when your router's location changes. Like a Dialog, it can't open another one:
 
 ```tsx
 <Drawer open={open} onClose={() => setOpen(false)}>
-  <DrawerHeader closeLabel="Close menu">Menu</DrawerHeader>
+  <DrawerHeader title="Menu" closeLabel="Close menu" />
   <DrawerBody>
     <NavList aria-label="Main">…</NavList>
   </DrawerBody>
@@ -226,9 +230,11 @@ export const FileMenu = ({ wrap, onRename, onWrap }: FileMenuProps) => (
 
 An item closes the menu before its `onClick` runs, so a Dialog it opens returns focus to the trigger. Placing the menu below its button needs CSS anchor positioning: Chrome, Safari 26 and Firefox 147. Older browsers show it in the middle of the screen, where it still works.
 
+A `checked` item is a menu item checkbox, and screen readers say whether it's on. VoiceOver doesn't announce the change when someone toggles it: it reads the new state once focus comes back to the item.
+
 ### Copying
 
-`CopyButton` copies its `value`, then shows and announces `copiedLabel` for two seconds. Browsers only allow copying on `https` pages and `localhost`, and someone can refuse it, so pass `onCopyError` to show your own message:
+`CopyButton` copies its `value`, then shows and announces `copiedLabel` for two seconds. VoiceOver in Safari doesn't announce it, though it does in Chrome and Firefox. Browsers only allow copying on `https` pages and `localhost`, and someone can refuse it, so pass `onCopyError` to show your own message:
 
 ```tsx
 <CopyButton value={command} copiedLabel="Copied" onCopyError={() => setError('Select the text and copy it yourself')}>
