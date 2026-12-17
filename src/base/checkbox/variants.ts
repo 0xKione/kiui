@@ -13,3 +13,11 @@ export const checkboxVariants = cva(
 
 export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
 export type CheckboxSize = NonNullable<CheckboxVariants['size']>;
+
+// With a label: moves each size down to center it on the label's first line
+export const checkboxOffsetVariants = cva('', {
+  variants: {
+    size: { sm: 'mt-1', md: 'mt-0.5', lg: 'mt-0' },
+  },
+  defaultVariants: { size: 'md' },
+});

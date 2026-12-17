@@ -8,6 +8,79 @@ exports[`Card > should render its title as a level 3 heading 1`] = `
 </h3>
 `;
 
+exports[`Card > should render media first, outside the padding 1`] = `
+<div
+  class="flex flex-col gap-0 items-stretch p-0 rounded-md border border-border bg-surface text-primary"
+  data-testid="x"
+>
+  <div
+    class="p-0 card-media"
+    data-testid="x__media"
+  >
+    <img
+      alt="The lake at dawn"
+      src="/lake.jpg"
+    />
+  </div>
+  <div
+    class="flex flex-col gap-4 items-stretch p-4"
+  >
+    <div
+      class="flex flex-col gap-1 items-stretch p-0"
+      data-testid="x__header"
+    >
+      <h3
+        class="text-lg font-semibold"
+        data-testid="x__title"
+      >
+        Lake map
+      </h3>
+    </div>
+    <div
+      class="p-0"
+      data-testid="x__body"
+    >
+      Body
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Card > should render meta beside the title 1`] = `
+<div
+  class="flex flex-col gap-4 items-stretch p-4 rounded-md border border-border bg-surface text-primary"
+  data-testid="x"
+>
+  <div
+    class="flex flex-col gap-1 items-stretch p-0"
+    data-testid="x__header"
+  >
+    <div
+      class="flex flex-row flex-wrap gap-1 items-baseline p-0 justify-between gap-x-4"
+    >
+      <h3
+        class="text-lg font-semibold"
+        data-testid="x__title"
+      >
+        Lake map
+      </h3>
+      <p
+        class="text-sm font-normal text-secondary"
+        data-testid="x__meta"
+      >
+        March 2026
+      </p>
+    </div>
+    <p
+      class="text-sm font-normal text-secondary"
+      data-testid="x__description"
+    >
+      Survey data
+    </p>
+  </div>
+</div>
+`;
+
 exports[`Card > should render the lg padding 1`] = `
 <div
   class="flex flex-col gap-4 items-stretch p-6 rounded-md border border-border bg-surface text-primary"

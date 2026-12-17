@@ -1,0 +1,185 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Drawer > should render against the end side 1`] = `
+<dialog
+  aria-labelledby="site-menu-title"
+  class="border-border bg-surface-raised text-primary scroll-lock backdrop:bg-overlay m-0 h-full max-h-none w-full max-w-xs overflow-hidden rounded-none border-0 p-0 open:flex open:flex-col transition-transform duration-200 ease-out motion-reduce:transition-none ms-auto border-s starting:open:translate-x-full rtl:starting:open:-translate-x-full"
+  data-testid="menu"
+  id="site-menu"
+  open=""
+>
+  <div
+    class="flex flex-row gap-2 items-center p-0 shrink-0 justify-between border-b border-border py-2 ps-4 pe-2"
+    data-testid="menu-header"
+  >
+    <h2
+      class="text-lg font-semibold"
+      data-testid="menu-header__title"
+      id="site-menu-title"
+    >
+      Menu
+    </h2>
+    <button
+      aria-label="Close menu"
+      class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-primary h-8 text-sm w-8 shrink-0 px-0"
+      data-testid="menu-header__close"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="inline-block shrink-0 align-text-bottom size-5"
+        fill="none"
+        height="1em"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="1em"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M18 6 6 18"
+        />
+        <path
+          d="m6 6 12 12"
+        />
+      </svg>
+    </button>
+  </div>
+  <div
+    class="min-h-0 flex-1 overflow-y-auto p-4"
+    data-testid="menu-body"
+  >
+    <nav
+      aria-label="Main"
+    >
+      <ul
+        class="flex flex-col list-none gap-0"
+        role="list"
+      >
+        <li>
+          <a
+            aria-current="page"
+            class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline block border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+            href="/"
+          >
+            Home
+          </a>
+        </li>
+        <li>
+          <a
+            class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline block border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+            href="/projects"
+          >
+            Projects
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div
+    class="flex flex-row flex-wrap gap-2 items-center p-0 shrink-0 justify-end border-t border-border px-4 py-3"
+    data-testid="menu-footer"
+  >
+    <button
+      class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 border border-tone text-tone hover:bg-tone/5 tone-brand-primary h-10 px-4"
+      type="button"
+    >
+      Sign out
+    </button>
+  </div>
+</dialog>
+`;
+
+exports[`Drawer > should render against the start side 1`] = `
+<dialog
+  aria-labelledby="site-menu-title"
+  class="border-border bg-surface-raised text-primary scroll-lock backdrop:bg-overlay m-0 h-full max-h-none w-full max-w-xs overflow-hidden rounded-none border-0 p-0 open:flex open:flex-col transition-transform duration-200 ease-out motion-reduce:transition-none me-auto border-e starting:open:-translate-x-full rtl:starting:open:translate-x-full"
+  data-testid="menu"
+  id="site-menu"
+  open=""
+>
+  <div
+    class="flex flex-row gap-2 items-center p-0 shrink-0 justify-between border-b border-border py-2 ps-4 pe-2"
+    data-testid="menu-header"
+  >
+    <h2
+      class="text-lg font-semibold"
+      data-testid="menu-header__title"
+      id="site-menu-title"
+    >
+      Menu
+    </h2>
+    <button
+      aria-label="Close menu"
+      class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-primary h-8 text-sm w-8 shrink-0 px-0"
+      data-testid="menu-header__close"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="inline-block shrink-0 align-text-bottom size-5"
+        fill="none"
+        height="1em"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="1em"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M18 6 6 18"
+        />
+        <path
+          d="m6 6 12 12"
+        />
+      </svg>
+    </button>
+  </div>
+  <div
+    class="min-h-0 flex-1 overflow-y-auto p-4"
+    data-testid="menu-body"
+  >
+    <nav
+      aria-label="Main"
+    >
+      <ul
+        class="flex flex-col list-none gap-0"
+        role="list"
+      >
+        <li>
+          <a
+            aria-current="page"
+            class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline block border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+            href="/"
+          >
+            Home
+          </a>
+        </li>
+        <li>
+          <a
+            class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline block border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+            href="/projects"
+          >
+            Projects
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div
+    class="flex flex-row flex-wrap gap-2 items-center p-0 shrink-0 justify-end border-t border-border px-4 py-3"
+    data-testid="menu-footer"
+  >
+    <button
+      class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 border border-tone text-tone hover:bg-tone/5 tone-brand-primary h-10 px-4"
+      type="button"
+    >
+      Sign out
+    </button>
+  </div>
+</dialog>
+`;

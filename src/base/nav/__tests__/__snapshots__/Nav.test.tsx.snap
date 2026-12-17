@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Nav contract > should merge className with its own classes 1`] = `
+<nav
+  class="custom"
+  data-testid="x"
+>
+  Links
+</nav>
+`;

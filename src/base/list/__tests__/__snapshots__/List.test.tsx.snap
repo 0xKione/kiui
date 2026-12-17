@@ -1,0 +1,132 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`List > should render the 2xl gap 1`] = `
+<ul
+  class="flex flex-col list-disc ps-6 gap-20"
+  data-testid="x"
+>
+  <li>
+    One
+  </li>
+</ul>
+`;
+
+exports[`List > should render the bullet variant 1`] = `
+<ul
+  class="flex flex-col list-disc ps-6 gap-1"
+  data-testid="x"
+>
+  <li>
+    One
+  </li>
+</ul>
+`;
+
+exports[`List > should render the lg gap 1`] = `
+<ul
+  class="flex flex-col list-disc ps-6 gap-6"
+  data-testid="x"
+>
+  <li>
+    One
+  </li>
+</ul>
+`;
+
+exports[`List > should render the md gap 1`] = `
+<ul
+  class="flex flex-col list-disc ps-6 gap-4"
+  data-testid="x"
+>
+  <li>
+    One
+  </li>
+</ul>
+`;
+
+exports[`List > should render the none gap 1`] = `
+<ul
+  class="flex flex-col list-disc ps-6 gap-0"
+  data-testid="x"
+>
+  <li>
+    One
+  </li>
+</ul>
+`;
+
+exports[`List > should render the number variant 1`] = `
+<ol
+  class="flex flex-col list-decimal ps-6 gap-1"
+  data-testid="x"
+>
+  <li>
+    One
+  </li>
+</ol>
+`;
+
+exports[`List > should render the plain variant 1`] = `
+<ul
+  class="flex flex-col list-none gap-1"
+  data-testid="x"
+  role="list"
+>
+  <li>
+    One
+  </li>
+</ul>
+`;
+
+exports[`List > should render the sm gap 1`] = `
+<ul
+  class="flex flex-col list-disc ps-6 gap-2"
+  data-testid="x"
+>
+  <li>
+    One
+  </li>
+</ul>
+`;
+
+exports[`List > should render the xl gap 1`] = `
+<ul
+  class="flex flex-col list-disc ps-6 gap-10"
+  data-testid="x"
+>
+  <li>
+    One
+  </li>
+</ul>
+`;
+
+exports[`List > should render the xs gap 1`] = `
+<ul
+  class="flex flex-col list-disc ps-6 gap-1"
+  data-testid="x"
+>
+  <li>
+    One
+  </li>
+</ul>
+`;
+
+exports[`List contract > should merge className with its own classes 1`] = `
+<ul
+  class="flex flex-col list-disc ps-6 gap-1 custom"
+  data-testid="x"
+>
+  <li>
+    One
+  </li>
+</ul>
+`;
+
+exports[`ListItem contract > should merge className with its own classes 1`] = `
+<li
+  class="custom"
+  data-testid="x"
+>
+  One
+</li>
+`;

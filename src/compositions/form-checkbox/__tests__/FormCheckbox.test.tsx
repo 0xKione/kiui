@@ -8,7 +8,7 @@ import { FormCheckbox } from '../FormCheckbox';
 
 const sizes: CheckboxSize[] = ['sm', 'md', 'lg'];
 
-itHonorsTheFieldContract('FormCheckbox', FormCheckbox, 'input');
+itHonorsTheFieldContract('FormCheckbox', FormCheckbox, 'input', {}, { labelTestId: 'x__input__label' });
 
 describe('FormCheckbox', () => {
   it('should tick when its label is clicked', async () => {

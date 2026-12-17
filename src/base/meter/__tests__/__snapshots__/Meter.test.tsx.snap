@@ -156,6 +156,29 @@ exports[`Meter > should render in warning 1`] = `
 />
 `;
 
+exports[`Meter > should render its label above the bar 1`] = `
+<div
+  class="flex flex-col gap-1 items-stretch p-0"
+>
+  <div
+    class="p-0 font-medium"
+    id="ts-label"
+  >
+    TypeScript
+  </div>
+  <div
+    aria-labelledby="ts-label"
+    aria-valuemax="1"
+    aria-valuemin="0"
+    aria-valuenow="0.8"
+    class="meter-bar w-full rounded-full bg-muted text-tone tone-brand-primary h-2"
+    id="ts"
+    role="meter"
+    style="--meter-value: 80%;"
+  />
+</div>
+`;
+
 exports[`Meter > should render steps 1`] = `
 <div
   aria-label="React"

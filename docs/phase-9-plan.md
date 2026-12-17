@@ -9,6 +9,11 @@ It ships as two PRs:
 - **PR 1** goes on `phase-9-interactive`, off `main` (Phase 8 is merged, `bd4a054`). It holds Menu, DialogHeader, CopyButton and the change to Dialog. `docs/phase-8-plan.md` has uncommitted edits, so include them on this branch with this plan.
 - **PR 2** goes on `phase-9-website-compositions`, off `main` once PR 1 is merged. It holds everything else, Drawer included, so Drawer is built once, with the NavList it usually holds.
 
+**Status:**
+- PR 1 merged on 2026-12-17 (PR #11, `90465f2`). Its results are under Verification. Spec suggestions for it are in the doc, waiting for your review.
+- PR 2 is in progress. Nav, List, Article, the labels on Checkbox and Meter, FormCheckbox, Card, Gallery, DataTable, NavList, NavTabs, CodeBlock, ModalDialog and Drawer are built. Everything in the plan for PR 2 is done.
+- ModalDialog, with DialogHeader, DialogBody and DialogFooter, replaced PR 1's DialogHeader before it was published. It had only reached the "Version Packages" PR, so PR 1's changeset drops it and nothing breaks.
+
 ## What I checked
 I tried the native elements in Chrome 156, compiled the new classes with the repo's Tailwind, and calculated contrast with `test-utils/contrast.ts`. I haven't tried Safari or Firefox, or built any of this in React yet.
 
@@ -43,7 +48,8 @@ A review of this plan then tried these in Chrome 159, on a plain HTML page:
 | **Menu is at most 10½ items tall, then scrolls** | You chose this. The half item shows that there's more. |
 | **Menu is at least as wide as its button, and at most 320px** | You chose this. Each item is one line, and a longer label is cut off, so 10½ items is always the same height. |
 | **With a Menu open in a Dialog, a backdrop click closes only the menu** | You chose this. Escape works the same way, and a Dialog with a form keeps its work. |
-| **DialogHeader is a shared composition for Dialog and Drawer** | You chose this. It's a title with a close button, which people using a screen reader on a phone need. |
+| **ModalDialog has its own parts: DialogHeader, DialogBody and DialogFooter** | You chose this over `title` and `footer` props, and over `Dialog.Header`. The parts are named exports, because a server component can't dot into a client module, and base Dialog renders one element. ModalDialog passes its title ID to DialogHeader through context, so it names itself. |
+| **Drawer has its own parts** | You chose this. It doesn't share ModalDialog's. |
 | **Drawer slides in, with CSS only** | You chose this. It closes at once, and doesn't move for people who ask for reduced motion. |
 | **Checkbox and Meter take an optional `label`**, and there's no labelled Meter composition | You chose this in Phase 8. |
 | **The current page is marked with the native `aria-current="page"`** | NavList and NavTabs style that attribute, so there's no extra prop, and routers that set it themselves work too. |
@@ -81,7 +87,7 @@ In PR 2. Each works in server components.
 | `title` | Now any content, such as a Link |
 | `titleLevel` | 1 to 6, default 3. Changes the heading, not its size |
 | `meta` | Sits beside the title, such as a date. Wraps below it when there's no room. Test ID `x__meta` |
-| `media` | Sits above everything, edge to edge, such as an Image. Its top corners are rounded to match the Card's. Card doesn't use `overflow-hidden` for this, because it would cut off focus rings. The padding moves to an inner Stack, only when `media` is set. Test ID `x__media` |
+| `media` | Sits above everything, edge to edge, such as an Image. Its top corners are rounded to match the Card's, by the `card-media` utility: the first child, and an image or video directly in it, such as in a Link. It has no specificity, so a caller's `rounded-*` wins. Card doesn't use `overflow-hidden` for this, because it would cut off focus rings. The padding moves to an inner Stack, only when `media` is set. Test ID `x__media` |
 
 ## 3. New compositions
 Each goes in `src/compositions/<name>/`, with related parts in one file.
@@ -120,15 +126,31 @@ Each goes in `src/compositions/<name>/`, with related parts in one file.
 - **Anchor name**: it comes from `useId`, not from your `id`, so any `id` is safe in CSS. Menu keeps only the letters, digits and `_`, because React 19.0's `:r1:` isn't valid in an anchor name.
 - **No display class on the menu**, because one would show it while it's closed.
 
-### Drawer and DialogHeader (DialogHeader in PR 1, Drawer in PR 2)
+### ModalDialog (PR 2, replacing PR 1's DialogHeader)
 ```tsx
-<Drawer side="left" aria-labelledby="nav-title" open={open} onClose={() => setOpen(false)}>
-  <DialogHeader id="nav-title" closeLabel="Close menu">Menu</DialogHeader>
-  <NavList aria-label="Docs">…</NavList>
+<ModalDialog open={open} onClose={() => setOpen(false)}>
+  <DialogHeader closeLabel="Close">Settings</DialogHeader>
+  <DialogBody>…</DialogBody>
+  <DialogFooter><Button onClick={save}>Save</Button></DialogFooter>
+</ModalDialog>
+```
+- **ModalDialog** takes Dialog's props, and is a column with no padding of its own. It names itself after DialogHeader's heading, through a context that holds the title ID: `<id>-title`, or one from `useId`. Without a DialogHeader, TypeScript can't tell, so pass `aria-label`. `x` goes on the dialog.
+- **DialogHeader** is the heading, `level` 2 by default, and a 32px ghost Button that closes the dialog it's in with `closest('dialog')`, so `onClose` runs as usual. A line sits under it. Test IDs `x__title` and `x__close`.
+- **DialogBody** is the only part that scrolls, so the header and footer stay in view.
+- **DialogFooter** is a row of actions at the end, with a line above it. It wraps on narrow screens.
+- Each part takes its own `testId`. None takes `padding`, because each sets its own.
+
+### Drawer (PR 2)
+```tsx
+<Drawer side="start" open={open} onClose={() => setOpen(false)}>
+  <DrawerHeader closeLabel="Close menu">Menu</DrawerHeader>
+  <DrawerBody><NavList aria-label="Main">…</NavList></DrawerBody>
+  <DrawerFooter><Button>Sign out</Button></DrawerFooter>
 </Drawer>
 ```
-- **Drawer** takes Dialog's props plus `side`: `left` (default) or `right`. It's full height, with square corners, and `max-h-none`, because browsers cap a dialog's height. The slide is a `starting:open:` class with `motion-reduce:transition-none`. `x` goes on the dialog, and Drawer derives no test IDs.
-- **DialogHeader** is a Stack with a heading and a ghost Button with the close icon. The Button is `size="sm"`, so it's 32px: a ghost Button has no size of its own, and WCAG asks for 24px. `id` and `level` (default 2) go on the heading. The button closes the dialog it's in, so `onClose` runs as usual. Test IDs `x__title` and `x__close`.
+- **Drawer** takes Dialog's props, without `size`, plus `side`: `start` (default) or `end`, which follow the page's direction. It's 320px wide at most, full height, with square corners and `max-h-none`, because browsers cap a dialog's height. The slide is a `starting:open:` class with `motion-reduce:transition-none`. `x` goes on the dialog.
+- **DrawerHeader, DrawerBody and DrawerFooter** are its own parts, built like ModalDialog's, with less padding: a title ID through context, a 32px close button, and only the body scrolling. Each takes its own `testId`, and DrawerHeader adds `x__title` and `x__close`.
+- Close it in a link's `onClick`, or when the router's location changes: a page change doesn't close it.
 
 ### NavList and NavTabs (PR 2)
 ```tsx
@@ -212,7 +234,7 @@ Each goes in `src/compositions/<name>/`, with related parts in one file.
   - PR 2: the new base components, the other new compositions, the Card, Checkbox and Meter additions, and FormCheckbox's new test ID, which is a breaking change.
 - **README**: short sections on navigation, menus, code and data tables, each in its own PR. Say that a Drawer has to be closed when a router link changes the page, and that a Drawer can't open a Dialog.
 - **`CLAUDE.md`**: Checkbox and Meter with a `label` are the exception to "one element". Menu items and DialogHeader find what to close with `closest()`, not context. Test IDs go on the control, and repeated parts use their keys.
-- **Spec suggestions**, once each PR merges: the new base components, DialogHeader, no `as` on Card, focus after an outside click, the Menu's size, the backdrop click, the test ID rule, and Phase 9's status. Phase 8's suggestions are still waiting for your review.
+- **Spec suggestions**, once each PR merges: the new base components, ModalDialog and its parts, no `as` on Card, focus after an outside click, the Menu's size, the backdrop click, the test ID rule, and Phase 9's status. Phase 8's suggestions are still waiting for your review.
 
 ## Build order
 **PR 1**
@@ -224,7 +246,8 @@ Each goes in `src/compositions/<name>/`, with related parts in one file.
 **PR 2**
 1. Nav, List and Article, then the `label` on Checkbox and Meter, FormCheckbox and Card.
 2. Gallery, DataTable, NavList, NavTabs and CodeBlock, which have no behavior of their own.
-3. Drawer, with a NavList in its story.
+3. ModalDialog, replacing DialogHeader.
+4. Drawer, with a NavList in its story.
 
 ## Left out
 - **Submenus, radio items, and typing a letter to jump to an item** in Menu.
@@ -241,7 +264,16 @@ pnpm verify && pnpm build-storybook
 ```bash
 pnpm storybook
 ```
-**PR 1**
+**PR 1** results, in headless Chrome on the built Storybook (`pnpm verify` and `pnpm build-storybook` passed):
+- **Menu**: click, Enter and Space open it and focus the first item. The arrows wrap and skip disabled items, and Home and End work. Escape, Tab and a chosen item close it. Escape and a chosen item put focus back on the button, and Tab and Shift+Tab move it to the next or previous element. After a click outside, focus stays where the click landed. It flips at all four edges.
+- **30 items**: the menu is 384px tall and scrolls, and End scrolls the last item into view. On a screen 375px tall, it fits in 323px, above or below the button.
+- **Width**: a wide button sets the menu's width, and a long label stops it at 320px, cut off with an ellipsis.
+- **In a Dialog**: the first backdrop click closes only the menu, and the second closes the Dialog, with focus back on its button. A Dialog without a menu still closes on the first.
+- **DialogHeader** names its Dialog, its close button is 32×32, and closing puts focus back on the button that opened it. ModalDialog's DialogHeader has since replaced it.
+- **CopyButton** puts the text on the clipboard. The button and the Status both say "Copied", then reset after 2 seconds. Icon-only, it's 32×32 and named by its `aria-label`.
+- **Not done yet**: Safari, Firefox, VoiceOver and high contrast mode, from the list below.
+
+**PR 1**, to check by hand
 - **Menu**, in Chrome, Safari and Firefox: every key above, focus back on the button after a mouse click in Safari, and flipping at the screen's edge. Inside a Dialog, the first Escape closes only the menu, and so does a backdrop click.
 - **Menu with 30 items**, with its button high, midway and low on the screen, and on a screen 375px tall: part of the 11th item shows, it scrolls, and it never runs off the screen.
 - **Menu with a long label**: the menu stops at 320px, and the label is cut off.

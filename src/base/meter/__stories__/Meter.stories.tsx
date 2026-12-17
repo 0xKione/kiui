@@ -43,3 +43,9 @@ export const AllVariants: Story = {
     </div>
   ),
 };
+
+// A label shown above the bar names it, so it needs no aria-label
+export const WithLabel: Story = {
+  name: 'With a label',
+  args: { 'aria-label': undefined, label: 'React', steps: 5 },
+};

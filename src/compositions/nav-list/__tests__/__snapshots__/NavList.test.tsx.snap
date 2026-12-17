@@ -1,0 +1,74 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NavList > should render 1`] = `
+<nav
+  aria-label="Docs"
+  data-testid="x"
+>
+  <ul
+    class="flex flex-col list-none gap-0"
+    role="list"
+  >
+    <li>
+      <a
+        aria-current="page"
+        class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline block border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+        data-testid="home"
+        href="/"
+      >
+        Home
+      </a>
+    </li>
+    <li>
+      <details
+        data-track-id="docs.guides"
+        open=""
+      >
+        <summary
+          class="cursor-pointer font-medium outline-ring focus-visible:outline-2 border-s-2 border-transparent px-3 py-1.5 text-primary focus-visible:-outline-offset-2"
+          data-testid="guides"
+        >
+          Guides
+        </summary>
+        <ul
+          class="flex flex-col list-none gap-0 ps-3"
+          data-testid="guides__list"
+          role="list"
+        >
+          <li>
+            <a
+              class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline block border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+              data-testid="forms"
+              href="/guides/forms"
+            >
+              Forms
+            </a>
+          </li>
+          <li>
+            <details>
+              <summary
+                class="cursor-pointer font-medium outline-ring focus-visible:outline-2 border-s-2 border-transparent px-3 py-1.5 text-primary focus-visible:-outline-offset-2"
+              >
+                Advanced
+              </summary>
+              <ul
+                class="flex flex-col list-none gap-0 ps-3"
+                role="list"
+              >
+                <li>
+                  <a
+                    class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline block border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+                    href="/guides/theme"
+                  >
+                    Theme
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+</nav>
+`;

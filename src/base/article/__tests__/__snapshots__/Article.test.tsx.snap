@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Article contract > should merge className with its own classes 1`] = `
+<article
+  class="custom"
+  data-testid="x"
+>
+  A post
+</article>
+`;

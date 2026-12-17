@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox, type CheckboxSize } from '..';
+import { Link } from '../../link';
 
 const sizes: CheckboxSize[] = ['sm', 'md', 'lg'];
 
@@ -33,3 +34,17 @@ export const AllVariants: Story = {
 };
 
 export const Disabled: Story = { args: { disabled: true } };
+
+// The box lines up with the label's first line at each size. Clicking the label ticks it
+export const WithLabel: Story = {
+  name: 'With a label',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex max-w-xs flex-col gap-4">
+      {sizes.map((size) => (
+        <Checkbox key={size} size={size} label={`Send me news, at size ${size}, with a label that runs onto two lines`} />
+      ))}
+      <Checkbox required label={<>I accept the <Link href="#terms">terms</Link></>} />
+    </div>
+  ),
+};
