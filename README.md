@@ -121,6 +121,49 @@ export const About = () => {
 
 Escape and a click outside close it, and `onClose` tells your app. Pass `closeOnBackdropClick={false}` if a stray click would lose someone's work. Close one Dialog before opening another: nesting them isn't supported.
 
+`DialogHeader` puts a close button beside the title. People using a screen reader on a phone have no Escape key, so give every Dialog one:
+
+```tsx
+import { DialogHeader } from '@kiui/react/compositions';
+
+<Dialog aria-labelledby="about" open={open} onClose={() => setOpen(false)}>
+  <DialogHeader id="about" closeLabel="Close">About this site</DialogHeader>
+  …
+</Dialog>
+```
+
+### Menus
+
+A `Menu` takes your own Button as its `trigger`. The `id` names both, as `options-trigger` and `options-menu`:
+
+```tsx
+'use client';
+import { Button } from '@kiui/react/base';
+import { Menu, MenuItem, MenuLink } from '@kiui/react/compositions';
+
+type FileMenuProps = { wrap: boolean; onRename: () => void; onWrap: () => void };
+
+export const FileMenu = ({ wrap, onRename, onWrap }: FileMenuProps) => (
+  <Menu id="options" trigger={<Button variant="outline">Options</Button>}>
+    <MenuItem onClick={onRename}>Rename</MenuItem>
+    <MenuItem checked={wrap} closeOnClick={false} onClick={onWrap}>Wrap lines</MenuItem>
+    <MenuLink href="/settings">Settings</MenuLink>
+  </Menu>
+);
+```
+
+An item closes the menu before its `onClick` runs, so a Dialog it opens returns focus to the trigger. Placing the menu below its button needs CSS anchor positioning: Chrome, Safari 26 and Firefox 147. Older browsers show it in the middle of the screen, where it still works.
+
+### Copying
+
+`CopyButton` copies its `value`, then shows and announces `copiedLabel` for two seconds. Browsers only allow copying on `https` pages and `localhost`, and someone can refuse it, so pass `onCopyError` to show your own message:
+
+```tsx
+<CopyButton value={command} copiedLabel="Copied" onCopyError={() => setError('Select the text and copy it yourself')}>
+  Copy
+</CopyButton>
+```
+
 ## How it's organized
 
 KiUI has two layers, and your app is the third:

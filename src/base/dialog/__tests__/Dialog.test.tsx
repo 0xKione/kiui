@@ -131,6 +131,22 @@ describe('Dialog', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('should close only the popover inside on a backdrop click, and close on the next one', async () => {
+    const dialog = await openApp();
+    const menu = document.createElement('div');
+    menu.setAttribute('popover', 'auto');
+    dialog.append(menu);
+    menu.showPopover();
+    fireEvent.pointerDown(dialog, outside);
+    // The browser closes the popover itself when the button is released
+    menu.hidePopover();
+    fireEvent.click(dialog, outside);
+    expect(dialog.open).toBe(true);
+    fireEvent.pointerDown(dialog, outside);
+    fireEvent.click(dialog, outside);
+    await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+  });
+
   it('should stay open on a backdrop click when closeOnBackdropClick is false', async () => {
     const dialog = await openApp({ closeOnBackdropClick: false });
     fireEvent.pointerDown(dialog, outside);
