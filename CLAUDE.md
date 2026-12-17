@@ -84,3 +84,4 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - Each change that ships to users gets a changeset (`pnpm changeset`).
 - `1.0.0` is planned for Phase 10. Until then, a breaking change gets a minor changeset, never a major one, because a major would release `1.0.0`.
 - Don't merge the "Version Packages" PR unless asked: merging it publishes to npm.
+- `main` takes a PR only once `test` and `verify` pass. GitHub doesn't run them on the "Version Packages" PR, because its own bot opens it. To start them, someone has to close and reopen that PR.
