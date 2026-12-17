@@ -1,0 +1,94 @@
+'use client';
+// src/compositions/modal-dialog/ModalDialog.tsx: a Dialog with a header, a body that scrolls, and a footer.
+// People using a screen reader on a phone have no Escape key, so the header's close button is their way out
+import { createContext, use, useId } from 'react';
+import { Box, type BoxProps } from '../../base/box';
+import { Button } from '../../base/button';
+import { Dialog, type DialogProps } from '../../base/dialog';
+import { Icon } from '../../base/icon';
+import { Stack, type StackProps } from '../../base/stack';
+import { Text, type TextLevel } from '../../base/text';
+import { childId, cn, type AccessibleName, type DistributiveOmit } from '../../core';
+import { dialogBodyVariants, dialogFooterVariants, dialogHeaderVariants, modalDialogVariants } from './variants';
+
+/** The ID ModalDialog names itself after, for DialogHeader's heading. Context wires IDs, and closest() closes */
+const DialogTitleContext = createContext<string | undefined>(undefined);
+
+export type ModalDialogProps = DistributiveOmit<DialogProps, keyof AccessibleName> & {
+  /** Only without a DialogHeader, which names the dialog otherwise */
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+};
+
+/**
+ * Dialog's props. Put a DialogHeader, a DialogBody and a DialogFooter in it, in that order. Only the body scrolls.
+ * The test ID goes on the dialog, and each part takes its own
+ */
+export const ModalDialog = ({
+  id, 'aria-label': label, 'aria-labelledby': labelledBy, className, children, ...rest
+}: ModalDialogProps) => {
+  const autoId = useId();
+  const titleId = `${id ?? autoId}-title`;
+  const name: AccessibleName = label ? { 'aria-label': label, 'aria-labelledby': labelledBy } : { 'aria-labelledby': labelledBy ?? titleId };
+  return (
+    <Dialog id={id} {...name} className={cn(modalDialogVariants(), className)} {...rest}>
+      <DialogTitleContext value={titleId}>{children}</DialogTitleContext>
+    </Dialog>
+  );
+};
+
+// The parts set their own padding, so a padding prop would do nothing
+export type DialogHeaderProps = Omit<StackProps, 'direction' | 'padding' | 'children'> & {
+  /** 2 by default. Changes the heading, not its size */
+  level?: TextLevel;
+  /** The close button's name for screen readers, such as "Close" */
+  closeLabel: string;
+  /** The title, which names the ModalDialog */
+  children: React.ReactNode;
+};
+
+/** The title and a close button. Its test ID's parts are `<testId>__title` and `<testId>__close` */
+export const DialogHeader = ({
+  level = 2, closeLabel, gap = 'sm', align = 'center', className, testId, children, ...rest
+}: DialogHeaderProps) => {
+  const titleId = use(DialogTitleContext);
+  return (
+    <Stack
+      direction="row"
+      gap={gap}
+      align={align}
+      className={cn(dialogHeaderVariants(), className)}
+      testId={testId}
+      {...rest}
+    >
+      <Text id={titleId} level={level} size="title" testId={childId(testId, 'title')}>{children}</Text>
+      <Button
+        variant="ghost"
+        color="primary"
+        // 32px square. A ghost Button has no size of its own, and WCAG asks for at least 24px
+        size="sm"
+        className="w-8 shrink-0 px-0"
+        aria-label={closeLabel}
+        testId={childId(testId, 'close')}
+        // The dialog's own onClose then runs, as it does for Escape
+        onClick={(event) => event.currentTarget.closest('dialog')?.close()}
+      >
+        <Icon type="close" size="md" />
+      </Button>
+    </Stack>
+  );
+};
+
+export type DialogBodyProps = Omit<BoxProps, 'padding'>;
+
+/** Scrolls when the content is taller than the screen, while the header and footer stay put */
+export const DialogBody = ({ className, ...rest }: DialogBodyProps) => (
+  <Box className={cn(dialogBodyVariants(), className)} {...rest} />
+);
+
+export type DialogFooterProps = Omit<StackProps, 'direction' | 'padding'>;
+
+/** A row at the end, for actions such as Cancel and Save. It wraps on narrow screens */
+export const DialogFooter = ({ gap = 'sm', align = 'center', className, ...rest }: DialogFooterProps) => (
+  <Stack direction="row" wrap gap={gap} align={align} className={cn(dialogFooterVariants(), className)} {...rest} />
+);

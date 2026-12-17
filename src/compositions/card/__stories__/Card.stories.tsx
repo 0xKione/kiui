@@ -1,11 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef, useState } from 'react';
+import { Article } from '../../../base/article';
 import { Button } from '../../../base/button';
+import { Image } from '../../../base/image';
+import { Link } from '../../../base/link';
 import { Text } from '../../../base/text';
 import { ButtonGroup } from '../../button-group';
 import { Card, type CardPadding, type CardProps } from '../Card';
 
 const paddings: CardPadding[] = ['none', 'sm', 'md', 'lg'];
+
+const picture = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300"><rect width="600" height="300" fill="teal"/><circle cx="300" cy="150" r="140" fill="white" fill-opacity="0.5"/></svg>',
+)}`;
 
 const meta = {
   title: 'Compositions/Card',
@@ -13,6 +20,8 @@ const meta = {
   args: { title: 'Pro plan', description: 'Billed monthly', children: 'Ten seats and unlimited projects.' },
   argTypes: {
     title: { control: 'text' },
+    titleLevel: { control: 'select', options: [1, 2, 3, 4, 5, 6] },
+    meta: { control: 'text' },
     description: { control: 'text' },
     children: { control: 'text' },
     padding: { control: 'select', options: paddings },
@@ -74,4 +83,52 @@ export const ChildIds: Story = {
   name: 'Child IDs',
   args: { testId: 'plan' },
   render: (args) => <CardWithIds {...args} />,
+};
+
+// meta wraps below the title when there's no room
+export const WithMeta: Story = {
+  name: 'With meta',
+  args: { title: 'Lake map', meta: 'March 2026', description: 'A map drawn from survey data' },
+};
+
+// The media reaches the edges, and its top corners follow the Card's
+export const WithMedia: Story = {
+  name: 'With media',
+  args: {
+    media: <Image src={picture} alt="A pale circle on teal" ratio="16/9" />,
+    title: 'Lake map',
+    meta: 'March 2026',
+  },
+};
+
+// The Link needs block, so its focus ring wraps the picture. The Card doesn't clip it
+export const WithLinkedMedia: Story = {
+  name: 'With linked media',
+  args: {
+    media: (
+      <Link href="#lake-map" className="block">
+        <Image src={picture} alt="Lake map" ratio="16/9" />
+      </Link>
+    ),
+    title: 'Lake map',
+    meta: 'March 2026',
+  },
+};
+
+// An Article makes it a post or a project. The linked title is the one link, so the card isn't read twice
+export const AsAnArticle: Story = {
+  name: 'As an article',
+  args: { children: undefined },
+  render: (args) => (
+    <Article aria-labelledby="lake-map">
+      <Card
+        {...args}
+        media={<Image src={picture} alt="" ratio="16/9" />}
+        title={<Link href="#lake-map" id="lake-map">Lake map</Link>}
+        titleLevel={2}
+        meta="March 2026"
+        description="A map of the lake, drawn from survey data"
+      />
+    </Article>
+  ),
 };

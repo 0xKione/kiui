@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { Button } from '../../../base/button';
+import { Link } from '../../../base/link';
 import { ButtonGroup } from '../../button-group';
 import { Card, type CardPadding } from '../Card';
 
@@ -84,9 +85,67 @@ describe('Card', () => {
     expect(card.querySelector('[data-track-id]')).toBeNull();
   });
 
+  it('should render a title that holds a Link', async () => {
+    render(<Card title={<Link href="/lake-map">Lake map</Link>} />);
+    const heading = await screen.findByRole('heading', { level: 3, name: 'Lake map' });
+    expect(await within(heading).findByRole('link', { name: 'Lake map' })).toHaveAttribute('href', '/lake-map');
+  });
+
+  it.each([1, 2, 4, 5, 6] as const)('should render its title as a level %i heading', async (level) => {
+    render(<Card title="Pro" titleLevel={level} />);
+    expect(await screen.findByRole('heading', { level, name: 'Pro' })).toBeInTheDocument();
+  });
+
+  it('should render meta beside the title', async () => {
+    render(<Card title="Lake map" meta="March 2026" description="Survey data" testId="x" />);
+    const header = within(await screen.findByTestId('x__header'));
+    expect(await header.findByTestId('x__meta')).toHaveTextContent('March 2026');
+    expect(await screen.findByTestId('x')).toMatchSnapshot();
+  });
+
+  it('should render meta without a title', async () => {
+    render(<Card meta="March 2026" testId="x" />);
+    expect(await screen.findByTestId('x__meta')).toHaveTextContent('March 2026');
+    expect(screen.queryByRole('heading')).toBeNull();
+  });
+
+  it('should render media first, outside the padding', async () => {
+    render(
+      <Card media={<img src="/lake.jpg" alt="The lake at dawn" />} title="Lake map" testId="x">Body</Card>,
+    );
+    const card = await screen.findByTestId('x');
+    const media = await screen.findByTestId('x__media');
+    expect(card.firstElementChild).toBe(media);
+    expect(await within(media).findByRole('img', { name: 'The lake at dawn' })).toBeInTheDocument();
+    expect(card).toMatchSnapshot();
+  });
+
+  it('should put trackingId and extra props on the card when it has media', async () => {
+    render(<Card media={<img src="/lake.jpg" alt="" />} testId="x" trackingId="lake" aria-label="Lake" role="group" />);
+    const card = await screen.findByRole('group', { name: 'Lake' });
+    expect(card).toBe(await screen.findByTestId('x'));
+    expect(card).toHaveAttribute('data-track-id', 'lake');
+  });
+
+  it.each([null, false, ''])('should leave out media when it is %o', async (media) => {
+    render(<Card media={media} testId="x">Body</Card>);
+    await screen.findByTestId('x__body');
+    expect(screen.queryByTestId('x__media')).toBeNull();
+  });
+
   it.each(paddings)('should render the %s padding', async (padding) => {
     render(<Card padding={padding} testId="x" />);
     expect(await screen.findByTestId('x')).toMatchSnapshot();
+  });
+
+  it('should have no axe violations with media, a linked title and meta', async () => {
+    const { container } = render(
+      <Card media={<img src="/lake.jpg" alt="The lake at dawn" />} title={<Link href="/lake-map">Lake map</Link>} meta="March 2026">
+        Survey data
+      </Card>,
+    );
+    await screen.findByRole('link', { name: 'Lake map' });
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it('should have no axe violations with a title, description and buttons', async () => {

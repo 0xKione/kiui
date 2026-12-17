@@ -57,17 +57,24 @@ Every component has its own path. Groups import several at once:
 `Container` centers the content and adds side padding, `Grid` makes columns, and `Stack` spaces things out:
 
 ```tsx
-import { Container, Grid, Image, Link, Stack, Text } from '@kiui/react/base';
+import { Article, Container, Grid, Image, Link, Stack, Text } from '@kiui/react/base';
+import { Card } from '@kiui/react/card';
 
 export const Projects = () => (
   <Container size="xl">
     <Stack gap="xl">
       <Text level={1}>Projects</Text>
       <Grid minChildWidth="xs" gap="lg">
-        <Stack gap="sm">
-          <Image src="/lake.jpg" alt="The lake map, zoomed in" ratio="16/9" />
-          <Link href="/projects/lake">Lake map</Link>
-        </Stack>
+        <Article aria-labelledby="lake">
+          <Card
+            media={<Image src="/lake.jpg" alt="" ratio="16/9" />}
+            title={<Link id="lake" href="/projects/lake">Lake map</Link>}
+            titleLevel={2}
+            meta="2026"
+          >
+            A map drawn from survey data.
+          </Card>
+        </Article>
       </Grid>
     </Stack>
   </Container>
@@ -75,6 +82,19 @@ export const Projects = () => (
 ```
 
 `minChildWidth` fits as many columns as it can, down to one on a phone. `columns` is the same on every screen. The side padding is the `--spacing-gutter` token, so your theme can change it, and `px-gutter` lines up anything outside a Container.
+
+A Card's `media` reaches its edges, with its top corners rounded to match. `meta` sits beside the title and wraps below it when there's no room. Wrap the Card in an `Article` when it stands on its own, such as a post or a project.
+
+`Nav` marks a block of links as navigation. Name it with `aria-label` when a page has more than one. `List` is a `ul`, or an `ol` with `variant="number"`. Its `plain` variant has no markers and still reads as a list in Safari:
+
+```tsx
+<Nav aria-label="Main">
+  <List variant="plain" gap="sm">
+    <ListItem><Link href="/">Home</Link></ListItem>
+    <ListItem><Link href="/projects">Projects</Link></ListItem>
+  </List>
+</Nav>
+```
 
 ### Tables
 
@@ -97,6 +117,42 @@ For a table with many columns, or one that people compare across rows, wrap it i
   </Table>
 </TableScroll>
 ```
+
+`DataTable` builds the whole table from `rows` and `columns`, with the labels filled in. Each column's `key` is a field of the row, or the column draws its cells with `cell`. `rowKey` names a field that tells rows apart, and `scroll` wraps the table in a TableScroll:
+
+```tsx
+<DataTable
+  caption="Bundle sizes"
+  rows={options}
+  rowKey="id"
+  columns={[
+    { key: 'name', header: 'Option', rowHeader: true },
+    { key: 'size', header: 'Size' },
+    { key: 'status', header: 'Status', cell: (option) => <Tag>{option.status}</Tag> },
+  ]}
+/>
+```
+
+It doesn't sort, select or page. Do that to `rows` in your app.
+
+### Navigation
+
+`NavList` is a column of links, such as a docs sidebar, and `NavListGroup` holds more links under a heading that opens and closes. `NavTabs` puts links in a row of tabs, which scrolls when they don't fit. Each needs a name. Mark the current page with `aria-current="page"`, which most routers set for you:
+
+```tsx
+<NavList aria-label="Docs">
+  <NavListLink href="/">Home</NavListLink>
+  <NavListGroup label="Guides" open>
+    <NavListLink href="/guides/forms" aria-current="page">Forms</NavListLink>
+  </NavListGroup>
+</NavList>
+
+<NavTabs aria-label="Open files">
+  <NavTab href="/button" aria-current="page" end={closeButton}>Button.tsx</NavTab>
+</NavTabs>
+```
+
+Their links take Link's props, so `asChild` takes your router's link. A NavTab's `end` sits beside its link, such as a button that closes the tab.
 
 ### Dialogs
 
@@ -121,15 +177,31 @@ export const About = () => {
 
 Escape and a click outside close it, and `onClose` tells your app. Pass `closeOnBackdropClick={false}` if a stray click would lose someone's work. Close one Dialog before opening another: nesting them isn't supported.
 
-`DialogHeader` puts a close button beside the title. People using a screen reader on a phone have no Escape key, so give every Dialog one:
+`ModalDialog` lays a Dialog out for you, with a `DialogHeader`, a `DialogBody` and a `DialogFooter`. The header's title names the dialog, and its button closes it: people using a screen reader on a phone have no Escape key, so give every dialog a way out. Only the body scrolls, so the title and the actions stay in view:
 
 ```tsx
-import { DialogHeader } from '@kiui/react/compositions';
+import { DialogBody, DialogFooter, DialogHeader, ModalDialog } from '@kiui/react/modal-dialog';
 
-<Dialog aria-labelledby="about" open={open} onClose={() => setOpen(false)}>
-  <DialogHeader id="about" closeLabel="Close">About this site</DialogHeader>
-  …
-</Dialog>
+<ModalDialog open={open} onClose={() => setOpen(false)}>
+  <DialogHeader closeLabel="Close">About this site</DialogHeader>
+  <DialogBody>…</DialogBody>
+  <DialogFooter>
+    <Button onClick={() => setOpen(false)}>Done</Button>
+  </DialogFooter>
+</ModalDialog>
+```
+
+Without a DialogHeader, name it with `aria-label`. ModalDialog takes Dialog's props, such as `size` and `closeOnBackdropClick`.
+
+`Drawer` slides in from the `start` side of the screen, or the `end`, such as a site's menu on a phone. It has its own `DrawerHeader`, `DrawerBody` and `DrawerFooter`, which work the same way. A Drawer stays open when a link inside it changes the page, so close it in the link's `onClick` or when your router's location changes. Like a Dialog, it can't open another one:
+
+```tsx
+<Drawer open={open} onClose={() => setOpen(false)}>
+  <DrawerHeader closeLabel="Close menu">Menu</DrawerHeader>
+  <DrawerBody>
+    <NavList aria-label="Main">…</NavList>
+  </DrawerBody>
+</Drawer>
 ```
 
 ### Menus
@@ -162,6 +234,29 @@ An item closes the menu before its `onClick` runs, so a Dialog it opens returns 
 <CopyButton value={command} copiedLabel="Copied" onCopyError={() => setError('Select the text and copy it yourself')}>
   Copy
 </CopyButton>
+```
+
+### Code
+
+`CodeBlock` shows `code` as plain text, or your highlighter's output as children. `title` names it for screen readers, and `lineNumbers` adds numbers that aren't copied with the code:
+
+```tsx
+<CodeBlock
+  code={source}
+  title="Button.tsx"
+  lineNumbers
+  actions={<CopyButton value={source} copiedLabel="Copied">Copy</CopyButton>}
+>
+  {highlighted}
+</CodeBlock>
+```
+
+### Galleries
+
+`Gallery` lays `images` out in a grid and crops them all to one `ratio`. Each image takes Image's props, such as `loading="lazy"`:
+
+```tsx
+<Gallery images={photos} ratio="4/3" minChildWidth="2xs" />
 ```
 
 ## How it's organized

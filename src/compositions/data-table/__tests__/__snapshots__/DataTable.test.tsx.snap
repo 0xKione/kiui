@@ -1,0 +1,115 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DataTable > should render 1`] = `
+<table
+  class="w-full text-start text-sm not-in-data-table-scroll:max-sm:block"
+  data-testid="x"
+  id="options"
+  role="table"
+>
+  <caption
+    class="px-3 py-2 text-start font-medium text-secondary not-in-data-table-scroll:max-sm:block"
+    id="options-caption"
+  >
+    Tradeoffs
+  </caption>
+  <thead
+    class="not-in-data-table-scroll:max-sm:sr-only"
+    role="rowgroup"
+  >
+    <tr
+      class="border-b border-border not-in-data-table-scroll:max-sm:block not-in-data-table-scroll:max-sm:py-2"
+      role="row"
+    >
+      <th
+        class="px-3 py-2 text-start align-top not-in-data-table-scroll:max-sm:py-1 font-semibold not-in-data-table-scroll:max-sm:block"
+        role="columnheader"
+        scope="col"
+      >
+        Option
+      </th>
+      <th
+        class="px-3 py-2 text-start align-top not-in-data-table-scroll:max-sm:py-1 font-semibold not-in-data-table-scroll:max-sm:block"
+        role="columnheader"
+        scope="col"
+      >
+        Size (kB)
+      </th>
+      <th
+        class="px-3 py-2 text-start align-top not-in-data-table-scroll:max-sm:py-1 font-semibold not-in-data-table-scroll:max-sm:block"
+        role="columnheader"
+        scope="col"
+      >
+        Status
+      </th>
+    </tr>
+  </thead>
+  <tbody
+    class="not-in-data-table-scroll:max-sm:block"
+    role="rowgroup"
+  >
+    <tr
+      class="border-b border-border not-in-data-table-scroll:max-sm:block not-in-data-table-scroll:max-sm:py-2"
+      data-testid="x__row-dialog"
+      role="row"
+    >
+      <th
+        class="px-3 py-2 text-start align-top not-in-data-table-scroll:max-sm:py-1 font-semibold not-in-data-table-scroll:max-sm:block"
+        role="rowheader"
+        scope="row"
+      >
+        Native dialog
+      </th>
+      <td
+        class="px-3 py-2 text-start align-top not-in-data-table-scroll:max-sm:py-1 not-in-data-table-scroll:max-sm:flow-root not-in-data-table-scroll:max-sm:cell-label"
+        data-label="Size (kB)"
+        role="cell"
+      >
+        0
+      </td>
+      <td
+        class="px-3 py-2 text-start align-top not-in-data-table-scroll:max-sm:py-1 not-in-data-table-scroll:max-sm:flow-root not-in-data-table-scroll:max-sm:cell-label"
+        data-label="Status"
+        role="cell"
+      >
+        <span
+          class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand-primary px-3 py-1.5"
+        >
+          Done
+        </span>
+      </td>
+    </tr>
+    <tr
+      class="border-b border-border not-in-data-table-scroll:max-sm:block not-in-data-table-scroll:max-sm:py-2"
+      data-testid="x__row-radix"
+      role="row"
+    >
+      <th
+        class="px-3 py-2 text-start align-top not-in-data-table-scroll:max-sm:py-1 font-semibold not-in-data-table-scroll:max-sm:block"
+        role="rowheader"
+        scope="row"
+      >
+        Radix
+      </th>
+      <td
+        class="px-3 py-2 text-start align-top not-in-data-table-scroll:max-sm:py-1 not-in-data-table-scroll:max-sm:flow-root not-in-data-table-scroll:max-sm:cell-label"
+        data-label="Size (kB)"
+        role="cell"
+      >
+        12
+      </td>
+      <td
+        class="px-3 py-2 text-start align-top not-in-data-table-scroll:max-sm:py-1 not-in-data-table-scroll:max-sm:flow-root not-in-data-table-scroll:max-sm:cell-label"
+        data-label="Status"
+        role="cell"
+      >
+        <span
+          class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand-primary px-3 py-1.5"
+        >
+          Planned
+        </span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+`;

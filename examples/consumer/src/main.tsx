@@ -26,6 +26,9 @@ import { Grid, type GridMinChildWidth } from '@kiui/react/grid';
 import { Container, type ContainerSize } from '@kiui/react/container';
 import { Image, type ImageRatio } from '@kiui/react/image';
 import { Meter, type MeterProps } from '@kiui/react/meter';
+import { Nav } from '@kiui/react/nav';
+import { List, ListItem, type ListVariant } from '@kiui/react/list';
+import { Article } from '@kiui/react/article';
 import { Code, Pre } from '@kiui/react/code';
 import {
   Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow, TableScroll,
@@ -38,8 +41,16 @@ import { Dialog, type DialogSize } from '@kiui/react/dialog';
 import { Disclosure, DisclosureSummary, type DisclosureProps } from '@kiui/react/disclosure';
 import { Status } from '@kiui/react/status';
 import { Menu, MenuItem, MenuLink, type MenuProps } from '@kiui/react/menu';
-import { DialogHeader, type DialogHeaderProps } from '@kiui/react/dialog-header';
+import {
+  DialogBody, DialogFooter, DialogHeader, ModalDialog, type DialogHeaderProps,
+} from '@kiui/react/modal-dialog';
+import { Drawer, DrawerBody, DrawerFooter, DrawerHeader, type DrawerSide } from '@kiui/react/drawer';
 import { CopyButton, type CopyButtonProps } from '@kiui/react/copy-button';
+import { NavList, NavListGroup, NavListLink } from '@kiui/react/nav-list';
+import { NavTab, NavTabs, type NavTabProps } from '@kiui/react/nav-tabs';
+import { CodeBlock, type CodeBlockProps } from '@kiui/react/code-block';
+import { DataTable, type DataTableColumn } from '@kiui/react/data-table';
+import { Gallery, type GalleryImage } from '@kiui/react/gallery';
 import { VisuallyHidden } from '@kiui/react/visually-hidden';
 import { announce, observeTracking, type TrackAction, type TrackEvent } from '@kiui/react/tracking';
 import {
@@ -58,7 +69,10 @@ import {
   Image as GroupImage,
   Label as GroupLabel,
   Link as GroupLink,
+  List as GroupList,
+  ListItem as GroupListItem,
   Meter as GroupMeter,
+  Nav as GroupNav,
   Pre as GroupPre,
   Stack as GroupStack,
   Status as GroupStatus,
@@ -69,16 +83,28 @@ import {
   TableScroll as GroupTableScroll,
   Tag as GroupTag,
   Text as GroupText,
+  Article as GroupArticle,
   VisuallyHidden as GroupVisuallyHidden,
 } from '@kiui/react/base';
 import {
   ButtonGroup as GroupButtonGroup,
   Card as GroupCard,
   ClickableText as GroupClickableText,
+  CodeBlock as GroupCodeBlock,
   CopyButton as GroupCopyButton,
+  DataTable as GroupDataTable,
+  DialogBody as GroupDialogBody,
+  Drawer as GroupDrawer,
+  DrawerHeader as GroupDrawerHeader,
   DialogHeader as GroupDialogHeader,
+  Gallery as GroupGallery,
   Menu as GroupMenu,
   MenuItem as GroupMenuItem,
+  ModalDialog as GroupModalDialog,
+  NavList as GroupNavList,
+  NavListLink as GroupNavListLink,
+  NavTab as GroupNavTab,
+  NavTabs as GroupNavTabs,
 } from '@kiui/react/compositions';
 import {
   Checkbox as GroupCheckbox,
@@ -112,6 +138,14 @@ const inputState: InputState = 'invalid';
 const textAreaResize: TextAreaResize = 'none';
 const selectSize: SelectSize = 'sm';
 const checkboxSize: CheckboxSize = 'lg';
+const listVariant: ListVariant = 'plain';
+const drawerSide: DrawerSide = 'end';
+type Size = { id: string; name: string; kb: number };
+const sizeRows: Size[] = [{ id: 'menu', name: 'Menu', kb: 3 }];
+const sizeColumns: DataTableColumn<Size>[] = [{ key: 'name', header: 'Name', rowHeader: true }, { key: 'kb', header: 'kB' }];
+const photos: GalleryImage[] = [{ src: '/lake.jpg', alt: 'A lake' }];
+const tab: NavTabProps = { href: '/button', 'aria-current': 'page', children: 'Button.tsx' };
+const snippet: CodeBlockProps = { code: 'pnpm build', title: 'Terminal', lineNumbers: true };
 const gridWidth: GridMinChildWidth = 'xs';
 const containerSize: ContainerSize = 'xl';
 const imageRatio: ImageRatio = '16/9';
@@ -120,7 +154,7 @@ const sizeCell: TableCellProps = { label: 'Size', children: '0 kB' };
 const detailsDirection: DescriptionListDirection = 'row';
 const dialogSize: DialogSize = 'sm';
 const menuId: MenuProps['id'] = 'options';
-const header: DialogHeaderProps = { id: 'settings-title', closeLabel: 'Close', children: 'Settings' };
+const header: DialogHeaderProps = { closeLabel: 'Close', children: 'Settings', level: 2 };
 const copy: CopyButtonProps = { value: 'pnpm build', copiedLabel: 'Copied', children: 'Copy' };
 const faq: DisclosureProps = { name: 'faq', trackingId: 'consumer.faq' };
 const clearOnSubmit: FormProps['clearOnSubmit'] = true;
@@ -157,12 +191,19 @@ createRoot(document.getElementById('root')!).render(
       <Button>Save</Button>
     </ButtonGroup>
     <Card title="Plan" description="Billed monthly" padding={cardPadding} testId="plan">Card</Card>
+    <Article aria-label="Lake map">
+      <Card media={<img src="/lake.jpg" alt="" />} title={<a href="/lake">Lake map</a>} titleLevel={2} meta="2026" />
+    </Article>
+    <Nav aria-label="Main">
+      <List variant={listVariant} gap="sm"><ListItem><a href="/">Home</a></ListItem></List>
+    </Nav>
 
     <Container size={containerSize}>
       <VisuallyHidden focusable><Link href="#main">Skip to content</Link></VisuallyHidden>
       <Grid minChildWidth={gridWidth} gap="xl">
         <Image src="/lake.jpg" alt="A lake" ratio={imageRatio} />
         <Meter {...level} />
+        <Meter label="TypeScript" value={0.8} />
         <Pre><Code>pnpm build</Code></Pre>
         <Link href="/react" variant="pill" size="sm">React</Link>
       </Grid>
@@ -184,10 +225,25 @@ createRoot(document.getElementById('root')!).render(
         <MenuItem checked closeOnClick={false}>Wrap lines</MenuItem>
         <MenuLink href="/settings">Settings</MenuLink>
       </Menu>
-      <Dialog aria-labelledby="settings-title" open={false} onClose={() => {}}>
+      <ModalDialog open={false} onClose={() => {}} size="lg" testId="settings">
         <DialogHeader {...header} />
-      </Dialog>
+        <DialogBody>Settings</DialogBody>
+        <DialogFooter><Button>Save</Button></DialogFooter>
+      </ModalDialog>
       <CopyButton {...copy} />
+      <Drawer side={drawerSide} open={false} onClose={() => {}}>
+        <DrawerHeader closeLabel="Close menu">Menu</DrawerHeader>
+        <DrawerBody>Links</DrawerBody>
+        <DrawerFooter><Button>Sign out</Button></DrawerFooter>
+      </Drawer>
+      <NavList aria-label="Docs">
+        <NavListLink href="/" aria-current="page">Home</NavListLink>
+        <NavListGroup label="Guides" open><NavListLink href="/forms">Forms</NavListLink></NavListGroup>
+      </NavList>
+      <NavTabs aria-label="Open files"><NavTab {...tab} /></NavTabs>
+      <CodeBlock {...snippet} actions={<CopyButton value={snippet.code} copiedLabel="Copied">Copy</CopyButton>} />
+      <DataTable caption="Sizes" rows={sizeRows} columns={sizeColumns} rowKey="id" scroll />
+      <Gallery images={photos} ratio="4/3" minChildWidth="2xs" />
     </Container>
 
     <Form clearOnSubmit={clearOnSubmit} aria-label="Sign up">
@@ -195,6 +251,7 @@ createRoot(document.getElementById('root')!).render(
       <TextArea aria-label="Notes" resize={textAreaResize} />
       <Select aria-label="Sort" size={selectSize}><option>Newest</option></Select>
       <Checkbox aria-label="All" size={checkboxSize} />
+      <Checkbox label="Remember me" name="remember" />
       <FormInput {...email} />
       <FormTextArea {...bio} />
       <FormSelect {...plan}><option value="free">Free</option></FormSelect>
@@ -217,7 +274,16 @@ createRoot(document.getElementById('root')!).render(
         <GroupCopyButton value="pnpm build" copiedLabel="Copied" aria-label="Copy" />
         <GroupMenu trigger={<GroupButton>More</GroupButton>}><GroupMenuItem>Rename</GroupMenuItem></GroupMenu>
       </GroupButtonGroup>
-      <GroupDialogHeader closeLabel="Close">Group imports</GroupDialogHeader>
+      <GroupModalDialog>
+        <GroupDialogHeader closeLabel="Close">Group imports</GroupDialogHeader>
+        <GroupDialogBody>Body</GroupDialogBody>
+      </GroupModalDialog>
+      <GroupDrawer><GroupDrawerHeader closeLabel="Close">Group menu</GroupDrawerHeader></GroupDrawer>
+      <GroupNavList aria-label="Group docs"><GroupNavListLink href="/">Home</GroupNavListLink></GroupNavList>
+      <GroupNavTabs aria-label="Group tabs"><GroupNavTab href="/">Home</GroupNavTab></GroupNavTabs>
+      <GroupCodeBlock code="pnpm test" />
+      <GroupDataTable caption="Group sizes" rows={sizeRows} columns={sizeColumns} />
+      <GroupGallery images={photos} columns={2} />
     </GroupCard>
     <GroupContainer>
       <GroupVisuallyHidden>Menu</GroupVisuallyHidden>
@@ -235,6 +301,10 @@ createRoot(document.getElementById('root')!).render(
       <GroupDialog aria-label="Settings">Settings</GroupDialog>
       <GroupDisclosure><GroupDisclosureSummary>More</GroupDisclosureSummary>Details</GroupDisclosure>
       <GroupStatus visible>Copied</GroupStatus>
+      <GroupNav aria-label="Footer">
+        <GroupList variant="number"><GroupListItem>One</GroupListItem></GroupList>
+      </GroupNav>
+      <GroupArticle>Post</GroupArticle>
     </GroupContainer>
     <GroupForm aria-label="Group form">
       <FormsLabel htmlFor="group-input">Name</FormsLabel>

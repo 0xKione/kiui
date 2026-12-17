@@ -7,11 +7,8 @@ import { Box, type BoxProps } from '../../base/box';
 import { Button, type ButtonProps } from '../../base/button';
 import { Icon } from '../../base/icon';
 import { Link, type LinkProps } from '../../base/link';
-import { cn, setRef } from '../../core';
+import { cn, setRef, type DistributiveOmit } from '../../core';
 import { menuItemVariants, menuVariants } from './variants';
-
-/** Omit for each member of a union, so Link's href-or-asChild choice survives */
-type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
 /**
  * A CSS anchor name from a React ID. React 19.0's IDs, such as `:r1:`, aren't valid in CSS, and 19.1's

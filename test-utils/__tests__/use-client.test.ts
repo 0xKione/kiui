@@ -1,8 +1,9 @@
 import { globSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// What React only allows in a client component: hooks, event handlers, and a function as a child
-const CLIENT_ONLY = [/\buse[A-Z]\w*\(/, /\son[A-Z]\w*=\{/, /^\s*\{\(?\w+\)? =>/m];
+// What React only allows in a client component: hooks, event handlers, and a function as a child.
+// useId is the exception: React allows it in a server component, so Meter can stay one
+const CLIENT_ONLY = [/\buse(?!Id\()[A-Z]\w*\(/, /\son[A-Z]\w*=\{/, /^\s*\{\(?\w+\)? =>/m];
 
 const components = globSync('src/{base,compositions}/**/*.tsx')
   // Component files are PascalCase. useField.tsx only runs inside one

@@ -46,7 +46,8 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - A client component's `cva()` goes in `variants.ts` beside it, because a server component can't call what a `'use client'` file exports.
 - What `cva()` can't hold goes in `theme.css` as an `@utility`, such as `grid-fit-*` or `meter-bar`.
 - A component that needs a name for screen readers, such as Dialog or Meter, uses the `AccessibleName` type.
-- A part finds what it closes with `closest()`, not context: a MenuItem closes `closest('[popover]')`, and DialogHeader's button `closest('dialog')`.
+- Checkbox and Meter with a `label` are the exception to "one element": a Stack holds the control and its label. `className`, `ref`, `testId` and `trackingId` stay on the control.
+- A part finds what it closes with `closest()`, not context: a MenuItem closes `closest('[popover]')`, and DialogHeader's button `closest('dialog')`. Context only wires IDs, such as the title ID that ModalDialog gives its DialogHeader.
 - A composition's `testId` goes on the control a test acts on, and each part it renders gets `x__part`. Parts that repeat use their keys, such as `x__row-<rowKey>`. Anything the caller passes in keeps its own.
 - Use relative imports in `src/`. `@kiui/react/*` is for apps.
 - Layers only import downward. `kiui/layer-boundaries` enforces this; its allow-list is `LAYER_ALLOWS` in `tooling/oxlint/kiui-plugin.ts`.

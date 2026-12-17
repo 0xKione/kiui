@@ -5,7 +5,15 @@ import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 
-export function itHonorsTheFieldContract(name: string, Comp: React.ElementType, tag: string, props: object = {}) {
+type FieldContractOptions = {
+  /** The label's test ID, when the label belongs to the control, as FormCheckbox's does: `x__input__label` */
+  labelTestId?: string;
+};
+
+export function itHonorsTheFieldContract(
+  name: string, Comp: React.ElementType, tag: string, props: object = {},
+  { labelTestId = 'x__label' }: FieldContractOptions = {},
+) {
   describe(`${name} field contract`, () => {
     it('should focus the control when its label is clicked', async () => {
       render(<Comp {...props} label="Field" testId="x" />);
@@ -42,7 +50,7 @@ export function itHonorsTheFieldContract(name: string, Comp: React.ElementType, 
     it('should derive an ID for each part from its testId', async () => {
       render(<Comp {...props} label="Field" hint="A hint" error="An error" testId="x" />);
       expect(await screen.findByTestId('x')).toBeInTheDocument();
-      expect(await screen.findByTestId('x__label')).toHaveTextContent('Field');
+      expect(await screen.findByTestId(labelTestId)).toHaveTextContent('Field');
       expect((await screen.findByTestId('x__input')).tagName.toLowerCase()).toBe(tag);
       expect(await screen.findByTestId('x__hint')).toHaveTextContent('A hint');
       expect(await screen.findByTestId('x__error')).toHaveTextContent('An error');

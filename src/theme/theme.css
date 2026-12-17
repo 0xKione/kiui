@@ -308,6 +308,16 @@
  * from being read twice, because the column header already names the cell. Older browsers use the
  * first content line
  */
+/* Rounds a Card's media to fit inside its border, so the Card needs no overflow-hidden, which would cut off a linked
+   image's focus ring. Only the first child and an image or video directly in it, such as in a Link or a picture, so
+   an overlay keeps its shape. :where() leaves it no specificity, so a caller's rounded-* wins */
+@utility card-media {
+  :where(& > :first-child, & > :first-child > :is(img, video)) {
+    border-start-start-radius: calc(var(--radius-md) - 1px);
+    border-start-end-radius: calc(var(--radius-md) - 1px);
+  }
+}
+
 @utility cell-label {
   &[data-label] {
     padding-inline-start: --spacing(35);

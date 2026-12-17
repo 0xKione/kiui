@@ -1,0 +1,45 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NavTabs > should render 1`] = `
+<nav
+  aria-label="Open files"
+  data-testid="x"
+>
+  <ul
+    class="flex list-none gap-0 flex-row overflow-x-auto shadow-[inset_0_-1px_0_var(--color-border)]"
+    role="list"
+  >
+    <li
+      class="flex shrink-0 items-center border-b-2 border-transparent has-[[aria-current=page]]:border-tone pe-1"
+    >
+      <a
+        aria-current="page"
+        class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline px-3 py-2 font-normal whitespace-nowrap text-secondary hover:text-primary aria-[current=page]:text-primary pe-1 focus-visible:-outline-offset-2"
+        data-testid="button-tab"
+        data-track-id="files.button"
+        href="/button"
+      >
+        Button.tsx
+      </a>
+      <button
+        aria-label="Close Button.tsx"
+        class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary h-8 px-3 text-sm"
+        type="button"
+      >
+        ×
+      </button>
+    </li>
+    <li
+      class="flex shrink-0 items-center border-b-2 border-transparent has-[[aria-current=page]]:border-tone"
+    >
+      <a
+        class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline px-3 py-2 font-normal whitespace-nowrap text-secondary hover:text-primary aria-[current=page]:text-primary focus-visible:-outline-offset-2"
+        data-testid="link-tab"
+        href="/link"
+      >
+        Link.tsx
+      </a>
+    </li>
+  </ul>
+</nav>
+`;

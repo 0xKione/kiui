@@ -1,0 +1,53 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Gallery > should crop every image to its ratio 1`] = `
+<ul
+  class="flex-col list-none grid grid-fit-2xs gap-2"
+  data-testid="x"
+  role="list"
+>
+  <li>
+    <img
+      alt="The lake at dawn"
+      class="aspect-4/3 object-cover w-full"
+      data-testid="x__image-/lake.jpg"
+      src="/lake.jpg"
+    />
+  </li>
+  <li>
+    <img
+      alt="The dock"
+      class="aspect-4/3 object-cover w-full"
+      data-testid="x__image-/dock.jpg"
+      loading="lazy"
+      src="/dock.jpg"
+    />
+  </li>
+</ul>
+`;
+
+exports[`Gallery > should lay out a set number of columns 1`] = `
+<ul
+  class="flex-col list-none grid grid-cols-3 gap-4"
+  data-testid="x"
+  role="list"
+>
+  <li>
+    <img
+      alt="The lake at dawn"
+      class="object-cover w-full"
+      data-testid="x__image-/lake.jpg"
+      src="/lake.jpg"
+    />
+  </li>
+  <li>
+    <img
+      alt="The dock"
+      class="object-cover w-full"
+      data-testid="x__image-/dock.jpg"
+      loading="lazy"
+      src="/dock.jpg"
+    />
+  </li>
+</ul>
+`;

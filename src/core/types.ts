@@ -9,3 +9,6 @@ export type BaseProps = {
 export type AccessibleName =
   | { 'aria-label': string; 'aria-labelledby'?: string }
   | { 'aria-label'?: string; 'aria-labelledby': string };
+
+/** Omit that keeps a union's branches apart, such as Link's `href` or `asChild` */
+export type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
