@@ -1,0 +1,46 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Menu > should render the menu and its items 1`] = `
+<div
+  aria-labelledby="options-trigger"
+  class="anchor-below max-h-96 max-w-xs overflow-y-auto rounded-md border border-border bg-surface-raised p-1 text-primary"
+  data-testid="x"
+  id="options-menu"
+  popover="auto"
+  role="menu"
+  style="position-anchor: --menu-_r_h_;"
+>
+  <button
+    aria-checked="true"
+    class="items-center justify-center gap-2 transition-colors outline-ring focus-visible:outline-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-primary block w-full truncate rounded-sm px-3 py-1.5 text-start font-normal hover:bg-muted focus:bg-muted focus:text-tone-hover focus-visible:-outline-offset-2 forced-colors:focus:outline-2 forced-colors:focus:-outline-offset-2"
+    role="menuitemcheckbox"
+    type="button"
+  >
+    <svg
+      aria-hidden="true"
+      class="inline-block shrink-0 align-text-bottom me-2"
+      fill="none"
+      height="1em"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="1em"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M20 6 9 17l-5-5"
+      />
+    </svg>
+    Wrap lines
+  </button>
+  <button
+    class="items-center justify-center gap-2 transition-colors outline-ring focus-visible:outline-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-danger block w-full truncate rounded-sm px-3 py-1.5 text-start font-normal hover:bg-muted focus:bg-muted focus:text-tone-hover focus-visible:-outline-offset-2 forced-colors:focus:outline-2 forced-colors:focus:-outline-offset-2"
+    role="menuitem"
+    type="button"
+  >
+    Delete
+  </button>
+</div>
+`;

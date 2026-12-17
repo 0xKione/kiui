@@ -1,14 +1,14 @@
 # Phase 8: Website base components
 
 ## Context
-KiUI covers forms, buttons and cards, but not a whole website. A portfolio-style site also needs page layout, images, code, tables and dialogs. Phase 8 adds eleven base components for that, and extends Stack, Text and Link. Phase 9's compositions (Menu, Drawer, CodeBlock, CopyButton and others) are built from them.
+KiUI covers forms, buttons and cards, but not a whole website. A portfolio-style site also needs page layout, images, code, tables and dialogs. Phase 8 adds eleven base components for that, and extends Stack, Box, Text, Tag and Link. Phase 9's compositions (Menu, Drawer, CodeBlock, CopyButton and others) are built from them.
 
 **Done when** every new base component passes `itHonorsTheBaseContract`, and `@kiui/react/base` and `@kiui/react/<name>` give the same component.
 
-Work on `phase-8-website-base`, off `main` (Phase 7 is merged, `3f922ae`).
+**Status:** done on 2026-12-16, and merged (PR #10, `bd4a054`). It isn't on npm yet: the changesets wait in the "Version Packages" PR.
 
-## What I checked
-I compiled the new utilities with the repo's Tailwind, tried native elements in Chrome 156, and calculated contrast with `test-utils/contrast.ts`. I haven't tried Safari or Firefox, or built any of this in React yet.
+## What I checked before building
+I compiled the new utilities with the repo's Tailwind, tried native elements in Chrome 156, and calculated contrast with `test-utils/contrast.ts`. The checks on the finished components are under Verification.
 
 - **Removing an open dialog loses focus.** If the app unmounts it, focus drops to `<body>`. Calling `close()` first returns focus to the button that opened it.
 - **React's StrictMode would close a Dialog as soon as it opens.** It runs effects twice, so a late `close` event arrives while the dialog is open again. Dialog has to ignore that event.
@@ -35,7 +35,7 @@ I compiled the new utilities with the repo's Tailwind, tried native elements in 
 | **A Dialog can touch the screen edges on phones** | You chose this. Its `max-w-*` class replaces the browser's own margin. |
 | **`xl` is 40px and `2xl` is 80px** | You chose this. Stack, Box and Grid share the scale. Card gets the new padding through Stack, and ButtonGroup the new gaps. |
 | **Dialog, Meter and TableScroll require a name, and Image requires `alt`** | Screen readers can't describe them without one, so TypeScript reports it. `alt=""` is still allowed for decoration. |
-| **Meter is a base component, and Phase 9 adds a composition with a label and value** | You chose this. The bar is one element, with its fill and gaps drawn in CSS. A name and value around it combine Stack, Text and Meter, as FormInput does for Input. |
+| **Meter is a base component, and gets an optional `label` in Phase 9** | You chose this. The bar is one element, with its fill and gaps drawn in CSS. A label is a basic building block, so it goes in Meter itself, not in a composition. Checkbox gets one too. |
 | **Meter is a `div` with `role="meter"`** | Browsers style the native `<meter>` too differently, and it can't show segments. |
 | **Page padding is a token, `--spacing-gutter`** | It grows with the screen from 16 to 32px. One `px-gutter` class is easy to override, and a theme can change it. |
 | **Disclosure reports `open` when tracked, and Dialog reports nothing** | People act on a Disclosure directly. A Dialog opens because of a Button, which already reports the click. |
@@ -144,11 +144,17 @@ A client component. It remembers whether it was last open, starting from the `op
 - **`p-gutter`** is the example of an app's own size in `.changeset/class-name.md` and `cn.test.ts`. Use another name in both, now that KiUI defines `gutter`.
 - **README**: a short "Build a page" section with Container, Grid and Stack, the Table `label` rule, when to use `TableScroll`, and a Dialog example that says to close one Dialog before opening another.
 - **`CLAUDE.md`**: related parts share one folder and file, such as `table/Table.tsx`, and a wrapper is needed to test them.
-- **Spec suggestions**, once this merges: the choices above, Tag's `lg`, `DataTable`, Gallery and the labelled Meter in Phase 9's table, and Phase 8's status.
+- **Spec suggestions**, added after the merge and waiting for review: the choices above, Tag's `lg`, the `test` check, Phase 8's status, and `DataTable`, Gallery and the labels below in Phase 9.
+- **CI**: the tests also run as their own `test` check, and `main` takes a PR only once `test` and `verify` pass.
 
 ## Left out
 - **Drawer, CopyButton, CodeBlock and collapsible navigation**: Phase 9.
-- **A Meter with a label and value**: Phase 9, where its name gets decided. Until then, put a Text beside the Meter and connect them with `aria-labelledby`.
+- **Labels on Checkbox and Meter**: Phase 9. An optional `label`, which can be any content:
+  - Without one, each is still one element. With one, a Stack holds the label and the control, beside each other in Checkbox and one above the other in Meter.
+  - `className`, `ref`, `testId` and `trackingId` stay on the control.
+  - Meter needs a `label`, `aria-label` or `aria-labelledby`, and still works in server components.
+  - `FormCheckbox` wraps that Checkbox and adds the hint and error. Its label's test ID changes from `x__label` to `x__input__label`.
+  - Until then, put a Text beside the Meter and connect them with `aria-labelledby`.
 - **Gallery**: Phase 9. Images in a Grid, cropped to the same shape. Until then, use `Grid` with `minChildWidth` and give each `Image` the same `ratio`.
 - **`DataTable`**: Phase 9. It's built only from the Table parts, and has no sorting or data fetching. The shape to start from:
   ```tsx
@@ -182,4 +188,9 @@ pnpm storybook
 - **Every new story in Dark**: Code looks inset, Dialog looks raised, and every Meter color is easy to see.
 - **Meter in high contrast mode**, emulated with `forced-colors` in Chrome's dev tools: the fill still shows.
 
-Commit and open a PR only when asked.
+**Results**
+- `pnpm verify` (953 tests), `pnpm build-storybook` and CI all pass.
+- **Chrome**: the Dialog, table, accordion, skip link and `pill` height checks passed in the built Storybook, and so did Meter in dark and in high contrast mode.
+- **No recorded check**: Grid at 375px, and the other new stories in Dark.
+- **Firefox**: the Dialog, table, accordion and Meter checks passed.
+- **Safari and VoiceOver**: you checked these by hand. The stacked table works with VoiceOver.

@@ -26,6 +26,13 @@ export type DialogProps = Omit<
     | { open?: undefined; onClose?: CloseHandler }
   );
 
+/**
+ * A popover inside, such as a Menu, closes on the same press. The browser closes it only when the button is
+ * released, so this is still true when the press starts
+ */
+const hasOpenPopover = (dialog: HTMLDialogElement) =>
+  Array.from(dialog.querySelectorAll('[popover]')).some((popover) => popover.matches(':popover-open'));
+
 /** The backdrop belongs to the dialog element, so only the pointer's position tells them apart */
 const isOnBackdrop = (event: React.MouseEvent<HTMLDialogElement>) => {
   if (event.target !== event.currentTarget) return false;
@@ -77,7 +84,8 @@ export const Dialog = ({
       }}
       onPointerDown={(event) => {
         onPointerDown?.(event);
-        pressedBackdrop.current = isOnBackdrop(event);
+        // A press that closes a popover inside, such as a Menu, closes only that, as Escape does
+        pressedBackdrop.current = isOnBackdrop(event) && !hasOpenPopover(event.currentTarget);
       }}
       onClick={(event) => {
         onClick?.(event);

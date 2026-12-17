@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CopyButton > should render the button and its status 1`] = `
+<div>
+  <button
+    class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-brand-primary h-8 px-3 text-sm"
+    data-testid="x"
+    type="button"
+  >
+    <svg
+      aria-hidden="true"
+      class="inline-block shrink-0 align-text-bottom"
+      fill="none"
+      height="1em"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="1em"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <rect
+        height="14"
+        rx="2"
+        ry="2"
+        width="14"
+        x="8"
+        y="8"
+      />
+      <path
+        d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+      />
+    </svg>
+    Copy
+  </button>
+  <div
+    class="sr-only"
+    data-testid="x__status"
+    role="status"
+  />
+</div>
+`;

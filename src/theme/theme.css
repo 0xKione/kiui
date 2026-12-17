@@ -271,6 +271,39 @@
 }
 
 /*
+ * On a popover, such as a Menu: below the element that its position-anchor names, at least as wide, and on the
+ * other side when there's no room. Tailwind's reset removes the browser's margin: auto, which centers a popover,
+ * so browsers without anchor positioning get it back here. A Menu too tall for either side scrolls in the
+ * space left, with the last two fallbacks below
+ */
+@utility anchor-below {
+  margin: auto;
+  @supports (position-area: block-end) {
+    margin: 0;
+    margin-block-start: --spacing(1);
+    min-inline-size: anchor-size(inline);
+    position-area: block-end span-inline-end;
+    position-try-fallbacks:
+      flip-block, flip-inline, flip-block flip-inline, --anchor-below-scroll, --anchor-above-scroll;
+  }
+}
+
+/* Each keeps the menu at least 10rem tall, so the browser skips a side with less room */
+@position-try --anchor-below-scroll {
+  position-area: block-end span-inline-end;
+  margin: 0.25rem 0 0;
+  max-height: calc(100% - 0.25rem);
+  min-height: 10rem;
+}
+
+@position-try --anchor-above-scroll {
+  position-area: block-start span-inline-end;
+  margin: 0 0 0.25rem;
+  max-height: calc(100% - 0.25rem);
+  min-height: 10rem;
+}
+
+/*
  * A stacked table cell's column name, from data-label, beside its value. The empty alt text keeps it
  * from being read twice, because the column header already names the cell. Older browsers use the
  * first content line

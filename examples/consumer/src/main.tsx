@@ -37,6 +37,9 @@ import {
 import { Dialog, type DialogSize } from '@kiui/react/dialog';
 import { Disclosure, DisclosureSummary, type DisclosureProps } from '@kiui/react/disclosure';
 import { Status } from '@kiui/react/status';
+import { Menu, MenuItem, MenuLink, type MenuProps } from '@kiui/react/menu';
+import { DialogHeader, type DialogHeaderProps } from '@kiui/react/dialog-header';
+import { CopyButton, type CopyButtonProps } from '@kiui/react/copy-button';
 import { VisuallyHidden } from '@kiui/react/visually-hidden';
 import { announce, observeTracking, type TrackAction, type TrackEvent } from '@kiui/react/tracking';
 import {
@@ -72,6 +75,10 @@ import {
   ButtonGroup as GroupButtonGroup,
   Card as GroupCard,
   ClickableText as GroupClickableText,
+  CopyButton as GroupCopyButton,
+  DialogHeader as GroupDialogHeader,
+  Menu as GroupMenu,
+  MenuItem as GroupMenuItem,
 } from '@kiui/react/compositions';
 import {
   Checkbox as GroupCheckbox,
@@ -112,6 +119,9 @@ const level: MeterProps = { 'aria-label': 'React', value: 4, max: 5, steps: 5 };
 const sizeCell: TableCellProps = { label: 'Size', children: '0 kB' };
 const detailsDirection: DescriptionListDirection = 'row';
 const dialogSize: DialogSize = 'sm';
+const menuId: MenuProps['id'] = 'options';
+const header: DialogHeaderProps = { id: 'settings-title', closeLabel: 'Close', children: 'Settings' };
+const copy: CopyButtonProps = { value: 'pnpm build', copiedLabel: 'Copied', children: 'Copy' };
 const faq: DisclosureProps = { name: 'faq', trackingId: 'consumer.faq' };
 const clearOnSubmit: FormProps['clearOnSubmit'] = true;
 const email: FormInputProps = { label: 'Email', name: 'email', type: 'email', error: 'Enter your email' };
@@ -170,6 +180,14 @@ createRoot(document.getElementById('root')!).render(
       <Dialog aria-label="Settings" size={dialogSize} open={false} onClose={() => {}}>Settings</Dialog>
       <Disclosure {...faq}><DisclosureSummary>More</DisclosureSummary>Details</Disclosure>
       <Status>Copied</Status>
+      <Menu id={menuId} trigger={<Button variant="outline">Options</Button>}>
+        <MenuItem checked closeOnClick={false}>Wrap lines</MenuItem>
+        <MenuLink href="/settings">Settings</MenuLink>
+      </Menu>
+      <Dialog aria-labelledby="settings-title" open={false} onClose={() => {}}>
+        <DialogHeader {...header} />
+      </Dialog>
+      <CopyButton {...copy} />
     </Container>
 
     <Form clearOnSubmit={clearOnSubmit} aria-label="Sign up">
@@ -196,7 +214,10 @@ createRoot(document.getElementById('root')!).render(
     <GroupCard title="Group imports">
       <GroupButtonGroup aria-label="Group actions">
         <GroupClickableText>Help</GroupClickableText>
+        <GroupCopyButton value="pnpm build" copiedLabel="Copied" aria-label="Copy" />
+        <GroupMenu trigger={<GroupButton>More</GroupButton>}><GroupMenuItem>Rename</GroupMenuItem></GroupMenu>
       </GroupButtonGroup>
+      <GroupDialogHeader closeLabel="Close">Group imports</GroupDialogHeader>
     </GroupCard>
     <GroupContainer>
       <GroupVisuallyHidden>Menu</GroupVisuallyHidden>
