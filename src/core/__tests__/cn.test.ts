@@ -60,7 +60,8 @@ describe('cn', () => {
     expect(kiuiClasses.filter((cls) => !knows(cn, cls))).toEqual([]);
   });
 
-  it('should merge a caller class into a KiUI class the way the full tailwind-merge does', () => {
+  // Every KiUI class against every caller class, so it grows with each component. CI is past the default 5 seconds
+  it('should merge a caller class into a KiUI class the way the full tailwind-merge does', { timeout: 30_000 }, () => {
     expect(callerClasses.length).toBeGreaterThan(1000);
     const different = kiuiClasses.flatMap((own) =>
       callerClasses
