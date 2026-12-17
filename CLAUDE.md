@@ -85,6 +85,6 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 ## Git
 - Commit only when asked. Don't commit on `main`.
 - Each change that ships to users gets a changeset (`pnpm changeset`).
-- `1.0.0` is planned for Phase 10. Until then, a breaking change gets a minor changeset, never a major one, because a major would release `1.0.0`.
+- A breaking change is a major changeset: one that renames or removes a prop, variant, theme token, type, import path, test ID, tracking event or rendered element, or changes how one behaves. Ask before adding one.
 - Don't merge the "Version Packages" PR unless asked: merging it publishes to npm.
 - `main` takes a PR only once `test` and `verify` pass. GitHub doesn't run them on the "Version Packages" PR, because its own bot opens it. To start them, someone has to close and reopen that PR.

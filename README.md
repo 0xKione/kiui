@@ -2,8 +2,6 @@
 
 A React component library that stays close to HTML. Each base component renders one element, takes that element's native props, and is styled with Tailwind v4 theme tokens.
 
-> **Not stable yet.** KiUI is still changing on the way to `1.0.0`. Until then, any version can break the one before it.
-
 ## Install
 
 ```bash
@@ -376,7 +374,7 @@ It reports clicks, changes and submits, and a Disclosure that opens. It never re
 
 ## Versions
 
-From `1.0.0`, KiUI follows semver. Renaming or removing a prop, variant, theme token, type or import path is a major version, and so is changing the element a component renders.
+KiUI follows semver. A major version is the only one that can break your app: one that renames or removes a prop, variant, theme token, type, import path, test ID, tracking event or rendered element, or changes how one behaves. Class strings and DOM structure beyond roles and elements aren't part of the API.
 
 ## License
 
