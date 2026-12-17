@@ -17,12 +17,18 @@ describe('Gallery', () => {
     expect(await within(items[1]!).findByRole('img', { name: 'The dock' })).toHaveAttribute('loading', 'lazy');
   });
 
-  it('should put its testId on the list, and derive one for each image from its src', async () => {
+  it('should put its testId on the list, and derive one for each image from its position', async () => {
     render(<Gallery images={images} testId="x" trackingId="photos" />);
     const list = await screen.findByRole('list');
     expect(list).toBe(await screen.findByTestId('x'));
     expect(list).toHaveAttribute('data-track-id', 'photos');
-    expect(await screen.findByTestId('x__image-/dock.jpg')).toHaveAccessibleName('The dock');
+    expect(await screen.findByTestId('x__image-1')).toHaveAccessibleName('The dock');
+  });
+
+  it("should derive an image's test ID from its id when it has one", async () => {
+    render(<Gallery images={[{ src: '/lake.jpg', alt: 'The lake at dawn', id: 'lake' }, images[1]!]} testId="x" />);
+    expect(await screen.findByTestId('x__image-lake')).toHaveAccessibleName('The lake at dawn');
+    expect(await screen.findByTestId('x__image-1')).toHaveAccessibleName('The dock');
   });
 
   it('should render no data-testid without a testId', async () => {

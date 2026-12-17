@@ -6,6 +6,41 @@ import { dialogVariants, type DialogVariants } from './variants';
 
 type CloseHandler = React.ReactEventHandler<HTMLDialogElement>;
 
+/** What a press can land on that also takes focus */
+const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
+
+// Safari doesn't focus a button when it's clicked, so it has nothing to return focus to when a Dialog that the
+// button opened closes. The last control pressed outside an open Dialog stands in for it
+let lastPressed: HTMLElement | null = null;
+let isTrackingPresses = false;
+
+const trackPresses = () => {
+  if (isTrackingPresses) return;
+  isTrackingPresses = true;
+  document.addEventListener(
+    'pointerdown',
+    (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest('dialog[open]')) return;
+      lastPressed = target?.closest<HTMLElement>(FOCUSABLE) ?? null;
+    },
+    true,
+  );
+};
+
+/** Whatever has focus, or the control just pressed when nothing does */
+const currentOpener = () => {
+  const active = document.activeElement;
+  return active instanceof HTMLElement && active !== document.body ? active : lastPressed;
+};
+
+/** Focuses the opener when the browser left focus in the closed dialog, or nowhere */
+const returnFocus = (dialog: HTMLDialogElement, opener: HTMLElement | null) => {
+  const active = document.activeElement;
+  const isLost = !active || active === document.body || dialog.contains(active);
+  if (isLost && opener?.isConnected) opener.focus();
+};
+
 export type DialogProps = Omit<
   React.ComponentProps<'dialog'>,
   'open' | 'onClose' | 'closedby' | keyof AccessibleName
@@ -46,6 +81,7 @@ export const Dialog = ({
 }: DialogProps) => {
   const el = useRef<HTMLDialogElement>(null);
   const pressedBackdrop = useRef(false);
+  const opener = useRef<HTMLElement | null>(null);
 
   const fillRefs = useCallback(
     (dialog: HTMLDialogElement) => {
@@ -61,14 +97,22 @@ export const Dialog = ({
 
   // Closing before React removes it returns focus to whatever opened it, also when a ref did
   useLayoutEffect(() => {
+    trackPresses();
     const dialog = el.current;
-    return () => dialog?.close();
+    return () => {
+      if (!dialog?.open) return;
+      dialog.close();
+      returnFocus(dialog, opener.current ?? lastPressed);
+    };
   }, []);
 
   useLayoutEffect(() => {
     const dialog = el.current;
     if (!open || !dialog) return;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      opener.current = currentOpener();
+      dialog.showModal();
+    }
     return () => dialog.close();
   }, [open]);
 
@@ -80,7 +124,11 @@ export const Dialog = ({
       {...rest}
       onClose={(event) => {
         // The event comes late. StrictMode closes the dialog and opens it again before it arrives
-        if (!event.currentTarget.open) onClose?.(event);
+        if (event.currentTarget.open) return;
+        // A ref opens it without React, so the control just pressed is the best guess at what did
+        returnFocus(event.currentTarget, opener.current ?? lastPressed);
+        opener.current = null;
+        onClose?.(event);
       }}
       onPointerDown={(event) => {
         onPointerDown?.(event);

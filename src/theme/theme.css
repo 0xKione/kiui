@@ -231,6 +231,36 @@
   grid-template-columns: repeat(auto-fit, minmax(min(--value(--container-*), 100%), 1fr));
 }
 
+/*
+ * On a Dialog: it slides in from that side as it opens, with transition-transform. Tailwind's starting:translate-*
+ * set a custom property, and Safari skips an entry transition that starts from one, so these set translate itself
+ */
+@utility slide-in-start {
+  &[open] {
+    @starting-style {
+      translate: -100% 0;
+    }
+  }
+  &[open]:is([dir="rtl"], [dir="rtl"] *) {
+    @starting-style {
+      translate: 100% 0;
+    }
+  }
+}
+
+@utility slide-in-end {
+  &[open] {
+    @starting-style {
+      translate: 100% 0;
+    }
+  }
+  &[open]:is([dir="rtl"], [dir="rtl"] *) {
+    @starting-style {
+      translate: -100% 0;
+    }
+  }
+}
+
 /* On a Dialog: the page behind doesn't scroll while it's open */
 @utility scroll-lock {
   :root:has(&:modal) {

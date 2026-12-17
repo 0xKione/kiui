@@ -88,8 +88,11 @@ export const Menu = ({ id, trigger, className, style, ref, onKeyDown, children, 
           onKeyDown?.(event);
           if (event.defaultPrevented) return;
           const menu = event.currentTarget;
-          // Closing puts focus on the trigger, and Tab then moves on from there
-          if (event.key === 'Tab') return menu.hidePopover();
+          // Closing puts focus on the trigger, and it stays there
+          if (event.key === 'Tab') {
+            event.preventDefault();
+            return menu.hidePopover();
+          }
           const items = itemsOf(menu);
           const index = items.indexOf(document.activeElement as HTMLElement);
           const last = items.length - 1;
@@ -110,11 +113,21 @@ export const Menu = ({ id, trigger, className, style, ref, onKeyDown, children, 
   );
 };
 
-/** Closes the menu it's in before your onClick runs, so a Dialog it opens returns focus to the trigger */
-const closeMenu = (item: HTMLElement) => item.closest<HTMLElement>('[popover]')?.hidePopover();
+/**
+ * Closes the menu it's in before your onClick runs, so a Dialog it opens returns focus to the trigger. Safari doesn't
+ * focus what's clicked, so the item takes focus first, and closing then moves it to the trigger
+ */
+const closeMenu = (item: HTMLElement) => {
+  item.focus();
+  item.closest<HTMLElement>('[popover]')?.hidePopover();
+};
+
 
 export type MenuItemProps = Omit<ButtonProps, 'variant' | 'size' | 'role'> & {
-  /** Makes it a checkbox item, which screen readers announce as on or off */
+  /**
+   * Makes it a checkbox item, which screen readers announce as on or off. VoiceOver doesn't announce a change while
+   * the item has focus: it reads the new state when focus comes back to the item
+   */
   checked?: boolean;
   /** On by default. Turn it off for an item that changes something in place, such as a checked one */
   closeOnClick?: boolean;
@@ -131,7 +144,10 @@ export const MenuItem = ({
     className={cn(menuItemVariants(), className)}
     {...rest}
     onClick={(event) => {
-      if (closeOnClick) closeMenu(event.currentTarget);
+      const item = event.currentTarget;
+      // Safari doesn't focus what's clicked, and an item that stays open keeps focus where the keyboard is
+      if (closeOnClick) closeMenu(item);
+      else item.focus();
       onClick?.(event);
     }}
   >

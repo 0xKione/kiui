@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Button } from '../../base/button';
-import { Link } from '../../base/link';
 import { Stack } from '../../base/stack';
 import { Text } from '../../base/text';
 import { Form, FormCheckbox, FormInput, FormSelect, FormTextArea } from '..';
@@ -26,7 +25,7 @@ const SignUpForm = () => {
           <option value="pro">Pro</option>
         </FormSelect>
         <FormCheckbox
-          label={<>I accept the <Link href="#terms">terms</Link></>} required error={errors.terms?.message}
+          label="I accept the terms" required error={errors.terms?.message}
           {...register('terms', { required: 'Accept the terms' })}
         />
         <Button type="submit" className="self-start">Sign up</Button>

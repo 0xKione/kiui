@@ -24,7 +24,7 @@ const SiteMenu = (props: Partial<DrawerProps>) => {
         testId="menu"
         {...props}
       >
-        <DrawerHeader closeLabel="Close menu" testId="menu-header">Menu</DrawerHeader>
+        <DrawerHeader title="Menu" closeLabel="Close menu" testId="menu-header" />
         <DrawerBody testId="menu-body">
           <NavList aria-label="Main">
             <NavListLink href="/" aria-current="page">Home</NavListLink>
@@ -68,8 +68,17 @@ describe('Drawer', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  // The browser focuses an autofocus element when a dialog opens. jsdom doesn't, so this checks the attribute
+  it('should have the browser focus its title, not the close button, when it opens', async () => {
+    render(<Drawer open onClose={() => {}}><DrawerHeader title="Filters" closeLabel="Close" /></Drawer>);
+    const title = await screen.findByRole('heading', { name: 'Filters' });
+    expect(title).toHaveAttribute('autofocus');
+    expect(title).toHaveAttribute('tabindex', '-1');
+    expect(screen.getByRole('button', { name: 'Close' })).not.toHaveAttribute('autofocus');
+  });
+
   it('should take another heading level', async () => {
-    render(<Drawer open onClose={() => {}}><DrawerHeader level={3} closeLabel="Close">Filters</DrawerHeader></Drawer>);
+    render(<Drawer open onClose={() => {}}><DrawerHeader title="Filters" level={3} closeLabel="Close" /></Drawer>);
     expect(await screen.findByRole('heading', { level: 3, name: 'Filters' })).toBeInTheDocument();
   });
 
@@ -92,7 +101,7 @@ describe('Drawer', () => {
       // @ts-expect-error: a drawer is as tall as the screen and has one width
       <Drawer open onClose={() => {}} size="lg">
         {/* @ts-expect-error: the close button needs a name */}
-        <DrawerHeader>Menu</DrawerHeader>
+        <DrawerHeader title="Menu" />
         {/* @ts-expect-error: each part sets its own padding */}
         <DrawerBody padding="sm">Body</DrawerBody>
       </Drawer>,

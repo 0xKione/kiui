@@ -8,8 +8,8 @@ import { useField, type FieldMessageProps } from '../form-field/useField';
 const indents: Record<CheckboxSize, string> = { sm: 'ps-6', md: 'ps-7', lg: 'ps-8' };
 
 export type FormCheckboxProps = Omit<CheckboxProps, 'label'> & FieldMessageProps & {
-  /** Any content, such as text with a link to the terms */
-  label: React.ReactNode;
+  /** Text beside the box */
+  label: string;
 };
 
 /** The label's test ID is `<testId>__input__label`, because it belongs to the Checkbox */

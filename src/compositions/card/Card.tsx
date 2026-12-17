@@ -1,19 +1,30 @@
 // src/compositions/card/Card.tsx: a bordered surface with an optional heading, meta and media
 import { Children } from 'react';
 import { Box } from '../../base/box';
+import { Icon } from '../../base/icon';
+import { Link } from '../../base/link';
 import { Stack, type StackPadding, type StackProps } from '../../base/stack';
 import { Text, type TextLevel } from '../../base/text';
 import { childId, cn } from '../../core';
 
 export type CardPadding = StackPadding;
 
-export type CardProps = Omit<StackProps, 'title' | 'direction' | 'gap' | 'align'> & {
-  /** Any content, such as a Link. A heading at `titleLevel` */
-  title?: React.ReactNode;
+type CardTitle =
+  | {
+      /** A heading at `titleLevel` */
+      title: string;
+      /** Makes the title a link, which opens in a new tab. The rest of the Card isn't a link */
+      href: string;
+      /** Names the link-out icon beside the title for screen readers, such as "Opens in a new tab" */
+      newTabLabel: string;
+    }
+  | { title?: string; href?: never; newTabLabel?: never };
+
+export type CardProps = Omit<StackProps, 'title' | 'direction' | 'gap' | 'align'> & CardTitle & {
   /** The heading's level, 3 by default. Changes the element, not its size */
   titleLevel?: TextLevel;
   /** Beside the title, such as a date. Wraps below it when there's no room */
-  meta?: React.ReactNode;
+  meta?: string;
   description?: string;
   /**
    * Above everything, edge to edge, such as an Image, or an Image in a Link. Its top corners are rounded to fit the
@@ -26,14 +37,29 @@ export type CardProps = Omit<StackProps, 'title' | 'direction' | 'gap' | 'align'
 // Unlike a truthy check, keeps 0 and skips a list of only false or null
 const hasContent = (node: React.ReactNode) => Children.toArray(node).some((child) => child !== '');
 
+/** With `href`, the title's link has the test ID `<testId>__link` */
 export const Card = ({
-  title, titleLevel = 3, meta, description, media, padding = 'md', className, testId, trackingId, children, ...rest
+  title, href, newTabLabel, titleLevel = 3, meta, description, media, padding = 'md', className, testId, trackingId,
+  children, ...rest
 }: CardProps) => {
-  const hasTitle = hasContent(title);
-  const hasMeta = hasContent(meta);
+  const hasTitle = Boolean(title);
+  const hasMeta = Boolean(meta);
   const heading = hasTitle && (
     <Text level={titleLevel} size="subtitle" weight="semibold" testId={childId(testId, 'title')}>
-      {title}
+      {href ? (
+        // Keeps the title's own color and weight, and underlines on hover like any standalone link
+        <Link
+          variant="standalone"
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-inherit font-semibold"
+          testId={childId(testId, 'link')}
+        >
+          {/* A space, not a margin, so screen readers hear one between the title and the icon's name */}
+          {title}{' '}<Icon type="external-link" title={newTabLabel} />
+        </Link>
+      ) : title}
     </Text>
   );
   const metaText = hasMeta && (

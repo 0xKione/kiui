@@ -79,7 +79,7 @@ describe('Checkbox', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
-  it.each([undefined, null, false, ''])('should render the box alone when label is %o', async (label) => {
+  it.each([undefined, ''])('should render the box alone when label is %o', async (label) => {
     const { container } = render(<Checkbox label={label} aria-label="Terms" />);
     expect(container.firstChild).toBe(await screen.findByRole('checkbox'));
   });

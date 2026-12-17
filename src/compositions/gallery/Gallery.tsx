@@ -8,7 +8,7 @@ import { childId, cn } from '../../core';
 export type GalleryImage = Omit<ImageProps, 'ratio' | 'testId'>;
 
 export type GalleryProps = Omit<ListProps, 'children' | 'variant' | 'gap'> & {
-  /** Each `src` once: it's the React key and the test ID */
+  /** Each `src` once, because it's the React key. An image's `id` names its test ID part */
   images: readonly GalleryImage[];
   /** Crops every image to this shape. Without it, each keeps its own */
   ratio?: ImageRatio;
@@ -18,7 +18,7 @@ export type GalleryProps = Omit<ListProps, 'children' | 'variant' | 'gap'> & {
     | { columns?: never; minChildWidth?: GridMinChildWidth }
   );
 
-/** The test ID goes on the list, and each image's is `<testId>__image-<src>` */
+/** The test ID goes on the list, and each image's is `<testId>__image-<id>`, or `__image-<index>` without one */
 export const Gallery = ({
   images, ratio, columns, minChildWidth, gap, className, testId, ...rest
 }: GalleryProps) => (
@@ -29,12 +29,12 @@ export const Gallery = ({
     testId={testId}
     {...rest}
   >
-    {images.map(({ className: imageClassName, ...image }) => (
+    {images.map(({ className: imageClassName, ...image }, index) => (
       <ListItem key={image.src}>
         <Image
           ratio={ratio}
           className={cn('w-full', imageClassName)}
-          testId={childId(testId, `image-${image.src}`)}
+          testId={childId(testId, `image-${image.id ?? index}`)}
           {...image}
         />
       </ListItem>

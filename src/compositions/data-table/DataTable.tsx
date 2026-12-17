@@ -35,7 +35,7 @@ export type DataTableColumn<Row> = ColumnBase &
 
 export type DataTableProps<Row> = Omit<TableProps, 'children'> & {
   /** Names the table. With `scroll`, it names the scrolling area too */
-  caption: React.ReactNode;
+  caption: string;
   rows: readonly Row[];
   columns: readonly DataTableColumn<Row>[];
   /** The field that tells rows apart, such as `id`. Without it, rows are told apart by position */

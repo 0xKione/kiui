@@ -8,7 +8,7 @@ exports[`Menu > should render the menu and its items 1`] = `
   id="options-menu"
   popover="auto"
   role="menu"
-  style="position-anchor: --menu-_r_h_;"
+  style="position-anchor: --menu-_r_j_;"
 >
   <button
     aria-checked="true"

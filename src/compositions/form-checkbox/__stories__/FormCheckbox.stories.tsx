@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { CheckboxSize } from '../../../base/checkbox';
-import { Link } from '../../../base/link';
 import { FormCheckbox } from '../FormCheckbox';
 
 const sizes: CheckboxSize[] = ['sm', 'md', 'lg'];
@@ -29,7 +28,7 @@ export const WithHintAndError: Story = {
   name: 'With hint and error',
   args: {
     required: true,
-    label: <>I accept the <Link href="#terms">terms</Link></>,
+    label: 'I accept the terms',
     hint: 'They changed in December',
     error: 'Accept the terms',
   },

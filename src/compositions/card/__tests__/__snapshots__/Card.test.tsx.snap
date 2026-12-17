@@ -1,5 +1,49 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`Card > should render a linked title 1`] = `
+<h3
+  class="text-lg font-semibold"
+  data-testid="x__title"
+>
+  <a
+    class="underline-offset-4 outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline text-inherit font-semibold"
+    data-testid="x__link"
+    href="https://example.com/lake"
+    rel="noopener noreferrer"
+    target="_blank"
+  >
+    Lake map
+     
+    <svg
+      class="inline-block shrink-0 align-text-bottom"
+      fill="none"
+      height="1em"
+      role="img"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="1em"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <title>
+        Opens in a new tab
+      </title>
+      <path
+        d="M15 3h6v6"
+      />
+      <path
+        d="M10 14 21 3"
+      />
+      <path
+        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+      />
+    </svg>
+  </a>
+</h3>
+`;
+
 exports[`Card > should render its title as a level 3 heading 1`] = `
 <h3
   class="text-lg font-semibold"

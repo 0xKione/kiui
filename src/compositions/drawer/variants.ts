@@ -11,8 +11,8 @@ export const drawerVariants = cva(
   {
     variants: {
       side: {
-        start: 'me-auto border-e starting:open:-translate-x-full rtl:starting:open:translate-x-full',
-        end: 'ms-auto border-s starting:open:translate-x-full rtl:starting:open:-translate-x-full',
+        start: 'me-auto border-e slide-in-start',
+        end: 'ms-auto border-s slide-in-end',
       },
     },
     defaultVariants: { side: 'start' },

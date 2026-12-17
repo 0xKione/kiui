@@ -42,7 +42,7 @@ import { Disclosure, DisclosureSummary, type DisclosureProps } from '@kiui/react
 import { Status } from '@kiui/react/status';
 import { Menu, MenuItem, MenuLink, type MenuProps } from '@kiui/react/menu';
 import {
-  DialogBody, DialogFooter, DialogHeader, ModalDialog, type DialogHeaderProps,
+  ModalDialogBody, ModalDialogFooter, ModalDialogHeader, ModalDialog, type ModalDialogHeaderProps,
 } from '@kiui/react/modal-dialog';
 import { Drawer, DrawerBody, DrawerFooter, DrawerHeader, type DrawerSide } from '@kiui/react/drawer';
 import { CopyButton, type CopyButtonProps } from '@kiui/react/copy-button';
@@ -93,10 +93,10 @@ import {
   CodeBlock as GroupCodeBlock,
   CopyButton as GroupCopyButton,
   DataTable as GroupDataTable,
-  DialogBody as GroupDialogBody,
+  ModalDialogBody as GroupDialogBody,
   Drawer as GroupDrawer,
   DrawerHeader as GroupDrawerHeader,
-  DialogHeader as GroupDialogHeader,
+  ModalDialogHeader as GroupDialogHeader,
   Gallery as GroupGallery,
   Menu as GroupMenu,
   MenuItem as GroupMenuItem,
@@ -154,14 +154,14 @@ const sizeCell: TableCellProps = { label: 'Size', children: '0 kB' };
 const detailsDirection: DescriptionListDirection = 'row';
 const dialogSize: DialogSize = 'sm';
 const menuId: MenuProps['id'] = 'options';
-const header: DialogHeaderProps = { closeLabel: 'Close', children: 'Settings', level: 2 };
+const header: ModalDialogHeaderProps = { title: 'Settings', closeLabel: 'Close', level: 2 };
 const copy: CopyButtonProps = { value: 'pnpm build', copiedLabel: 'Copied', children: 'Copy' };
 const faq: DisclosureProps = { name: 'faq', trackingId: 'consumer.faq' };
 const clearOnSubmit: FormProps['clearOnSubmit'] = true;
 const email: FormInputProps = { label: 'Email', name: 'email', type: 'email', error: 'Enter your email' };
 const bio: FormTextAreaProps = { label: 'Bio', name: 'bio', rows: 4 };
 const plan: FormSelectProps = { label: 'Plan', name: 'plan', hint: 'You can change it later' };
-const terms: FormCheckboxProps = { label: <a href="/terms">Terms</a>, name: 'terms', required: true };
+const terms: FormCheckboxProps = { label: 'I accept the terms', name: 'terms', required: true };
 const volume = ({ id, 'aria-describedby': describedBy }: FormFieldControlProps) => (
   <input type="range" id={id} aria-describedby={describedBy} />
 );
@@ -192,7 +192,7 @@ createRoot(document.getElementById('root')!).render(
     </ButtonGroup>
     <Card title="Plan" description="Billed monthly" padding={cardPadding} testId="plan">Card</Card>
     <Article aria-label="Lake map">
-      <Card media={<img src="/lake.jpg" alt="" />} title={<a href="/lake">Lake map</a>} titleLevel={2} meta="2026" />
+      <Card media={<img src="/lake.jpg" alt="" />} title="Lake map" href="https://lake.example.com" newTabLabel="Opens in a new tab" titleLevel={2} meta="2026" />
     </Article>
     <Nav aria-label="Main">
       <List variant={listVariant} gap="sm"><ListItem><a href="/">Home</a></ListItem></List>
@@ -226,13 +226,13 @@ createRoot(document.getElementById('root')!).render(
         <MenuLink href="/settings">Settings</MenuLink>
       </Menu>
       <ModalDialog open={false} onClose={() => {}} size="lg" testId="settings">
-        <DialogHeader {...header} />
-        <DialogBody>Settings</DialogBody>
-        <DialogFooter><Button>Save</Button></DialogFooter>
+        <ModalDialogHeader {...header} />
+        <ModalDialogBody>Settings</ModalDialogBody>
+        <ModalDialogFooter><Button>Save</Button></ModalDialogFooter>
       </ModalDialog>
       <CopyButton {...copy} />
       <Drawer side={drawerSide} open={false} onClose={() => {}}>
-        <DrawerHeader closeLabel="Close menu">Menu</DrawerHeader>
+        <DrawerHeader title="Menu" closeLabel="Close menu" />
         <DrawerBody>Links</DrawerBody>
         <DrawerFooter><Button>Sign out</Button></DrawerFooter>
       </Drawer>
@@ -275,10 +275,10 @@ createRoot(document.getElementById('root')!).render(
         <GroupMenu trigger={<GroupButton>More</GroupButton>}><GroupMenuItem>Rename</GroupMenuItem></GroupMenu>
       </GroupButtonGroup>
       <GroupModalDialog>
-        <GroupDialogHeader closeLabel="Close">Group imports</GroupDialogHeader>
+        <GroupDialogHeader title="Group imports" closeLabel="Close" />
         <GroupDialogBody>Body</GroupDialogBody>
       </GroupModalDialog>
-      <GroupDrawer><GroupDrawerHeader closeLabel="Close">Group menu</GroupDrawerHeader></GroupDrawer>
+      <GroupDrawer><GroupDrawerHeader title="Group menu" closeLabel="Close" /></GroupDrawer>
       <GroupNavList aria-label="Group docs"><GroupNavListLink href="/">Home</GroupNavListLink></GroupNavList>
       <GroupNavTabs aria-label="Group tabs"><GroupNavTab href="/">Home</GroupNavTab></GroupNavTabs>
       <GroupCodeBlock code="pnpm test" />

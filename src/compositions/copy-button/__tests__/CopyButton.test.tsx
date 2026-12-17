@@ -41,6 +41,26 @@ describe('CopyButton', () => {
     expect(status).toBeEmptyDOMElement();
   });
 
+  it('should change its message when copied again while it shows, so it is read again', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: (ms) => vi.advanceTimersByTime(ms) });
+    render(<CopyButton value="pnpm build" copiedLabel="Copied" testId="x">Copy</CopyButton>);
+    const status = await screen.findByTestId('x__status');
+    await user.click(await screen.findByRole('button', { name: 'Copy' }));
+    await act(async () => {
+      vi.advanceTimersByTime(1000);
+    });
+    const first = status.textContent;
+    await user.click(await screen.findByRole('button', { name: 'Copied' }));
+    expect(status).toHaveTextContent('Copied');
+    expect(status.textContent).not.toBe(first);
+    // It shows for two seconds from the second copy
+    await act(async () => {
+      vi.advanceTimersByTime(1500);
+    });
+    expect(await screen.findByRole('button', { name: 'Copied' })).toBeInTheDocument();
+  });
+
   it('should keep the name of an icon-only button, and still announce', async () => {
     const user = userEvent.setup();
     render(<CopyButton value="pnpm build" copiedLabel="Copied" aria-label="Copy command" testId="x" />);

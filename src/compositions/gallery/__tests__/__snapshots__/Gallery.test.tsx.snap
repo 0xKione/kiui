@@ -10,7 +10,7 @@ exports[`Gallery > should crop every image to its ratio 1`] = `
     <img
       alt="The lake at dawn"
       class="aspect-4/3 object-cover w-full"
-      data-testid="x__image-/lake.jpg"
+      data-testid="x__image-0"
       src="/lake.jpg"
     />
   </li>
@@ -18,7 +18,7 @@ exports[`Gallery > should crop every image to its ratio 1`] = `
     <img
       alt="The dock"
       class="aspect-4/3 object-cover w-full"
-      data-testid="x__image-/dock.jpg"
+      data-testid="x__image-1"
       loading="lazy"
       src="/dock.jpg"
     />
@@ -36,7 +36,7 @@ exports[`Gallery > should lay out a set number of columns 1`] = `
     <img
       alt="The lake at dawn"
       class="object-cover w-full"
-      data-testid="x__image-/lake.jpg"
+      data-testid="x__image-0"
       src="/lake.jpg"
     />
   </li>
@@ -44,7 +44,7 @@ exports[`Gallery > should lay out a set number of columns 1`] = `
     <img
       alt="The dock"
       class="object-cover w-full"
-      data-testid="x__image-/dock.jpg"
+      data-testid="x__image-1"
       loading="lazy"
       src="/dock.jpg"
     />

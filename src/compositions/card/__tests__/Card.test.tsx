@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { Button } from '../../../base/button';
-import { Link } from '../../../base/link';
 import { ButtonGroup } from '../../button-group';
 import { Card, type CardPadding } from '../Card';
 
@@ -85,10 +84,25 @@ describe('Card', () => {
     expect(card.querySelector('[data-track-id]')).toBeNull();
   });
 
-  it('should render a title that holds a Link', async () => {
-    render(<Card title={<Link href="/lake-map">Lake map</Link>} />);
-    const heading = await screen.findByRole('heading', { level: 3, name: 'Lake map' });
-    expect(await within(heading).findByRole('link', { name: 'Lake map' })).toHaveAttribute('href', '/lake-map');
+  it('should make the title a link that opens in a new tab with href', async () => {
+    render(<Card title="Lake map" href="https://example.com/lake" newTabLabel="Opens in a new tab" testId="x" />);
+    const heading = await screen.findByRole('heading', { level: 3, name: 'Lake map Opens in a new tab' });
+    const link = await within(heading).findByRole('link', { name: 'Lake map Opens in a new tab' });
+    expect(link).toHaveAttribute('href', 'https://example.com/lake');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(link).toBe(await screen.findByTestId('x__link'));
+  });
+
+  it('should render a linked title', async () => {
+    render(<Card title="Lake map" href="https://example.com/lake" newTabLabel="Opens in a new tab" testId="x" />);
+    expect(await screen.findByTestId('x__title')).toMatchSnapshot();
+  });
+
+  it('should not render a link without href', async () => {
+    render(<Card title="Lake map" />);
+    await screen.findByRole('heading', { name: 'Lake map' });
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it.each([1, 2, 4, 5, 6] as const)('should render its title as a level %i heading', async (level) => {
@@ -140,11 +154,17 @@ describe('Card', () => {
 
   it('should have no axe violations with media, a linked title and meta', async () => {
     const { container } = render(
-      <Card media={<img src="/lake.jpg" alt="The lake at dawn" />} title={<Link href="/lake-map">Lake map</Link>} meta="March 2026">
+      <Card
+        media={<img src="/lake.jpg" alt="The lake at dawn" />}
+        title="Lake map"
+        href="https://example.com/lake"
+        newTabLabel="Opens in a new tab"
+        meta="March 2026"
+      >
         Survey data
       </Card>,
     );
-    await screen.findByRole('link', { name: 'Lake map' });
+    await screen.findByRole('link', { name: 'Lake map Opens in a new tab' });
     expect(await axe(container)).toHaveNoViolations();
   });
 
