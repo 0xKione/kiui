@@ -38,6 +38,7 @@ const align = ['start', 'end', 'center', 'between', 'around', 'evenly', 'stretch
 const lineStyle = ['solid', 'dashed', 'dotted', 'double'];
 const borderWidth = ['', isNumber, isArbitraryVariableLength, isArbitraryLength];
 const shadow = ['none', isTshirtSize, isArbitraryVariableShadow, isArbitraryShadow];
+const overflows = ['auto', 'hidden', 'clip', 'visible', 'scroll'];
 const sides = ['x', 'y', 's', 'e', 'bs', 'be', 't', 'r', 'b', 'l'];
 
 /** A prefix only one group uses, so whatever follows it belongs to that group, an app's own theme values included */
@@ -52,10 +53,18 @@ const classGroups: Config<string, string>['classGroups'] = {
     'flow-root', 'grid', 'inline-grid', 'contents', 'list-item', 'hidden',
   ],
   sr: ['sr-only'],
+  'not-sr': ['not-sr-only'],
+  overflow: [{ overflow: overflows }],
+  'overflow-x': [{ 'overflow-x': overflows }],
+  'overflow-y': [{ 'overflow-y': overflows }],
+  aspect: only('aspect'),
+  'object-fit': [{ object: ['contain', 'cover', 'fill', 'none', 'scale-down'] }],
   'flex-direction': [{ flex: ['row', 'row-reverse', 'col', 'col-reverse'] }],
   'flex-wrap': [{ flex: ['nowrap', 'wrap', 'wrap-reverse'] }],
   flex: [{ flex: [isNumber, isFraction, 'auto', 'initial', 'none', ...arbitrary] }],
   shrink: only('shrink'),
+  // grid-fit-* is KiUI's own, from theme.css. It sets the columns too
+  'grid-cols': [{ 'grid-cols': ['', isAny], 'grid-fit': [isAny] }],
   gap: [{ gap: spacing }],
   'justify-content': [{ justify: [...align, 'normal'] }],
   'align-items': only('items'),
@@ -68,11 +77,14 @@ const classGroups: Config<string, string>['classGroups'] = {
   py: only('py'),
   pr: only('pr'),
   m: only('m'),
+  mx: only('mx'),
   my: only('my'),
   mt: only('mt'),
   size: only('size'),
   w: only('w'),
   h: only('h'),
+  'min-h': only('min-h'),
+  'max-w': only('max-w'),
 
   // Text
   'font-size': [{ text: ['base', isTshirtSize, isArbitraryVariableLength, isArbitraryLength] }],
@@ -90,6 +102,7 @@ const classGroups: Config<string, string>['classGroups'] = {
   tracking: only('tracking'),
   'line-clamp': only('line-clamp'),
   'text-alignment': [{ text: ['left', 'center', 'right', 'justify', 'start', 'end'] }],
+  truncate: ['truncate'],
   'text-overflow': ['text-ellipsis', 'text-clip'],
   'text-wrap': [{ text: ['wrap', 'nowrap', 'balance', 'pretty'] }],
   'text-shadow': [{ 'text-shadow': shadow }],
@@ -183,12 +196,16 @@ export const mergeConfig: Config<string, string> = {
     'place-items': ['align-items'],
     p: ['px', 'py', 'pr'],
     px: ['pr'],
-    m: ['my', 'mt'],
+    m: ['mx', 'my', 'mt'],
     my: ['mt'],
     size: ['w', 'h'],
     'line-clamp': ['display'],
-    sr: ['size', 'w', 'h', 'p', 'px', 'py', 'pr', 'm', 'my', 'mt'],
+    overflow: ['overflow-x', 'overflow-y'],
+    truncate: ['overflow', 'overflow-x', 'overflow-y', 'text-overflow'],
+    sr: ['not-sr', 'size', 'w', 'h', 'p', 'px', 'py', 'pr', 'm', 'mx', 'my', 'mt', 'overflow', 'overflow-x', 'overflow-y'],
+    'not-sr': ['sr'],
     'border-w': sides.map((side) => `border-w-${side}`),
+    'border-w-y': ['border-w-bs', 'border-w-be', 'border-w-t', 'border-w-b'],
     'border-color': sides.map((side) => `border-color-${side}`),
   },
   conflictingClassGroupModifiers: {},

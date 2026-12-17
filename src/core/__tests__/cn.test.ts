@@ -74,7 +74,13 @@ describe('cn', () => {
     expect(cn('bg-tone tone-brand-primary', 'tone-danger')).toBe('bg-tone tone-danger');
   });
 
+  // tailwind-merge doesn't know KiUI's grid-fit-*, so the tests above can't cover it
+  it('should let grid-fit and grid-cols replace each other', () => {
+    expect(cn('grid-fit-xs', 'grid-cols-3')).toBe('grid-cols-3');
+    expect(cn('grid-cols-3', 'grid-fit-xs')).toBe('grid-fit-xs');
+  });
+
   it("should replace a size from Tailwind's scale with one from an app's theme", () => {
-    expect(cn('p-4', 'p-gutter')).toBe('p-gutter');
+    expect(cn('p-4', 'p-page')).toBe('p-page');
   });
 });

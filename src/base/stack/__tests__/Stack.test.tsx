@@ -4,9 +4,9 @@ import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { Stack, type StackAlign, type StackDirection, type StackGap, type StackPadding } from '../Stack';
 
 const directions: StackDirection[] = ['column', 'row'];
-const gaps: StackGap[] = ['none', 'xs', 'sm', 'md', 'lg'];
+const gaps: StackGap[] = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'];
 const aligns: StackAlign[] = ['start', 'center', 'end', 'stretch', 'baseline'];
-const paddings: StackPadding[] = ['none', 'sm', 'md', 'lg'];
+const paddings: StackPadding[] = ['none', 'sm', 'md', 'lg', 'xl', '2xl'];
 
 itHonorsTheBaseContract('Stack', Stack, 'div', { role: 'group' });
 
@@ -18,6 +18,11 @@ describe('Stack', () => {
 
   it.each(gaps)('should render the %s gap', async (gap) => {
     render(<Stack gap={gap} testId="x" />);
+    expect(await screen.findByTestId('x')).toMatchSnapshot();
+  });
+
+  it('should wrap', async () => {
+    render(<Stack direction="row" wrap testId="x" />);
     expect(await screen.findByTestId('x')).toMatchSnapshot();
   });
 

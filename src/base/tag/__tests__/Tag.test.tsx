@@ -9,7 +9,7 @@ const colors: TagColor[] = [
   'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'primary', 'secondary', 'tertiary',
   'confirm', 'warning', 'danger',
 ];
-const sizes: TagSize[] = ['sm', 'md'];
+const sizes: TagSize[] = ['sm', 'md', 'lg'];
 
 itHonorsTheBaseContract('Tag', Tag, 'span', { role: 'note', children: 'React' });
 

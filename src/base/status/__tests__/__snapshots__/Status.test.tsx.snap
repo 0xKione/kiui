@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Status > should render when visible 1`] = `
+<div
+  class=""
+  data-testid="x"
+  role="status"
+>
+  Copied
+</div>
+`;
+
+exports[`Status contract > should merge className with its own classes 1`] = `
+<div
+  class="sr-only custom"
+  data-testid="x"
+  role="status"
+>
+  Copied
+</div>
+`;

@@ -1,5 +1,19 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`Stack > should render the 2xl gap 1`] = `
+<div
+  class="flex flex-col gap-20 items-stretch p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the 2xl padding 1`] = `
+<div
+  class="flex flex-col gap-4 items-stretch p-20"
+  data-testid="x"
+/>
+`;
+
 exports[`Stack > should render the baseline alignment 1`] = `
 <div
   class="flex flex-col gap-4 items-baseline p-0"
@@ -105,9 +119,30 @@ exports[`Stack > should render the stretch alignment 1`] = `
 />
 `;
 
+exports[`Stack > should render the xl gap 1`] = `
+<div
+  class="flex flex-col gap-10 items-stretch p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should render the xl padding 1`] = `
+<div
+  class="flex flex-col gap-4 items-stretch p-10"
+  data-testid="x"
+/>
+`;
+
 exports[`Stack > should render the xs gap 1`] = `
 <div
   class="flex flex-col gap-1 items-stretch p-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Stack > should wrap 1`] = `
+<div
+  class="flex flex-row flex-wrap gap-4 items-stretch p-0"
   data-testid="x"
 />
 `;

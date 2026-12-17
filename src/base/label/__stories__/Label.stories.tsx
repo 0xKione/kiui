@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Input } from '../../input';
 import { Label, type LabelSize } from '../Label';
 
 const sizes: LabelSize[] = ['caption', 'body', 'subtitle', 'title', 'headline', 'display'];
@@ -35,18 +34,6 @@ export const AllVariants: Story = {
           {size} required
         </Label>,
       ])}
-    </div>
-  ),
-};
-
-// The marker is decoration; the input's own required is what screen readers announce
-export const WithInput: Story = {
-  name: 'With input',
-  args: { required: true, htmlFor: 'email' },
-  render: (args) => (
-    <div className="grid max-w-xs gap-2">
-      <Label {...args} />
-      <Input id="email" required={args.required} />
     </div>
   ),
 };

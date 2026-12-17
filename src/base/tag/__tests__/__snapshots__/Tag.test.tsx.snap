@@ -99,6 +99,15 @@ exports[`Tag > should render in warning 1`] = `
 </span>
 `;
 
+exports[`Tag > should render the lg size 1`] = `
+<span
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono font-medium text-tone tone-brand-primary px-4 py-2 text-sm"
+  data-testid="x"
+>
+  React
+</span>
+`;
+
 exports[`Tag > should render the md size 1`] = `
 <span
   class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand-primary px-3 py-1.5"

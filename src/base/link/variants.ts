@@ -9,6 +9,9 @@ export const linkVariants = cva(
         // Hover changes the underline, not the color, so contrast stays the same in every theme
         inline: 'text-link underline hover:decoration-2',
         standalone: 'text-link font-medium hover:underline',
+        // Goes with tagVariants, which have no hover, focus or disabled look. Hover only makes the border solid,
+        // because a stronger fill lowers the text's contrast. WCAG asks for 24px, and a small Tag is 22px
+        pill: 'min-h-6 transition-colors hover:border-tone',
       },
     },
     defaultVariants: { variant: 'inline' },

@@ -6,7 +6,7 @@ import { itAnnouncesWhenTracked } from '../../../../test-utils/tracking-contract
 import type { ButtonColor, ButtonSize } from '../../button';
 import { Link, type LinkVariant } from '../Link';
 
-const variants: LinkVariant[] = ['inline', 'standalone', 'solid', 'outline', 'ghost', 'unstyled'];
+const variants: LinkVariant[] = ['inline', 'standalone', 'pill', 'solid', 'outline', 'ghost', 'unstyled'];
 const colors: ButtonColor[] = [
   'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'primary', 'secondary', 'tertiary',
   'confirm', 'warning', 'danger',
@@ -50,6 +50,11 @@ describe('Link', () => {
 
   it.each(sizes)('should render the %s size on a button variant', async (size) => {
     render(<Link href="/pricing" variant="solid" size={size} testId="x">Pricing</Link>);
+    expect(await screen.findByTestId('x')).toMatchSnapshot();
+  });
+
+  it.each(sizes)('should render the %s size as a pill, in its color', async (size) => {
+    render(<Link href="/react" variant="pill" size={size} color="confirm" testId="x">React</Link>);
     expect(await screen.findByTestId('x')).toMatchSnapshot();
   });
 

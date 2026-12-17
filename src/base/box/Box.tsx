@@ -4,7 +4,7 @@ import { cn, dataIds, type BaseProps } from '../../core';
 
 export const boxVariants = cva('', {
   variants: {
-    padding: { none: 'p-0', sm: 'p-2', md: 'p-4', lg: 'p-6' },
+    padding: { none: 'p-0', sm: 'p-2', md: 'p-4', lg: 'p-6', xl: 'p-10', '2xl': 'p-20' },
   },
   defaultVariants: { padding: 'none' },
 });

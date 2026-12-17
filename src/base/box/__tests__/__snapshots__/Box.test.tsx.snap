@@ -1,5 +1,12 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`Box > should render the 2xl padding 1`] = `
+<div
+  class="p-20"
+  data-testid="x"
+/>
+`;
+
 exports[`Box > should render the lg padding 1`] = `
 <div
   class="p-6"
@@ -24,6 +31,13 @@ exports[`Box > should render the none padding 1`] = `
 exports[`Box > should render the sm padding 1`] = `
 <div
   class="p-2"
+  data-testid="x"
+/>
+`;
+
+exports[`Box > should render the xl padding 1`] = `
+<div
+  class="p-10"
   data-testid="x"
 />
 `;

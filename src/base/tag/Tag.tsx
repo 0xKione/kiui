@@ -20,7 +20,7 @@ export const tagVariants = cva(
         warning: 'tone-warning',
         danger: 'tone-danger',
       },
-      size: { sm: 'px-2 py-0.5', md: 'px-3 py-1.5' },
+      size: { sm: 'px-2 py-0.5', md: 'px-3 py-1.5', lg: 'px-4 py-2 text-sm' },
     },
     defaultVariants: { color: 'brand-primary', size: 'md' },
   },

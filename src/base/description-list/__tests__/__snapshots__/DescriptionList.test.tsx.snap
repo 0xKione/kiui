@@ -1,0 +1,89 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DescriptionDetails contract > should merge className with its own classes 1`] = `
+<dd
+  class="text-base custom"
+  data-testid="x"
+>
+  2026
+</dd>
+`;
+
+exports[`DescriptionList > should render the 2xl gap 1`] = `
+<dl
+  class="flex flex-col gap-20"
+  data-testid="x"
+/>
+`;
+
+exports[`DescriptionList > should render the column direction 1`] = `
+<dl
+  class="flex flex-col gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`DescriptionList > should render the lg gap 1`] = `
+<dl
+  class="flex flex-col gap-6"
+  data-testid="x"
+/>
+`;
+
+exports[`DescriptionList > should render the md gap 1`] = `
+<dl
+  class="flex flex-col gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`DescriptionList > should render the none gap 1`] = `
+<dl
+  class="flex flex-col gap-0"
+  data-testid="x"
+/>
+`;
+
+exports[`DescriptionList > should render the row direction 1`] = `
+<dl
+  class="flex flex-row flex-wrap gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`DescriptionList > should render the sm gap 1`] = `
+<dl
+  class="flex flex-col gap-2"
+  data-testid="x"
+/>
+`;
+
+exports[`DescriptionList > should render the xl gap 1`] = `
+<dl
+  class="flex flex-col gap-10"
+  data-testid="x"
+/>
+`;
+
+exports[`DescriptionList > should render the xs gap 1`] = `
+<dl
+  class="flex flex-col gap-1"
+  data-testid="x"
+/>
+`;
+
+exports[`DescriptionList contract > should merge className with its own classes 1`] = `
+<dl
+  class="flex flex-col gap-4 custom"
+  data-testid="x"
+/>
+`;
+
+exports[`DescriptionTerm contract > should merge className with its own classes 1`] = `
+<dt
+  class="text-sm text-secondary custom"
+  data-testid="x"
+>
+  Year
+</dt>
+`;

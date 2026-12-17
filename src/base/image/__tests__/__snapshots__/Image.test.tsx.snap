@@ -1,0 +1,64 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Image > should render the 1/1 ratio 1`] = `
+<img
+  alt="A lake"
+  class="aspect-square w-full object-cover"
+  data-testid="x"
+  src="/lake.jpg"
+/>
+`;
+
+exports[`Image > should render the 3/2 ratio 1`] = `
+<img
+  alt="A lake"
+  class="aspect-3/2 w-full object-cover"
+  data-testid="x"
+  src="/lake.jpg"
+/>
+`;
+
+exports[`Image > should render the 4/3 ratio 1`] = `
+<img
+  alt="A lake"
+  class="aspect-4/3 w-full object-cover"
+  data-testid="x"
+  src="/lake.jpg"
+/>
+`;
+
+exports[`Image > should render the 16/9 ratio 1`] = `
+<img
+  alt="A lake"
+  class="aspect-16/9 w-full object-cover"
+  data-testid="x"
+  src="/lake.jpg"
+/>
+`;
+
+exports[`Image > should render the contain fit 1`] = `
+<img
+  alt="A lake"
+  class="object-contain"
+  data-testid="x"
+  src="/lake.jpg"
+/>
+`;
+
+exports[`Image > should render the cover fit 1`] = `
+<img
+  alt="A lake"
+  class="object-cover"
+  data-testid="x"
+  src="/lake.jpg"
+/>
+`;
+
+exports[`Image contract > should merge className with its own classes 1`] = `
+<img
+  alt="A lake"
+  class="object-cover custom"
+  data-testid="x"
+  src="/lake.jpg"
+/>
+`;

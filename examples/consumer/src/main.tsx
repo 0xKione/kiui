@@ -22,16 +22,51 @@ import { Link, type LinkVariant } from '@kiui/react/link';
 import { Stack, type StackGap } from '@kiui/react/stack';
 import { Tag, type TagColor } from '@kiui/react/tag';
 import { Text, type TextSize } from '@kiui/react/text';
+import { Grid, type GridMinChildWidth } from '@kiui/react/grid';
+import { Container, type ContainerSize } from '@kiui/react/container';
+import { Image, type ImageRatio } from '@kiui/react/image';
+import { Meter, type MeterProps } from '@kiui/react/meter';
+import { Code, Pre } from '@kiui/react/code';
+import {
+  Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow, TableScroll,
+  type TableCellProps,
+} from '@kiui/react/table';
+import {
+  DescriptionDetails, DescriptionList, DescriptionTerm, type DescriptionListDirection,
+} from '@kiui/react/description-list';
+import { Dialog, type DialogSize } from '@kiui/react/dialog';
+import { Disclosure, DisclosureSummary, type DisclosureProps } from '@kiui/react/disclosure';
+import { Status } from '@kiui/react/status';
+import { VisuallyHidden } from '@kiui/react/visually-hidden';
 import { announce, observeTracking, type TrackAction, type TrackEvent } from '@kiui/react/tracking';
 import {
   Box as GroupBox,
   Button as GroupButton,
+  Code as GroupCode,
+  Container as GroupContainer,
+  DescriptionDetails as GroupDescriptionDetails,
+  DescriptionList as GroupDescriptionList,
+  DescriptionTerm as GroupDescriptionTerm,
+  Dialog as GroupDialog,
+  Disclosure as GroupDisclosure,
+  DisclosureSummary as GroupDisclosureSummary,
+  Grid as GroupGrid,
   Icon as GroupIcon,
+  Image as GroupImage,
   Label as GroupLabel,
   Link as GroupLink,
+  Meter as GroupMeter,
+  Pre as GroupPre,
   Stack as GroupStack,
+  Status as GroupStatus,
+  Table as GroupTable,
+  TableBody as GroupTableBody,
+  TableCell as GroupTableCell,
+  TableRow as GroupTableRow,
+  TableScroll as GroupTableScroll,
   Tag as GroupTag,
   Text as GroupText,
+  VisuallyHidden as GroupVisuallyHidden,
 } from '@kiui/react/base';
 import {
   ButtonGroup as GroupButtonGroup,
@@ -70,6 +105,14 @@ const inputState: InputState = 'invalid';
 const textAreaResize: TextAreaResize = 'none';
 const selectSize: SelectSize = 'sm';
 const checkboxSize: CheckboxSize = 'lg';
+const gridWidth: GridMinChildWidth = 'xs';
+const containerSize: ContainerSize = 'xl';
+const imageRatio: ImageRatio = '16/9';
+const level: MeterProps = { 'aria-label': 'React', value: 4, max: 5, steps: 5 };
+const sizeCell: TableCellProps = { label: 'Size', children: '0 kB' };
+const detailsDirection: DescriptionListDirection = 'row';
+const dialogSize: DialogSize = 'sm';
+const faq: DisclosureProps = { name: 'faq', trackingId: 'consumer.faq' };
 const clearOnSubmit: FormProps['clearOnSubmit'] = true;
 const email: FormInputProps = { label: 'Email', name: 'email', type: 'email', error: 'Enter your email' };
 const bio: FormTextAreaProps = { label: 'Bio', name: 'bio', rows: 4 };
@@ -105,6 +148,30 @@ createRoot(document.getElementById('root')!).render(
     </ButtonGroup>
     <Card title="Plan" description="Billed monthly" padding={cardPadding} testId="plan">Card</Card>
 
+    <Container size={containerSize}>
+      <VisuallyHidden focusable><Link href="#main">Skip to content</Link></VisuallyHidden>
+      <Grid minChildWidth={gridWidth} gap="xl">
+        <Image src="/lake.jpg" alt="A lake" ratio={imageRatio} />
+        <Meter {...level} />
+        <Pre><Code>pnpm build</Code></Pre>
+        <Link href="/react" variant="pill" size="sm">React</Link>
+      </Grid>
+      <TableScroll aria-labelledby="sizes">
+        <Table>
+          <TableCaption id="sizes">Sizes</TableCaption>
+          <TableHead><TableRow><TableHeader>Option</TableHeader><TableHeader>Size</TableHeader></TableRow></TableHead>
+          <TableBody><TableRow><TableHeader scope="row">Dialog</TableHeader><TableCell {...sizeCell} /></TableRow></TableBody>
+          <TableFooter><TableRow><TableHeader scope="row">Total</TableHeader><TableCell>0 kB</TableCell></TableRow></TableFooter>
+        </Table>
+      </TableScroll>
+      <DescriptionList direction={detailsDirection}>
+        <Stack gap="xs"><DescriptionTerm>Year</DescriptionTerm><DescriptionDetails>2026</DescriptionDetails></Stack>
+      </DescriptionList>
+      <Dialog aria-label="Settings" size={dialogSize} open={false} onClose={() => {}}>Settings</Dialog>
+      <Disclosure {...faq}><DisclosureSummary>More</DisclosureSummary>Details</Disclosure>
+      <Status>Copied</Status>
+    </Container>
+
     <Form clearOnSubmit={clearOnSubmit} aria-label="Sign up">
       <Input aria-label="Search" state={inputState} />
       <TextArea aria-label="Notes" resize={textAreaResize} />
@@ -131,6 +198,23 @@ createRoot(document.getElementById('root')!).render(
         <GroupClickableText>Help</GroupClickableText>
       </GroupButtonGroup>
     </GroupCard>
+    <GroupContainer>
+      <GroupVisuallyHidden>Menu</GroupVisuallyHidden>
+      <GroupGrid columns={2}>
+        <GroupImage src="/lake.jpg" alt="" />
+        <GroupMeter aria-label="React" value={0.8} />
+        <GroupPre><GroupCode>pnpm build</GroupCode></GroupPre>
+      </GroupGrid>
+      <GroupTableScroll aria-label="Sizes">
+        <GroupTable><GroupTableBody><GroupTableRow><GroupTableCell>0 kB</GroupTableCell></GroupTableRow></GroupTableBody></GroupTable>
+      </GroupTableScroll>
+      <GroupDescriptionList>
+        <GroupDescriptionTerm>Year</GroupDescriptionTerm><GroupDescriptionDetails>2026</GroupDescriptionDetails>
+      </GroupDescriptionList>
+      <GroupDialog aria-label="Settings">Settings</GroupDialog>
+      <GroupDisclosure><GroupDisclosureSummary>More</GroupDisclosureSummary>Details</GroupDisclosure>
+      <GroupStatus visible>Copied</GroupStatus>
+    </GroupContainer>
     <GroupForm aria-label="Group form">
       <FormsLabel htmlFor="group-input">Name</FormsLabel>
       <GroupInput id="group-input" />

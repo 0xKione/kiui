@@ -7,14 +7,19 @@ import type { SizeLimitConfig } from 'size-limit';
 
 /** Each entry's own code: the measured size plus 20%, rounded up to 0.25 kB */
 const BUDGETS: Record<string, string> = {
-  base: '3.25 kB',
+  base: '5.25 kB',
   box: '0.5 kB',
   button: '1 kB',
   'button-group': '0.5 kB',
   card: '1.25 kB',
   checkbox: '0.5 kB',
   'clickable-text': '1.25 kB',
+  code: '0.5 kB',
   compositions: '3 kB',
+  container: '0.5 kB',
+  'description-list': '0.5 kB',
+  dialog: '1 kB',
+  disclosure: '0.5 kB',
   form: '0.5 kB',
   'form-checkbox': '1.75 kB',
   'form-field': '1.5 kB',
@@ -22,16 +27,22 @@ const BUDGETS: Record<string, string> = {
   'form-select': '1.75 kB',
   'form-text-area': '2 kB',
   forms: '2.5 kB',
+  grid: '0.5 kB',
   icon: '1 kB',
+  image: '0.5 kB',
   input: '0.75 kB',
   label: '0.75 kB',
   link: '1 kB',
+  meter: '0.75 kB',
   select: '0.75 kB',
   stack: '0.5 kB',
+  status: '0.25 kB',
+  table: '0.75 kB',
   tag: '0.5 kB',
   text: '0.75 kB',
   'text-area': '1 kB',
   tracking: '0.5 kB',
+  'visually-hidden': '0.25 kB',
 };
 
 const entries = globSync('dist/*/index.js', { cwd: import.meta.dirname }).map((file) => path.basename(path.dirname(file))).sort();

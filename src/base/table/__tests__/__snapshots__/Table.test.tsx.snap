@@ -1,0 +1,112 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Table contract > should merge className with its own classes 1`] = `
+<table
+  class="w-full text-start text-sm not-in-data-table-scroll:max-sm:block custom"
+  data-testid="x"
+  role="table"
+>
+  <tbody>
+    <tr>
+      <td>
+        0 kB
+      </td>
+    </tr>
+  </tbody>
+</table>
+`;
+
+exports[`TableBody contract > should merge className with its own classes 1`] = `
+<tbody
+  class="not-in-data-table-scroll:max-sm:block custom"
+  data-testid="x"
+  role="rowgroup"
+>
+  <tr>
+    <td>
+      0 kB
+    </td>
+  </tr>
+</tbody>
+`;
+
+exports[`TableCaption contract > should merge className with its own classes 1`] = `
+<caption
+  class="px-3 py-2 text-start font-medium text-secondary not-in-data-table-scroll:max-sm:block custom"
+  data-testid="x"
+>
+  Sizes
+</caption>
+`;
+
+exports[`TableCell contract > should merge className with its own classes 1`] = `
+<td
+  class="px-3 py-2 text-start align-top not-in-data-table-scroll:max-sm:py-1 not-in-data-table-scroll:max-sm:flow-root not-in-data-table-scroll:max-sm:cell-label custom"
+  data-testid="x"
+  role="cell"
+>
+  0 kB
+</td>
+`;
+
+exports[`TableFooter contract > should merge className with its own classes 1`] = `
+<tfoot
+  class="font-medium not-in-data-table-scroll:max-sm:block custom"
+  data-testid="x"
+  role="rowgroup"
+>
+  <tr>
+    <td>
+      0 kB
+    </td>
+  </tr>
+</tfoot>
+`;
+
+exports[`TableHead contract > should merge className with its own classes 1`] = `
+<thead
+  class="not-in-data-table-scroll:max-sm:sr-only custom"
+  data-testid="x"
+  role="rowgroup"
+>
+  <tr>
+    <td>
+      0 kB
+    </td>
+  </tr>
+</thead>
+`;
+
+exports[`TableHeader contract > should merge className with its own classes 1`] = `
+<th
+  class="px-3 py-2 text-start align-top not-in-data-table-scroll:max-sm:py-1 font-semibold not-in-data-table-scroll:max-sm:block custom"
+  data-testid="x"
+  role="columnheader"
+>
+  Size
+</th>
+`;
+
+exports[`TableRow contract > should merge className with its own classes 1`] = `
+<tr
+  class="border-b border-border not-in-data-table-scroll:max-sm:block not-in-data-table-scroll:max-sm:py-2 custom"
+  data-testid="x"
+  role="row"
+>
+  <td>
+    0 kB
+  </td>
+</tr>
+`;
+
+exports[`TableScroll contract > should merge className with its own classes 1`] = `
+<div
+  class="overflow-x-auto outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 custom"
+  data-table-scroll=""
+  data-testid="x"
+  role="region"
+  tabindex="0"
+>
+  A table
+</div>
+`;

@@ -52,13 +52,82 @@ Every component has its own path. Groups import several at once:
 | `@kiui/react/forms` | Everything for forms. Works with plain forms and any form library |
 | `@kiui/react/tracking` | `observeTracking` and `announce` |
 
+## Build a page
+
+`Container` centers the content and adds side padding, `Grid` makes columns, and `Stack` spaces things out:
+
+```tsx
+import { Container, Grid, Image, Link, Stack, Text } from '@kiui/react/base';
+
+export const Projects = () => (
+  <Container size="xl">
+    <Stack gap="xl">
+      <Text level={1}>Projects</Text>
+      <Grid minChildWidth="xs" gap="lg">
+        <Stack gap="sm">
+          <Image src="/lake.jpg" alt="The lake map, zoomed in" ratio="16/9" />
+          <Link href="/projects/lake">Lake map</Link>
+        </Stack>
+      </Grid>
+    </Stack>
+  </Container>
+);
+```
+
+`minChildWidth` fits as many columns as it can, down to one on a phone. `columns` is the same on every screen. The side padding is the `--spacing-gutter` token, so your theme can change it, and `px-gutter` lines up anything outside a Container.
+
+### Tables
+
+Below 640px, each row of a `Table` stacks into a block. Give every `TableCell` a `label`, the name of its column, because the header row is hidden there:
+
+```tsx
+<TableRow>
+  <TableHeader scope="row">Native dialog</TableHeader>
+  <TableCell label="Size">0 kB</TableCell>
+</TableRow>
+```
+
+For a table with many columns, or one that people compare across rows, wrap it in a `TableScroll` instead. It never stacks, and scrolls sideways when it doesn't fit. Name it after the table's caption:
+
+```tsx
+<TableScroll aria-labelledby="sizes">
+  <Table>
+    <TableCaption id="sizes">Bundle sizes</TableCaption>
+    …
+  </Table>
+</TableScroll>
+```
+
+### Dialogs
+
+```tsx
+'use client';
+import { useState } from 'react';
+import { Button, Dialog, Text } from '@kiui/react/base';
+
+export const About = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>About</Button>
+      <Dialog aria-labelledby="about" open={open} onClose={() => setOpen(false)}>
+        <Text id="about" level={2}>About this site</Text>
+        <Button onClick={() => setOpen(false)}>Close</Button>
+      </Dialog>
+    </>
+  );
+};
+```
+
+Escape and a click outside close it, and `onClose` tells your app. Pass `closeOnBackdropClick={false}` if a stray click would lose someone's work. Close one Dialog before opening another: nesting them isn't supported.
+
 ## How it's organized
 
 KiUI has two layers, and your app is the third:
 
 | Layer | What it is | Examples |
 |---|---|---|
-| **Base** | A building block: one element, with KiUI's look | Button, Input, Text, Stack |
+| **Base** | A building block: one element, with KiUI's look | Button, Input, Text, Stack, Dialog |
 | **Composition** | Base components combined to solve a general pattern, for any product | FormInput, Card, ButtonGroup |
 | **Your app** | Anything that knows your product: its data, wording or rules | PricingCard, LoginForm |
 
@@ -66,7 +135,7 @@ Start with a composition if one fits, and use base components if none does. Buil
 
 ## Next.js
 
-Components work in server components with no extra setup. The ones that need the browser, such as Button and Form, are already marked `'use client'`.
+Components work in server components with no extra setup. The ones that need the browser, such as Button, Form and Dialog, are already marked `'use client'`.
 
 `FormField` is the exception. It takes a function as its child, so use it in a file that starts with `'use client'`. FormInput and the other fields don't need that.
 
@@ -159,7 +228,7 @@ import { observeTracking } from '@kiui/react/tracking';
 const stop = observeTracking(document, (event) => analytics.track(event.id, event));
 ```
 
-It reports clicks, changes and submits. It never reads what someone typed.
+It reports clicks, changes and submits, and a Disclosure that opens. It never reads what someone typed.
 
 ## Versions
 
