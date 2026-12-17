@@ -1,0 +1,20 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Code contract > should merge className with its own classes 1`] = `
+<code
+  class="rounded-sm bg-surface-sunken px-1 py-0.5 font-mono in-[pre]:bg-transparent in-[pre]:p-0 custom"
+  data-testid="x"
+>
+  pnpm build
+</code>
+`;
+
+exports[`Pre contract > should merge className with its own classes 1`] = `
+<pre
+  class="overflow-x-auto rounded-md bg-surface-sunken p-4 font-mono text-sm outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 custom"
+  data-testid="x"
+  tabindex="0"
+>
+  pnpm build
+</pre>
+`;

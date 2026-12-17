@@ -93,6 +93,23 @@ describe.each(themes)('the %s theme', (_, theme) => {
     expect(tooLow(4.5, pairs)).toEqual([]);
   });
 
+  it("should give Meter's fill 3:1 on its track", () => {
+    const pairs = tones.map(([name, tone]): [string, number] => {
+      const vars = { ...theme, ...tone };
+      return [`${name} on muted`, contrast(textToken('tone', vars), token('muted', vars))];
+    });
+    expect(tooLow(3, pairs)).toEqual([]);
+  });
+
+  // In a DescriptionList or a stacked Table, on any surface
+  it('should give secondary text 4.5:1 on each surface', () => {
+    const pairs = SURFACES.map((surface): [string, number] => [
+      `secondary on ${surface}`,
+      contrast(token('secondary', theme), token(surface, theme)),
+    ]);
+    expect(tooLow(4.5, pairs)).toEqual([]);
+  });
+
   it('should give control borders 3:1 on the page and on a surface', () => {
     const pairs = ['background', 'surface'].map((surface): [string, number] => [
       `input on ${surface}`,

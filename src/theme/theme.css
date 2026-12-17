@@ -17,6 +17,7 @@
   --color-surface: var(--color-background);
   --color-surface-raised: var(--color-surface);
   --color-surface-sunken: color-mix(in oklab, var(--color-background) 97%, var(--color-primary));
+  --color-overlay: oklch(0 0 0 / 0.5); /* dims the page behind a Dialog */
 
   /*
    * Neutrals: Tailwind's neutral-800, 600 and 400. primary and secondary meet WCAG AA as text.
@@ -105,6 +106,7 @@
   --text-color-tone: var(--text-color-brand-primary);
   --text-color-tone-hover: var(--text-color-brand-primary-hover);
 
+  --spacing-gutter: clamp(1rem, 4vw, 2rem); /* the page's side padding, which grows with the screen */
   --radius-md: 0.5rem;
   --font-sans: system-ui, sans-serif;
 }
@@ -219,4 +221,70 @@
   background-position: right 1rem center, right 0.6875rem center;
   background-size: 0.3125rem 0.3125rem;
   background-repeat: no-repeat;
+}
+
+/*
+ * As many equal columns as fit, each at least a container size wide: grid-fit-xs.
+ * The min() lets a column shrink on a screen narrower than that, so the page never scrolls sideways
+ */
+@utility grid-fit-* {
+  grid-template-columns: repeat(auto-fit, minmax(min(--value(--container-*), 100%), 1fr));
+}
+
+/* On a Dialog: the page behind doesn't scroll while it's open */
+@utility scroll-lock {
+  :root:has(&:modal) {
+    overflow: hidden;
+  }
+}
+
+/*
+ * Meter's fill, drawn in its text color and as wide as --meter-value. High contrast mode replaces
+ * background colors, so there it uses the system's text color, with an outline for the track
+ */
+@utility meter-bar {
+  overflow: hidden;
+  &::before {
+    content: "";
+    display: block;
+    block-size: 100%;
+    inline-size: var(--meter-value);
+    background-color: currentColor;
+  }
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+    &::before {
+      background-color: CanvasText;
+    }
+  }
+}
+
+/* Cuts a Meter into --meter-steps equal parts. A whole number of steps always ends inside a gap */
+@utility meter-steps {
+  --meter-gap: --spacing(0.5);
+  --meter-step: calc((100% + var(--meter-gap)) / var(--meter-steps));
+  mask-image: repeating-linear-gradient(
+    to right,
+    black 0 calc(var(--meter-step) - var(--meter-gap)),
+    transparent 0 var(--meter-step)
+  );
+}
+
+/*
+ * A stacked table cell's column name, from data-label, beside its value. The empty alt text keeps it
+ * from being read twice, because the column header already names the cell. Older browsers use the
+ * first content line
+ */
+@utility cell-label {
+  &[data-label] {
+    padding-inline-start: --spacing(35);
+  }
+  &[data-label]::before {
+    content: attr(data-label);
+    content: attr(data-label) / "";
+    float: inline-start;
+    inline-size: --spacing(28);
+    margin-inline-start: --spacing(-32);
+    color: var(--color-secondary);
+  }
 }

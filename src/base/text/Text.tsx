@@ -27,6 +27,7 @@ export const textVariants = cva('', {
       warning: 'text-warning',
       danger: 'text-danger',
     },
+    family: { sans: 'font-sans', mono: 'font-mono' }, // without one, text inherits
     // After size, so cn() lets an explicit weight replace the size's own
     weight: { normal: 'font-normal', medium: 'font-medium', semibold: 'font-semibold', bold: 'font-bold' },
   },
@@ -36,6 +37,7 @@ export const textVariants = cva('', {
 export type TextVariants = VariantProps<typeof textVariants>;
 export type TextSize = NonNullable<TextVariants['size']>;
 export type TextColor = NonNullable<TextVariants['color']>;
+export type TextFamily = NonNullable<TextVariants['family']>;
 export type TextWeight = NonNullable<TextVariants['weight']>;
 export type TextLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -66,11 +68,11 @@ export type TextProps = Omit<React.ComponentProps<'p'>, 'ref' | 'color'> &
   );
 
 export const Text = ({
-  asChild, level, size, color, weight, className, testId, trackingId, ...rest
+  asChild, level, size, color, family, weight, className, testId, trackingId, ...rest
 }: TextProps) => {
   // ElementType, because one ref type can't match p, h1–h6 and Slot at once
   const Comp = (asChild ? Slot : level ? `h${level}` : 'p') as React.ElementType;
   const defaults = level ? levelDefaults[level] : undefined;
-  const look = textVariants({ size: size ?? defaults?.size, color, weight: weight ?? defaults?.weight });
+  const look = textVariants({ size: size ?? defaults?.size, color, family, weight: weight ?? defaults?.weight });
   return <Comp className={cn(look, className)} {...dataIds({ testId, trackingId })} {...rest} />;
 };

@@ -99,17 +99,6 @@ export const Inherited: Story = {
   ),
 };
 
-// The button needs the name here, because the icon inside it is hidden from screen readers
-export const IconOnlyButton: Story = {
-  name: 'Icon-only button',
-  parameters: { controls: { disable: true } },
-  render: () => (
-    <Button variant="ghost" color="primary" size="md" aria-label="Close">
-      <Icon type="close" />
-    </Button>
-  ),
-};
-
 export const FromReactIcons: Story = {
   name: 'From react-icons',
   parameters: { controls: { disable: true } },

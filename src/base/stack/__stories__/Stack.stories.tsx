@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, type StackAlign, type StackDirection, type StackGap, type StackPadding } from '../Stack';
 
 const directions: StackDirection[] = ['column', 'row'];
-const gaps: StackGap[] = ['none', 'xs', 'sm', 'md', 'lg'];
+const gaps: StackGap[] = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'];
 const aligns: StackAlign[] = ['start', 'center', 'end', 'stretch', 'baseline'];
-const paddings: StackPadding[] = ['none', 'sm', 'md', 'lg'];
+const paddings: StackPadding[] = ['none', 'sm', 'md', 'lg', 'xl', '2xl'];
 
 // Different text sizes, so every align value looks different
 const items = [
@@ -19,6 +19,7 @@ const meta = {
   args: { children: items },
   argTypes: {
     direction: { control: 'select', options: directions },
+    wrap: { control: 'boolean' },
     gap: { control: 'select', options: gaps },
     align: { control: 'select', options: aligns },
     padding: { control: 'select', options: paddings },
@@ -54,6 +55,10 @@ export const AllVariants: Story = {
           <Stack direction="row" align={align}>{items}</Stack>
         </div>
       ))}
+      <div className="grid gap-2">
+        <span className="text-sm text-secondary">wrap</span>
+        <Stack direction="row" wrap className="w-32">{items}</Stack>
+      </div>
       {paddings.map((padding) => (
         <div key={padding} className="grid gap-2">
           <span className="text-sm text-secondary">padding {padding}</span>

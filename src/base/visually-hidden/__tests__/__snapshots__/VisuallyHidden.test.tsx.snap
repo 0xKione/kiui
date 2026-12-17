@@ -1,0 +1,24 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`VisuallyHidden > should render when focusable 1`] = `
+<span
+  class="sr-only focus-within:not-sr-only"
+  data-testid="x"
+>
+  <a
+    href="#main"
+  >
+    Skip to content
+  </a>
+</span>
+`;
+
+exports[`VisuallyHidden contract > should merge className with its own classes 1`] = `
+<span
+  class="sr-only custom"
+  data-testid="x"
+  role="note"
+>
+  Menu
+</span>
+`;

@@ -210,9 +210,27 @@ exports[`Text > should render the link color 1`] = `
 </p>
 `;
 
+exports[`Text > should render the mono family 1`] = `
+<p
+  class="text-base font-normal font-mono"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
 exports[`Text > should render the primary color 1`] = `
 <p
   class="text-base font-normal text-primary"
+  data-testid="x"
+>
+  Copy
+</p>
+`;
+
+exports[`Text > should render the sans family 1`] = `
+<p
+  class="text-base font-normal font-sans"
   data-testid="x"
 >
   Copy

@@ -2,13 +2,14 @@ import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
-import { Text, type TextLevel, type TextSize, type TextColor, type TextWeight } from '../Text';
+import { Text, type TextLevel, type TextSize, type TextColor, type TextFamily, type TextWeight } from '../Text';
 
 const sizes: TextSize[] = ['caption', 'body', 'subtitle', 'title', 'headline', 'display'];
 const colors: TextColor[] = [
   'default', 'primary', 'secondary', 'tertiary', 'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'link',
   'confirm', 'warning', 'danger',
 ];
+const families: TextFamily[] = ['sans', 'mono'];
 const weights: TextWeight[] = ['normal', 'medium', 'semibold', 'bold'];
 const levels: TextLevel[] = [1, 2, 3, 4, 5, 6];
 
@@ -23,6 +24,11 @@ describe('Text', () => {
 
   it.each(colors)('should render the %s color', async (color) => {
     render(<Text color={color} testId="x">Copy</Text>);
+    expect(await screen.findByTestId('x')).toMatchSnapshot();
+  });
+
+  it.each(families)('should render the %s family', async (family) => {
+    render(<Text family={family} testId="x">Copy</Text>);
     expect(await screen.findByTestId('x')).toMatchSnapshot();
   });
 

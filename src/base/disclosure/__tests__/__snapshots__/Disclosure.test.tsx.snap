@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Disclosure contract > should merge className with its own classes 1`] = `
+<details
+  class="custom"
+  data-testid="x"
+>
+  <summary
+    class="cursor-pointer font-medium outline-ring focus-visible:outline-2 focus-visible:outline-offset-2"
+  >
+    More
+  </summary>
+</details>
+`;
+
+exports[`DisclosureSummary contract > should merge className with its own classes 1`] = `
+<summary
+  class="cursor-pointer font-medium outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 custom"
+  data-testid="x"
+>
+  More
+</summary>
+`;

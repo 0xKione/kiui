@@ -1,0 +1,36 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Dialog > should render the lg size 1`] = `
+<dialog
+  aria-label="Settings"
+  class="m-auto w-full overflow-y-auto rounded-md border border-border bg-surface-raised p-6 text-primary scroll-lock backdrop:bg-overlay max-w-2xl"
+  data-testid="x"
+/>
+`;
+
+exports[`Dialog > should render the md size 1`] = `
+<dialog
+  aria-label="Settings"
+  class="m-auto w-full overflow-y-auto rounded-md border border-border bg-surface-raised p-6 text-primary scroll-lock backdrop:bg-overlay max-w-lg"
+  data-testid="x"
+/>
+`;
+
+exports[`Dialog > should render the sm size 1`] = `
+<dialog
+  aria-label="Settings"
+  class="m-auto w-full overflow-y-auto rounded-md border border-border bg-surface-raised p-6 text-primary scroll-lock backdrop:bg-overlay max-w-sm"
+  data-testid="x"
+/>
+`;
+
+exports[`Dialog contract > should merge className with its own classes 1`] = `
+<dialog
+  aria-label="Settings"
+  class="m-auto w-full overflow-y-auto rounded-md border border-border bg-surface-raised p-6 text-primary scroll-lock backdrop:bg-overlay max-w-lg custom"
+  data-testid="x"
+  open=""
+>
+  Content
+</dialog>
+`;

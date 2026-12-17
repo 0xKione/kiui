@@ -60,13 +60,16 @@ describe('cn', () => {
     expect(kiuiClasses.filter((cls) => !knows(cn, cls))).toEqual([]);
   });
 
-  it('should merge a caller class into a KiUI class the way the full tailwind-merge does', () => {
+  it('should have enough caller classes to compare with', () => {
     expect(callerClasses.length).toBeGreaterThan(1000);
-    const different = kiuiClasses.flatMap((own) =>
-      callerClasses
-        .map((caller) => `${own} ${/^.*:/.exec(own)?.[0] ?? ''}${caller}`)
-        .filter((classes) => cn(classes) !== twMerge(classes)),
-    );
+  });
+
+  // One test for each class, so a failure names it and lists only its own pairs
+  it.each(kiuiClasses)('should let a caller class replace %s the way the full tailwind-merge does', (own) => {
+    const variant = /^.*:/.exec(own)?.[0] ?? '';
+    const different = callerClasses
+      .map((caller) => `${own} ${variant}${caller}`)
+      .filter((classes) => cn(classes) !== twMerge(classes));
     expect(different).toEqual([]);
   });
 
@@ -74,7 +77,13 @@ describe('cn', () => {
     expect(cn('bg-tone tone-brand-primary', 'tone-danger')).toBe('bg-tone tone-danger');
   });
 
+  // tailwind-merge doesn't know KiUI's grid-fit-*, so the tests above can't cover it
+  it('should let grid-fit and grid-cols replace each other', () => {
+    expect(cn('grid-fit-xs', 'grid-cols-3')).toBe('grid-cols-3');
+    expect(cn('grid-cols-3', 'grid-fit-xs')).toBe('grid-fit-xs');
+  });
+
   it("should replace a size from Tailwind's scale with one from an app's theme", () => {
-    expect(cn('p-4', 'p-gutter')).toBe('p-gutter');
+    expect(cn('p-4', 'p-page')).toBe('p-page');
   });
 });

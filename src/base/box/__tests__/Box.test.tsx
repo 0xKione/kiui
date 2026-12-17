@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { itHonorsTheBaseContract } from '../../../../test-utils/base-contract';
 import { Box, type BoxPadding } from '../Box';
 
-const paddings: BoxPadding[] = ['none', 'sm', 'md', 'lg'];
+const paddings: BoxPadding[] = ['none', 'sm', 'md', 'lg', 'xl', '2xl'];
 
 itHonorsTheBaseContract('Box', Box, 'div', { role: 'group' });
 

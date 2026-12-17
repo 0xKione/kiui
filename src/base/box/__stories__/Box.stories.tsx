@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box, type BoxPadding } from '../Box';
 
-const paddings: BoxPadding[] = ['none', 'sm', 'md', 'lg'];
+const paddings: BoxPadding[] = ['none', 'sm', 'md', 'lg', 'xl', '2xl'];
 
 const meta = {
   title: 'Base/Box',

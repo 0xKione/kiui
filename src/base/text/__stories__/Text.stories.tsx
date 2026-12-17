@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Text, type TextLevel, type TextSize, type TextColor, type TextWeight } from '../Text';
+import { Text, type TextLevel, type TextSize, type TextColor, type TextFamily, type TextWeight } from '../Text';
 
 const sizes: TextSize[] = ['caption', 'body', 'subtitle', 'title', 'headline', 'display'];
 const colors: TextColor[] = [
   'default', 'primary', 'secondary', 'tertiary', 'brand-primary', 'brand-secondary', 'brand-tertiary', 'brand-accent', 'link',
   'confirm', 'warning', 'danger',
 ];
+const families: TextFamily[] = ['sans', 'mono'];
 const weights: TextWeight[] = ['normal', 'medium', 'semibold', 'bold'];
 const levels: TextLevel[] = [1, 2, 3, 4, 5, 6];
 
@@ -16,6 +17,7 @@ const meta = {
   argTypes: {
     size: { control: 'select', options: sizes },
     color: { control: 'select', options: colors },
+    family: { control: 'select', options: families },
     weight: { control: 'select', options: weights },
     level: { control: 'select', options: levels },
     asChild: { control: false },
@@ -47,6 +49,13 @@ export const AllVariants: Story = {
         {colors.map((color) => (
           <Text key={color} color={color}>
             {color}
+          </Text>
+        ))}
+      </div>
+      <div className="grid gap-2">
+        {families.map((family) => (
+          <Text key={family} family={family}>
+            {family}
           </Text>
         ))}
       </div>

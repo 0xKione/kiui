@@ -14,7 +14,7 @@ const meta = {
   component: Link,
   args: { href: '#pricing', children: 'See pricing' },
   argTypes: {
-    variant: { control: 'select', options: [...textVariants, ...buttonVariants] },
+    variant: { control: 'select', options: [...textVariants, 'pill', ...buttonVariants] },
     color: { control: 'select', options: colors },
     size: { control: 'select', options: sizes },
     href: { control: 'text' },
@@ -37,7 +37,7 @@ export const AllVariants: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="grid grid-cols-[repeat(2,max-content)] items-center gap-x-6 gap-y-3">
-      {[...textVariants, ...buttonVariants].flatMap((variant) => [
+      {[...textVariants, 'pill' as const, ...buttonVariants].flatMap((variant) => [
         <Link key={variant} href="#pricing" variant={variant}>
           {variant}
         </Link>,
@@ -45,6 +45,22 @@ export const AllVariants: Story = {
           {variant} disabled
         </Link>,
       ])}
+    </div>
+  ),
+};
+
+// Link chips. Hover makes the border solid, and Tab shows the focus ring
+export const Pills: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="grid gap-4">
+      {sizes.map((size) => (
+        <div key={size} className="flex flex-wrap items-center gap-2">
+          {colors.map((color) => (
+            <Link key={color} href="#skills" variant="pill" color={color} size={size}>{color}</Link>
+          ))}
+        </div>
+      ))}
     </div>
   ),
 };

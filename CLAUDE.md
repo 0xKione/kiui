@@ -40,9 +40,12 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - `src/forms/`: re-exports only
 - `src/theme/`: self-contained
 - `src/tracking/`: uses only `src/core/track.ts`, which imports nothing, so `@kiui/react/tracking` has no dependencies. React code for tracking goes in `src/core/track-change.ts`
+- Related parts share one folder and file, such as `table/Table.tsx`, with full names: `TableRow`, not `Row`.
 - Write components as arrow functions: `export const Button = ({ … }: ButtonProps) => …`. Use a block body only when there's something before the `return`.
 - A component that uses a hook, an event handler or a function as a child starts with `'use client';`, so it works on a Next.js server page. Display-only components leave it out. `use-client.test.ts` checks both, and `check:client` checks that the build keeps it.
 - A client component's `cva()` goes in `variants.ts` beside it, because a server component can't call what a `'use client'` file exports.
+- What `cva()` can't hold goes in `theme.css` as an `@utility`, such as `grid-fit-*` or `meter-bar`.
+- A component that needs a name for screen readers, such as Dialog or Meter, uses the `AccessibleName` type.
 - Use relative imports in `src/`. `@kiui/react/*` is for apps.
 - Layers only import downward. `kiui/layer-boundaries` enforces this; its allow-list is `LAYER_ALLOWS` in `tooling/oxlint/kiui-plugin.ts`.
 - Group `index.ts` files and everything in `src/forms/` only re-export (`export * from`, `export { … } from`).
@@ -51,12 +54,13 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - `text-danger` is a readable version of `bg-danger`, not the same shade. `text-*` classes use `--text-color-*` from `theme.css` when there is one, and every other class uses `--color-*`. A new color needs both.
 - Panels use `bg-surface`, not `bg-background`.
 - A theme goes on `<html>`, never on part of a page, because derived tokens are worked out there. `theme.test.ts` checks contrast in the light, dark and Acme themes. The README and `.storybook/themes.css` hold the same dark theme, so change both.
-- `cn()` only knows the Tailwind class groups in `src/core/merge-config.ts`. A utility that's new to KiUI may need its group added there, and `cn.test.ts` fails until it is.
+- `cn()` only knows the Tailwind class groups in `src/core/merge-config.ts`. A utility that's new to KiUI may need its group added there, and `cn.test.ts` fails until it is. It can't see KiUI's own utilities, such as `grid-fit-*`, so test those there by hand.
 - A new export path needs a size budget in `.size-limit.ts`. `pnpm check:size` fails without one. Raise a budget only in the PR that needs it, with the reason in its description.
 
 ## Naming
 - Component files are PascalCase, folders lowercase: `button/Button.tsx`, `button/__tests__/Button.test.tsx`, `button/__stories__/Button.stories.tsx`.
 - Stories must be named `*.stories.tsx`. Storybook only builds prop tables for that name.
+- A story under Base shows what that one component does. It can use other components only when that takes them, such as a button that opens a Dialog. A combination, such as a Label with an Input, belongs in a composition's stories.
 - Use "base" and "compositions" in code and tests, not "primitive" or "pattern".
 
 ## Comments
@@ -72,7 +76,7 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - Write component tests as `async` and query with `findBy*`, not `getBy*`.
 - Assert that something is absent with `queryBy*`: `expect(screen.queryByRole('alert')).toBeNull()`
 - Never assert on CSS: no `toHaveClass`, `toHaveStyle` or class-string checks on rendered elements. Cover styling with a snapshot (`toMatchSnapshot()`).
-- Every base component runs `itHonorsTheBaseContract` from `test-utils/base-contract.tsx`. Elements with no implicit role (`div`, `p`, `span`) pass one in `props`, because axe rejects `aria-label` without a role.
+- Every base component runs `itHonorsTheBaseContract` from `test-utils/base-contract.tsx`. Elements with no implicit role (`div`, `p`, `span`) pass one in `props`, because axe rejects `aria-label` without a role. A part that's only valid inside another element, such as a `td`, passes a `wrapper`.
 - Every form control also runs `itHonorsTheFormContract` from `test-utils/form-contract.tsx`, and every `Form*` composition runs `itHonorsTheFieldContract` from `test-utils/field-contract.tsx`. FormField is the exception: it wraps any control, so it has its own tests.
 
 ## Git
@@ -80,3 +84,4 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - Each change that ships to users gets a changeset (`pnpm changeset`).
 - `1.0.0` is planned for Phase 10. Until then, a breaking change gets a minor changeset, never a major one, because a major would release `1.0.0`.
 - Don't merge the "Version Packages" PR unless asked: merging it publishes to npm.
+- `main` takes a PR only once `test` and `verify` pass. GitHub doesn't run them on the "Version Packages" PR, because its own bot opens it. To start them, someone has to close and reopen that PR.

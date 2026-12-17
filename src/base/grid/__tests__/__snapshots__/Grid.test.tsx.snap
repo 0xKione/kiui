@@ -1,0 +1,149 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Grid > should fit columns at least 2xs wide 1`] = `
+<div
+  class="grid grid-fit-2xs gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should fit columns at least 3xs wide 1`] = `
+<div
+  class="grid grid-fit-3xs gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should fit columns at least lg wide 1`] = `
+<div
+  class="grid grid-fit-lg gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should fit columns at least md wide 1`] = `
+<div
+  class="grid grid-fit-md gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should fit columns at least sm wide 1`] = `
+<div
+  class="grid grid-fit-sm gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should fit columns at least xs wide 1`] = `
+<div
+  class="grid grid-fit-xs gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render 1 columns 1`] = `
+<div
+  class="grid grid-cols-1 gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render 2 columns 1`] = `
+<div
+  class="grid grid-cols-2 gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render 3 columns 1`] = `
+<div
+  class="grid grid-cols-3 gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render 4 columns 1`] = `
+<div
+  class="grid grid-cols-4 gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render 5 columns 1`] = `
+<div
+  class="grid grid-cols-5 gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render 6 columns 1`] = `
+<div
+  class="grid grid-cols-6 gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render 12 columns 1`] = `
+<div
+  class="grid grid-cols-12 gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render the 2xl gap 1`] = `
+<div
+  class="grid grid-cols-1 gap-20"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render the lg gap 1`] = `
+<div
+  class="grid grid-cols-1 gap-6"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render the md gap 1`] = `
+<div
+  class="grid grid-cols-1 gap-4"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render the none gap 1`] = `
+<div
+  class="grid grid-cols-1 gap-0"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render the sm gap 1`] = `
+<div
+  class="grid grid-cols-1 gap-2"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render the xl gap 1`] = `
+<div
+  class="grid grid-cols-1 gap-10"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid > should render the xs gap 1`] = `
+<div
+  class="grid grid-cols-1 gap-1"
+  data-testid="x"
+/>
+`;
+
+exports[`Grid contract > should merge className with its own classes 1`] = `
+<div
+  class="grid grid-cols-1 gap-4 custom"
+  data-testid="x"
+  role="group"
+/>
+`;

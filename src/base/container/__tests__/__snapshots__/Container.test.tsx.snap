@@ -1,0 +1,44 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Container > should render the full size 1`] = `
+<div
+  class="mx-auto w-full px-gutter max-w-none"
+  data-testid="x"
+/>
+`;
+
+exports[`Container > should render the lg size 1`] = `
+<div
+  class="mx-auto w-full px-gutter max-w-screen-lg"
+  data-testid="x"
+/>
+`;
+
+exports[`Container > should render the md size 1`] = `
+<div
+  class="mx-auto w-full px-gutter max-w-screen-md"
+  data-testid="x"
+/>
+`;
+
+exports[`Container > should render the sm size 1`] = `
+<div
+  class="mx-auto w-full px-gutter max-w-screen-sm"
+  data-testid="x"
+/>
+`;
+
+exports[`Container > should render the xl size 1`] = `
+<div
+  class="mx-auto w-full px-gutter max-w-screen-xl"
+  data-testid="x"
+/>
+`;
+
+exports[`Container contract > should merge className with its own classes 1`] = `
+<div
+  class="mx-auto w-full px-gutter max-w-screen-lg custom"
+  data-testid="x"
+  role="group"
+/>
+`;

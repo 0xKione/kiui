@@ -131,6 +131,16 @@ exports[`Link > should render the inline variant 1`] = `
 </a>
 `;
 
+exports[`Link > should render the lg size as a pill, in its color 1`] = `
+<a
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono font-medium text-tone tone-confirm px-4 py-2 text-sm underline-offset-4 outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 min-h-6 transition-colors hover:border-tone"
+  data-testid="x"
+  href="/react"
+>
+  React
+</a>
+`;
+
 exports[`Link > should render the lg size on a button variant 1`] = `
 <a
   class="inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 bg-tone text-tone-foreground hover:bg-tone-hover tone-brand-primary h-12 px-6 text-lg"
@@ -138,6 +148,16 @@ exports[`Link > should render the lg size on a button variant 1`] = `
   href="/pricing"
 >
   Pricing
+</a>
+`;
+
+exports[`Link > should render the md size as a pill, in its color 1`] = `
+<a
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-confirm px-3 py-1.5 underline-offset-4 outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 min-h-6 transition-colors hover:border-tone"
+  data-testid="x"
+  href="/react"
+>
+  React
 </a>
 `;
 
@@ -158,6 +178,26 @@ exports[`Link > should render the outline variant 1`] = `
   href="/pricing"
 >
   Pricing
+</a>
+`;
+
+exports[`Link > should render the pill variant 1`] = `
+<a
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-brand-primary px-3 py-1.5 underline-offset-4 outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 min-h-6 transition-colors hover:border-tone"
+  data-testid="x"
+  href="/pricing"
+>
+  Pricing
+</a>
+`;
+
+exports[`Link > should render the sm size as a pill, in its color 1`] = `
+<a
+  class="inline-flex items-center gap-1 rounded-full border border-tone/30 bg-tone/5 font-mono text-xs font-medium text-tone tone-confirm px-2 py-0.5 underline-offset-4 outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 min-h-6 transition-colors hover:border-tone"
+  data-testid="x"
+  href="/react"
+>
+  React
 </a>
 `;
 

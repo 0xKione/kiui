@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { announce } from './track';
 
 /** Fills an object ref or calls a callback ref, and returns what undoes it */
-const setRef = <T>(ref: React.Ref<T> | undefined, value: T): (() => void) => {
+export const setRef = <T>(ref: React.Ref<T> | undefined, value: T): (() => void) => {
   if (typeof ref === 'function') {
     const cleanup = ref(value);
     return typeof cleanup === 'function' ? cleanup : () => ref(null);
