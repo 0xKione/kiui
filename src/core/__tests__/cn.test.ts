@@ -60,14 +60,16 @@ describe('cn', () => {
     expect(kiuiClasses.filter((cls) => !knows(cn, cls))).toEqual([]);
   });
 
-  // Every KiUI class against every caller class, so it grows with each component. CI is past the default 5 seconds
-  it('should merge a caller class into a KiUI class the way the full tailwind-merge does', { timeout: 30_000 }, () => {
+  it('should have enough caller classes to compare with', () => {
     expect(callerClasses.length).toBeGreaterThan(1000);
-    const different = kiuiClasses.flatMap((own) =>
-      callerClasses
-        .map((caller) => `${own} ${/^.*:/.exec(own)?.[0] ?? ''}${caller}`)
-        .filter((classes) => cn(classes) !== twMerge(classes)),
-    );
+  });
+
+  // One test for each class, so a failure names it and lists only its own pairs
+  it.each(kiuiClasses)('should let a caller class replace %s the way the full tailwind-merge does', (own) => {
+    const variant = /^.*:/.exec(own)?.[0] ?? '';
+    const different = callerClasses
+      .map((caller) => `${own} ${variant}${caller}`)
+      .filter((classes) => cn(classes) !== twMerge(classes));
     expect(different).toEqual([]);
   });
 
