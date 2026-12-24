@@ -17,6 +17,8 @@ jobs:
       contents: write
       pull-requests: write
       id-token: write
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -38,3 +40,13 @@ jobs:
       - name: Install the released version from npm
         if: steps.changesets.outputs.has-changesets == 'false'
         run: KIUI_VERSION=$(node -p "require('./package.json').version") pnpm check:consumer:npm
+
+  # Only after a publish, so Storybook never shows what isn't on npm yet
+  storybook:
+    needs: release
+    if: needs.release.outputs.published == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/storybook.yml
