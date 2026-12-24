@@ -2,6 +2,8 @@
 
 A React component library that stays close to HTML. Each base component renders one element, takes that element's native props, and is styled with Tailwind v4 theme tokens.
 
+See every component, with its variants and props, in [Storybook](https://0xkione.github.io/kiui/).
+
 ## Install
 
 ```bash
