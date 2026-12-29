@@ -63,10 +63,14 @@ const BUDGETS: Record<string, string> = {
 const entries = globSync(['dist/*/index.js', 'dist/test-utils/*/index.js'], { cwd: import.meta.dirname })
   .map((file) => path.relative('dist', path.dirname(file)).split(path.sep).join('/'))
   .sort();
-if (entries.length === 0) throw new Error('dist/ is empty: run pnpm build first');
+if (entries.length === 0) {
+  throw new Error('dist/ is empty: run pnpm build first');
+}
 
 const missing = entries.filter((entry) => !(entry in BUDGETS));
-if (missing.length > 0) throw new Error(`No size budget for ${missing.join(', ')}: add one to BUDGETS in .size-limit.ts`);
+if (missing.length > 0) {
+  throw new Error(`No size budget for ${missing.join(', ')}: add one to BUDGETS in .size-limit.ts`);
+}
 
 // cn() has its own budget below, so entries leave it out
 const sharedFile = /\/core\/cn\.js$/;

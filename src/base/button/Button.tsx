@@ -16,7 +16,9 @@ export const Button = ({
     {...rest}
     onClick={(event) => {
       onClick?.(event);
-      if (trackingId) announce(event.currentTarget, 'click');
+      if (trackingId) {
+        announce(event.currentTarget, 'click');
+      }
     }}
   />
 );

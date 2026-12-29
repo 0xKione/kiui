@@ -19,7 +19,9 @@ export const sizeReport = (output: SizeLimitOutput): string => {
       ? [`| ${name} | ${kB(size)} | ${kB(sizeLimit)} | +${kB(size - sizeLimit)} |`]
       : [],
   );
-  if (rows.length === 0) return '';
+  if (rows.length === 0) {
+    return '';
+  }
   return [
     '**Over the size budget**',
     '',
@@ -33,5 +35,7 @@ export const sizeReport = (output: SizeLimitOutput): string => {
 
 if (import.meta.main) {
   const report = sizeReport(JSON.parse(readFileSync(process.argv[2]!, 'utf8')) as SizeLimitOutput);
-  if (report) console.log(report);
+  if (report) {
+    console.log(report);
+  }
 }

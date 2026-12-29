@@ -8,9 +8,13 @@ export const setRef = <T>(ref: React.Ref<T> | undefined, value: T): (() => void)
     const cleanup = ref(value);
     return typeof cleanup === 'function' ? cleanup : () => ref(null);
   }
-  if (ref) ref.current = value;
+  if (ref) {
+    ref.current = value;
+  }
   return () => {
-    if (ref) ref.current = null;
+    if (ref) {
+      ref.current = null;
+    }
   };
 };
 
@@ -22,7 +26,9 @@ export const useTrackChange = <T extends HTMLElement>(ref: React.Ref<T> | undefi
   useCallback(
     (el: T) => {
       const cleanup = setRef(ref, el);
-      if (!trackingId) return cleanup;
+      if (!trackingId) {
+        return cleanup;
+      }
       const onChange = () => announce(el, 'change');
       el.addEventListener('change', onChange);
       return () => {

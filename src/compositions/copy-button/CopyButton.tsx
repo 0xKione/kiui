@@ -25,7 +25,9 @@ export type CopyButtonProps = Omit<ButtonProps, 'value' | 'children'> & {
 /** Copies once the browser allows it. Pages served over plain http have no clipboard */
 const writeText = async (value: string) => {
   // Undefined on plain http, whatever its type says
-  if (!navigator.clipboard) throw new Error('No clipboard: the browser only allows one on https pages');
+  if (!navigator.clipboard) {
+    throw new Error('No clipboard: the browser only allows one on https pages');
+  }
   await navigator.clipboard.writeText(value);
 };
 
@@ -42,8 +44,11 @@ export const CopyButton = ({
       await writeText(value);
     } catch (error) {
       // Never says "Copied" when it didn't
-      if (onCopyError) onCopyError(error);
-      else reportError(error);
+      if (onCopyError) {
+        onCopyError(error);
+      } else {
+        reportError(error);
+      }
       return;
     }
     setCopied(true);

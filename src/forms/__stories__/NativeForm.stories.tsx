@@ -11,7 +11,9 @@ type State = { error?: string; submitted?: string };
 // Stands in for a server action. The browser checks the required fields, and only this knows which emails are taken
 const signUp = async (_previous: State, formData: FormData): Promise<State> => {
   await new Promise((resolve) => setTimeout(resolve, 500));
-  if (formData.get('email') === 'taken@example.com') return { error: 'That email is taken' };
+  if (formData.get('email') === 'taken@example.com') {
+    return { error: 'That email is taken' };
+  }
   return { submitted: JSON.stringify(Object.fromEntries(formData)) };
 };
 

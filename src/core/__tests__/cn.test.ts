@@ -32,12 +32,18 @@ type Definition = string | Validator | ThemeGetter | readonly Definition[] | { r
 /** Classes from one part of tailwind-merge's config: each name it lists, and each of VALUES its patterns accept */
 const samples = (definition: Definition, prefix = ''): string[] => {
   const join = (part: string) => [prefix, part].filter(Boolean).join('-');
-  if (typeof definition === 'string') return [join(definition)];
+  if (typeof definition === 'string') {
+    return [join(definition)];
+  }
   if (typeof definition === 'function') {
-    if (definition.isThemeGetter) return samples(definition(fullConfig.theme), prefix);
+    if (definition.isThemeGetter) {
+      return samples(definition(fullConfig.theme), prefix);
+    }
     return VALUES.filter(definition).map(join);
   }
-  if (Array.isArray(definition)) return definition.flatMap((part: Definition) => samples(part, prefix));
+  if (Array.isArray(definition)) {
+    return definition.flatMap((part: Definition) => samples(part, prefix));
+  }
   return Object.entries(definition).flatMap(([part, values]) => samples(values as Definition, join(part)));
 };
 

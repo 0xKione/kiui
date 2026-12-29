@@ -12,9 +12,13 @@ type Rgb = readonly [r: number, g: number, b: number];
 /** The text of the block that follows a header, such as `@theme`, braces left out */
 export const cssBlock = (css: string, header: string) => {
   const start = css.indexOf(`${header} {`);
-  if (start === -1) throw new Error(`No ${header} block`);
+  if (start === -1) {
+    throw new Error(`No ${header} block`);
+  }
   const end = css.indexOf('\n}', start);
-  if (end === -1) throw new Error(`The ${header} block has no end`);
+  if (end === -1) {
+    throw new Error(`The ${header} block has no end`);
+  }
   return css.slice(start + header.length + 2, end);
 };
 
@@ -59,8 +63,12 @@ const splitArgs = (args: string) => args.split(/,(?![^(]*\))/).map((arg) => arg.
 
 /** A color value, with each var() looked up in the theme */
 export const resolveColor = (value: string, theme: Declarations): Oklab => {
-  if (value === 'black') return [0, 0, 0];
-  if (value === 'white') return [1, 0, 0];
+  if (value === 'black') {
+    return [0, 0, 0];
+  }
+  if (value === 'white') {
+    return [1, 0, 0];
+  }
 
   const hex = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(value);
   if (hex) {
@@ -78,7 +86,9 @@ export const resolveColor = (value: string, theme: Declarations): Oklab => {
   const name = /^var\((--[\w-]+)\)$/.exec(value)?.[1];
   if (name) {
     const next = theme[name];
-    if (!next) throw new Error(`The theme has no ${name}`);
+    if (!next) {
+      throw new Error(`The theme has no ${name}`);
+    }
     return resolveColor(next, theme);
   }
 

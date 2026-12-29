@@ -20,7 +20,9 @@ export const NavTabs = ({ children, ...rest }: NavTabsProps) => (
       // Browsers can leave a tab that keyboard focus reaches partly out of view
       onFocus={({ target }) => {
         // jsdom has no scrollIntoView
-        if (target.matches(':focus-visible')) target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+        if (target.matches(':focus-visible')) {
+          target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+        }
       }}
     >
       {children}

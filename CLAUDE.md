@@ -67,6 +67,14 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - A story under Base shows what that one component does. It can use other components only when that takes them, such as a button that opens a Dialog. A combination, such as a Label with an Input, belongs in a composition's stories.
 - Use "base" and "compositions" in code and tests, not "primitive" or "pattern".
 
+## Code style
+- Never inline an `if`. Always use braces, with the body on its own line, even for a single statement. The same goes for `else` and loops:
+  ```ts
+  if (!open) {
+    return;
+  }
+  ```
+
 ## Comments
 - A comment on its own line never ends with a period: `// Entry names are the dist paths`
 - In a comment that spans several lines, periods separate its sentences, but the last one still has none:

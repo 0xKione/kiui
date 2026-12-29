@@ -166,7 +166,9 @@ describe('Dialog', () => {
     const props = how === 'open' ? { open: true, onClose } : {};
     const { unmount } = render(<Dialog aria-label="Settings" ref={ref} {...props} />);
     const dialog = ref.current!;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+    }
     let wasOnPage: boolean | undefined;
     const close = vi.spyOn(dialog, 'close').mockImplementation(() => {
       wasOnPage ??= dialog.isConnected;
