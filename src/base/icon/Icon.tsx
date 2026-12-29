@@ -3,8 +3,9 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type { IconType as ReactIcon } from 'react-icons';
 import {
   LuArrowLeft, LuArrowRight, LuCheck, LuChevronDown, LuChevronLeft, LuChevronRight, LuChevronUp, LuCircleAlert,
-  LuCircleCheck, LuCopy, LuEllipsis, LuExternalLink, LuInfo, LuLoaderCircle, LuMenu, LuMinus, LuPencil, LuPlus,
-  LuSearch, LuSettings, LuTrash2, LuTriangleAlert, LuUser, LuX,
+  LuCircleCheck, LuCopy, LuDownload, LuEllipsis, LuExternalLink, LuFileCode, LuFolderClosed, LuGitBranch, LuInfo,
+  LuLoaderCircle, LuMail, LuMenu, LuMinus, LuPanelLeft, LuPencil, LuPlus, LuSearch, LuSettings, LuTrash2,
+  LuTriangleAlert, LuUser, LuX,
 } from 'react-icons/lu';
 import { cn, dataIds, type BaseProps } from '../../core';
 
@@ -35,6 +36,12 @@ export const icons = {
   settings: LuSettings,
   user: LuUser,
   loader: LuLoaderCircle,
+  file: LuFileCode,
+  folder: LuFolderClosed,
+  sidebar: LuPanelLeft,
+  'git-branch': LuGitBranch,
+  mail: LuMail,
+  download: LuDownload,
 };
 
 // inline-block, because Tailwind's reset makes every svg a block, which would break a line of text

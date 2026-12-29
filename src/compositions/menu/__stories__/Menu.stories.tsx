@@ -97,7 +97,7 @@ export const NearTheEdges: Story = {
   ),
 };
 
-// Ten items show, with part of an eleventh, and the rest scroll. Low on a short screen, it fits the space left
+// Eight items show, with part of a ninth, and the rest scroll. Low on a short screen, it fits the space left
 export const ManyItems: Story = {
   name: 'Many items',
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
@@ -106,6 +106,22 @@ export const ManyItems: Story = {
       <Menu trigger={<Button variant="outline">30 items, high</Button>}>{items(30)}</Menu>
       <Menu trigger={<Button variant="outline">30 items, low</Button>}>{items(30)}</Menu>
     </div>
+  ),
+};
+
+// Each icon lines up beside its text. A long name goes in a span with truncate, so it ends in "…"
+export const WithIcons: Story = {
+  name: 'With icons',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Menu trigger={<Button variant="outline">Email</Button>}>
+      <MenuItem><Icon type="copy" size="sm" />Copy address</MenuItem>
+      <MenuLink href="#mail"><Icon type="mail" size="sm" />Open in your mail app</MenuLink>
+      <MenuItem>
+        <Icon type="folder" size="sm" />
+        <span className="truncate">Move to the project you opened most recently</span>
+      </MenuItem>
+    </Menu>
   ),
 };
 
@@ -121,6 +137,7 @@ export const LongLabels: Story = {
       </Menu>
       <Menu trigger={<Button variant="outline">Long</Button>}>
         <MenuItem>Move to the project you opened most recently, and keep its history</MenuItem>
+        <MenuItem checked>Keep the history of every file that moves with it</MenuItem>
         <MenuItem>Copy</MenuItem>
       </Menu>
     </Stack>

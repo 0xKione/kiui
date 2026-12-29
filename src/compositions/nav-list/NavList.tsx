@@ -24,7 +24,7 @@ export const NavListLink = ({ className, ...rest }: NavListLinkProps) => (
       variant="standalone"
       className={cn(
         // A bar on the start edge marks the current page, so it isn't marked by color alone
-        'block border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary',
+        'flex min-h-11 items-center gap-1 border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary',
         'focus-visible:-outline-offset-2',
         'aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary',
         className,
@@ -46,8 +46,8 @@ export type NavListGroupProps = Omit<DisclosureProps, 'title'> & {
 export const NavListGroup = ({ label, children, testId, ...rest }: NavListGroupProps) => (
   <ListItem>
     <Disclosure {...rest}>
-      {/* The links' transparent bar, so the marker lines up with their text */}
-      <DisclosureSummary className="border-s-2 border-transparent px-3 py-1.5 text-primary focus-visible:-outline-offset-2" testId={testId}>
+      {/* The links' transparent bar, so the marker lines up with their text. The padding makes it 44px, as they are */}
+      <DisclosureSummary className="border-s-2 border-transparent px-3 py-2.5 text-primary focus-visible:-outline-offset-2" testId={testId}>
         {label}
       </DisclosureSummary>
       <List variant="plain" gap="none" className="ps-3" testId={childId(testId, 'list')}>{children}</List>

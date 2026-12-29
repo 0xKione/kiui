@@ -8,6 +8,7 @@ import { Button, type ButtonProps } from '../../base/button';
 import { Icon } from '../../base/icon';
 import { Link, type LinkProps } from '../../base/link';
 import { cn, setRef, type DistributiveOmit } from '../../core';
+import { placeByTrigger } from './place';
 import { menuItemVariants, menuVariants } from './variants';
 
 /**
@@ -43,6 +44,7 @@ export const Menu = ({ id, trigger, className, style, ref, onKeyDown, children, 
   const fillRefs = useCallback(
     (menu: HTMLDivElement) => {
       const cleanup = setRef(ref, menu);
+      const stopPlacing = placeByTrigger(menu, triggerRef);
       // The browser sends toggle once the menu shows
       const onToggle = (event: Event) => {
         if ((event as ToggleEvent).newState === 'open') itemsOf(menu)[0]?.focus();
@@ -58,6 +60,7 @@ export const Menu = ({ id, trigger, className, style, ref, onKeyDown, children, 
       return () => {
         menu.removeEventListener('toggle', onToggle);
         menu.removeEventListener('beforetoggle', onBeforeToggle);
+        stopPlacing();
         cleanup();
       };
     },
@@ -122,7 +125,6 @@ const closeMenu = (item: HTMLElement) => {
   item.closest<HTMLElement>('[popover]')?.hidePopover();
 };
 
-
 export type MenuItemProps = Omit<ButtonProps, 'variant' | 'size' | 'role'> & {
   /**
    * Makes it a checkbox item, which screen readers announce as on or off. VoiceOver doesn't announce a change while
@@ -133,6 +135,7 @@ export type MenuItemProps = Omit<ButtonProps, 'variant' | 'size' | 'role'> & {
   closeOnClick?: boolean;
 };
 
+/** An icon lines up beside the text. Put a long name beside one in a `<span className="truncate">`, so it ends in "…" */
 export const MenuItem = ({
   checked, closeOnClick = true, color = 'primary', className, onClick, children, ...rest
 }: MenuItemProps) => (
@@ -141,7 +144,8 @@ export const MenuItem = ({
     color={color}
     role={checked === undefined ? 'menuitem' : 'menuitemcheckbox'}
     aria-checked={checked}
-    className={cn(menuItemVariants(), className)}
+    // The check mark stays in the line of text, so a long name still ends in "…"
+    className={cn(menuItemVariants(), checked !== undefined && 'has-[>svg]:block', className)}
     {...rest}
     onClick={(event) => {
       const item = event.currentTarget;
@@ -158,7 +162,7 @@ export const MenuItem = ({
 
 export type MenuLinkProps = DistributiveOmit<LinkProps, 'variant' | 'color' | 'size' | 'role'>;
 
-/** A menu item that navigates. Pass `asChild` and your router's link, as with Link */
+/** A menu item that navigates. Pass `asChild` and your router's link, as with Link. Icons work as in MenuItem */
 export const MenuLink = ({ className, onClick, ...rest }: MenuLinkProps) => (
   <Link
     variant="ghost"

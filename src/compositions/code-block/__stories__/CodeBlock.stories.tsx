@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Icon } from '../../../base/icon';
 import { CopyButton } from '../../copy-button';
 import { CodeBlock } from '../CodeBlock';
 
@@ -28,6 +29,13 @@ export const Playground: Story = {
 };
 
 export const Plain: Story = { args: { title: undefined, lineNumbers: false, code: 'pnpm add @kiui/react' } };
+
+// The icon has no name, so the block is still named after the file
+export const TitleWithAnIcon: Story = {
+  name: 'Title with an icon',
+  args: { title: <><Icon type="file" color="brand-tertiary" /> Save.tsx</> },
+  argTypes: { title: { control: false } },
+};
 
 // A highlighter's output goes in children. code still gives the line count and the text to copy
 export const Colored: Story = {

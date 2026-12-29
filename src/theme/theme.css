@@ -303,8 +303,8 @@
 /*
  * On a popover, such as a Menu: below the element that its position-anchor names, at least as wide, and on the
  * other side when there's no room. Tailwind's reset removes the browser's margin: auto, which centers a popover,
- * so browsers without anchor positioning get it back here. A Menu too tall for either side scrolls in the
- * space left, with the last two fallbacks below
+ * so browsers without anchor positioning get it back here. A Menu places itself there, in place.ts. A Menu too
+ * tall for either side scrolls in the space left, with the last two fallbacks below
  */
 @utility anchor-below {
   margin: auto;

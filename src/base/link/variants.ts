@@ -10,8 +10,8 @@ export const linkVariants = cva(
         inline: 'text-link underline hover:decoration-2',
         standalone: 'text-link font-medium hover:underline',
         // Goes with tagVariants, which have no hover, focus or disabled look. Hover only makes the border solid,
-        // because a stronger fill lowers the text's contrast. WCAG asks for 24px, and a small Tag is 22px
-        pill: 'min-h-6 transition-colors hover:border-tone',
+        // because a stronger fill lowers the text's contrast. A Tag is 22 to 38px tall, and a link needs 44px for touch
+        pill: 'min-h-11 transition-colors hover:border-tone',
       },
     },
     defaultVariants: { variant: 'inline' },

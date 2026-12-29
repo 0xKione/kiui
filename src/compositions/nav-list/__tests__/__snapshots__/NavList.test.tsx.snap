@@ -12,7 +12,7 @@ exports[`NavList > should render 1`] = `
     <li>
       <a
         aria-current="page"
-        class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline block border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+        class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline flex min-h-11 items-center gap-1 border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
         data-testid="home"
         href="/"
       >
@@ -25,7 +25,7 @@ exports[`NavList > should render 1`] = `
         open=""
       >
         <summary
-          class="cursor-pointer font-medium outline-ring focus-visible:outline-2 border-s-2 border-transparent px-3 py-1.5 text-primary focus-visible:-outline-offset-2"
+          class="cursor-pointer font-medium outline-ring focus-visible:outline-2 border-s-2 border-transparent px-3 py-2.5 text-primary focus-visible:-outline-offset-2"
           data-testid="guides"
         >
           Guides
@@ -37,7 +37,7 @@ exports[`NavList > should render 1`] = `
         >
           <li>
             <a
-              class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline block border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+              class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline flex min-h-11 items-center gap-1 border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
               data-testid="forms"
               href="/guides/forms"
             >
@@ -47,7 +47,7 @@ exports[`NavList > should render 1`] = `
           <li>
             <details>
               <summary
-                class="cursor-pointer font-medium outline-ring focus-visible:outline-2 border-s-2 border-transparent px-3 py-1.5 text-primary focus-visible:-outline-offset-2"
+                class="cursor-pointer font-medium outline-ring focus-visible:outline-2 border-s-2 border-transparent px-3 py-2.5 text-primary focus-visible:-outline-offset-2"
               >
                 Advanced
               </summary>
@@ -57,7 +57,7 @@ exports[`NavList > should render 1`] = `
               >
                 <li>
                   <a
-                    class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline block border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+                    class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline flex min-h-11 items-center gap-1 border-s-2 border-transparent px-3 py-1.5 font-normal text-secondary hover:text-primary focus-visible:-outline-offset-2 aria-[current=page]:border-tone aria-[current=page]:font-semibold aria-[current=page]:text-primary"
                     href="/guides/theme"
                   >
                     Theme

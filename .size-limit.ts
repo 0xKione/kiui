@@ -8,7 +8,7 @@ import type { SizeLimitConfig } from 'size-limit';
 /** Each entry's own code: the measured size plus 20%, rounded up to 0.25 kB */
 const BUDGETS: Record<string, string> = {
   article: '0.25 kB',
-  base: '5.25 kB',
+  base: '6.25 kB',
   box: '0.5 kB',
   button: '1 kB',
   'button-group': '0.5 kB',
@@ -18,8 +18,9 @@ const BUDGETS: Record<string, string> = {
   'copy-button': '2 kB',
   code: '0.5 kB',
   'code-block': '1.75 kB',
-  compositions: '7.75 kB',
+  compositions: '9.75 kB',
   container: '0.5 kB',
+  core: '0.25 kB', // cn() has its own budget below
   'data-table': '1 kB',
   'description-list': '0.5 kB',
   dialog: '1 kB',
@@ -40,24 +41,28 @@ const BUDGETS: Record<string, string> = {
   label: '0.75 kB',
   link: '1 kB',
   list: '0.5 kB',
-  menu: '3 kB',
+  menu: '3.75 kB',
   'modal-dialog': '3.25 kB',
   meter: '1.25 kB',
   nav: '0.25 kB',
   'nav-list': '1.75 kB',
   'nav-tabs': '1.75 kB',
+  section: '0.25 kB',
   select: '0.75 kB',
   stack: '0.5 kB',
   status: '0.25 kB',
   table: '0.75 kB',
   tag: '0.5 kB',
   text: '0.75 kB',
+  'test-utils/setup': '0.75 kB',
   'text-area': '1 kB',
   tracking: '0.5 kB',
   'visually-hidden': '0.25 kB',
 };
 
-const entries = globSync('dist/*/index.js', { cwd: import.meta.dirname }).map((file) => path.basename(path.dirname(file))).sort();
+const entries = globSync(['dist/*/index.js', 'dist/test-utils/*/index.js'], { cwd: import.meta.dirname })
+  .map((file) => path.relative('dist', path.dirname(file)).split(path.sep).join('/'))
+  .sort();
 if (entries.length === 0) throw new Error('dist/ is empty: run pnpm build first');
 
 const missing = entries.filter((entry) => !(entry in BUDGETS));

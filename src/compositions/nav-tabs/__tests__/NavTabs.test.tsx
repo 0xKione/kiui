@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { Button } from '../../../base/button';
 import { NavTab, NavTabs } from '../NavTabs';
@@ -21,6 +21,11 @@ const Files = (props: { testId?: string }) => (
 );
 
 describe('NavTabs', () => {
+  afterEach(() => {
+    // jsdom has none, so the tests that need one add it
+    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+  });
+
   it('should be a navigation landmark holding a list of links, not ARIA tabs', async () => {
     render(<Files />);
     const nav = await screen.findByRole('navigation', { name: 'Open files' });
@@ -58,6 +63,36 @@ describe('NavTabs', () => {
     const link = await screen.findByTestId('button-tab');
     expect(link).toBe(await screen.findByRole('link', { name: 'Button.tsx' }));
     expect(link).toHaveAttribute('data-track-id', 'files.button');
+  });
+
+  it('should scroll a tab, or its end, into view when the keyboard focuses it', async () => {
+    const scrolled: Element[] = [];
+    Element.prototype.scrollIntoView = function scrollIntoView(this: Element) { scrolled.push(this); };
+    render(<Files />);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(scrolled).toEqual([
+      await screen.findByRole('link', { name: 'Button.tsx' }),
+      await screen.findByRole('button', { name: 'Close Button.tsx' }),
+    ]);
+  });
+
+  it('should not scroll a tab that a click focuses', async () => {
+    const scrollIntoView = vi.fn<() => void>();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    render(<Files />);
+    const link = await screen.findByRole('link', { name: 'Link.tsx' });
+    // In jsdom any focus is :focus-visible. In a browser a click's isn't
+    const matches = link.matches.bind(link) as (selectors: string) => boolean;
+    vi.spyOn(link, 'matches').mockImplementation((selectors: string) => selectors !== ':focus-visible' && matches(selectors));
+    await userEvent.click(link);
+    expect(link).toHaveFocus();
+    expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it.each(['page', 'true', 'location'] as const)('should mark the tab with aria-current="%s"', async (current) => {
+    render(<NavTabs aria-label="Sections"><NavTab href="#work" aria-current={current}>Work</NavTab></NavTabs>);
+    expect(await screen.findByRole('listitem')).toMatchSnapshot();
   });
 
   it('should render', async () => {

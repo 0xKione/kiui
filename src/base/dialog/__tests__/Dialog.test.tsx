@@ -113,6 +113,31 @@ describe('Dialog', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Open' })).toHaveFocus());
   });
 
+  // Safari's click focuses the nearest parent that can take focus. The browser returns focus to what had it when the
+  // dialog opened. jsdom doesn't, so this checks that moment
+  it('should give the button focus before opening, when the click focused a parent', async () => {
+    render(<main tabIndex={-1}><App /></main>);
+    const open = await screen.findByRole('button', { name: 'Open' });
+    fireEvent.pointerDown(open);
+    screen.getByRole('main').focus();
+    fireEvent.click(open);
+    await screen.findByRole('dialog', { name: 'Settings' });
+    expect(open).toHaveFocus();
+  });
+
+  it('should leave focus on a parent of the button when the app moves it there after closing', async () => {
+    render(<main tabIndex={-1}><App /></main>);
+    const open = await screen.findByRole('button', { name: 'Open' });
+    fireEvent.pointerDown(open);
+    fireEvent.click(open);
+    await screen.findByRole('dialog', { name: 'Settings' });
+    const main = screen.getByRole('main');
+    fireEvent.click(await screen.findByRole('button', { name: 'Done' }));
+    main.focus();
+    await settle();
+    expect(main).toHaveFocus();
+  });
+
   it('should leave focus alone when something outside the dialog has it after closing', async () => {
     render(<><App /><input aria-label="Search" /></>);
     const open = await screen.findByRole('button', { name: 'Open' });

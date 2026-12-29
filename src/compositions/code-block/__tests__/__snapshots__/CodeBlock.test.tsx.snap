@@ -43,7 +43,7 @@ exports[`CodeBlock > should render with every part 1`] = `
 3
     </div>
     <pre
-      class="overflow-x-auto p-4 font-mono text-sm outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 min-w-0 flex-1 rounded-none bg-transparent ps-3"
+      class="overflow-x-auto p-4 font-mono text-sm outline-ring focus-visible:outline-2 min-w-0 flex-1 rounded-none bg-transparent focus-visible:-outline-offset-2 ps-3"
       data-testid="x__code"
       tabindex="0"
     >

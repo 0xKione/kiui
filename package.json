@@ -11,7 +11,8 @@
   "bugs": "https://github.com/0xKione/kiui/issues",
   "type": "module",
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "./dist/test-utils/**"
   ],
   "exports": {
     "./theme.css": "./dist/theme.css",
@@ -37,7 +38,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "check:publint": "publint",
-    "check:types": "attw --pack . --profile esm-only --entrypoints $(cd dist && ls */index.js | xargs -n1 dirname)",
+    "check:types": "attw --pack . --profile esm-only --entrypoints $(cd dist && ls */index.js test-utils/*/index.js | xargs -n1 dirname)",
     "check:client": "node tooling/client/check-client.ts",
     "check:size": "size-limit",
     "pack:local": "rm -rf .tmp && mkdir .tmp && npm pack --pack-destination .tmp && mv .tmp/kiui-*.tgz .tmp/kiui.tgz",

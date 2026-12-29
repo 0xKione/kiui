@@ -11,14 +11,14 @@ export type CardPadding = StackPadding;
 
 type CardTitle =
   | {
-      /** A heading at `titleLevel` */
-      title: string;
+      /** A heading at `titleLevel`. With `href` it's inside a link, so it can't hold a link of its own */
+      title: React.ReactNode;
       /** Makes the title a link, which opens in a new tab. The rest of the Card isn't a link */
       href: string;
       /** Names the link-out icon beside the title for screen readers, such as "Opens in a new tab" */
       newTabLabel: string;
     }
-  | { title?: string; href?: never; newTabLabel?: never };
+  | { title?: React.ReactNode; href?: never; newTabLabel?: never };
 
 export type CardProps = Omit<StackProps, 'title' | 'direction' | 'gap' | 'align'> & CardTitle & {
   /** The heading's level, 3 by default. Changes the element, not its size */
@@ -42,7 +42,7 @@ export const Card = ({
   title, href, newTabLabel, titleLevel = 3, meta, description, media, padding = 'md', className, testId, trackingId,
   children, ...rest
 }: CardProps) => {
-  const hasTitle = Boolean(title);
+  const hasTitle = hasContent(title);
   const hasMeta = Boolean(meta);
   const heading = hasTitle && (
     <Text level={titleLevel} size="subtitle" weight="semibold" testId={childId(testId, 'title')}>

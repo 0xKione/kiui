@@ -92,6 +92,13 @@ export const WithMeta: Story = {
   args: { title: 'Lake map', meta: 'March 2026', description: 'A map drawn from survey data' },
 };
 
+// The title takes more than text, so part of it can look different
+export const StyledTitle: Story = {
+  name: 'Styled title',
+  args: { title: <>Lead engineer · <em className="font-normal">Acme</em></>, meta: '2024 to 2026' },
+  argTypes: { title: { control: false } },
+};
+
 // The media reaches the edges, and its top corners follow the Card's
 export const WithMedia: Story = {
   name: 'With media',

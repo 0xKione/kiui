@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Section contract > should merge className with its own classes 1`] = `
+<section
+  class="custom"
+  data-testid="x"
+>
+  My projects
+</section>
+`;

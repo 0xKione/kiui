@@ -31,6 +31,18 @@ describe('Card', () => {
     expect(await screen.findByRole('heading', { level: 3, name: 'Pro' })).toMatchSnapshot();
   });
 
+  it('should take a title that is more than text', async () => {
+    render(<Card title={<>Lead engineer · <em>Acme</em></>} testId="x" />);
+    const heading = await screen.findByRole('heading', { level: 3, name: 'Lead engineer · Acme' });
+    expect(await within(heading).findByText('Acme')).toBeInTheDocument();
+  });
+
+  it.each([['empty', ''], ['false', false], ['only false and null', [false, null]]])('should leave out a title that is %s', async (_, title) => {
+    render(<Card title={title} testId="x">Body</Card>);
+    await screen.findByTestId('x__body');
+    expect(screen.queryByRole('heading')).toBeNull();
+  });
+
   it('should reject level', async () => {
     // @ts-expect-error: every card title is a level 3 heading
     render(<Card title="Pro" level={2} />);
