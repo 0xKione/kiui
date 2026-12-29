@@ -83,9 +83,9 @@ export const DrawerHeader = ({
       <Button
         variant="ghost"
         color="primary"
-        // 32px square. A ghost Button has no size of its own, and WCAG asks for at least 24px
-        size="sm"
-        className="w-8 shrink-0 px-0"
+        // 44px square, for touch. A ghost Button has no size of its own. The focus ring goes inside, because the
+        // Drawer's edge would cut it off
+        className="size-11 shrink-0 focus-visible:-outline-offset-2"
         aria-label={closeLabel}
         testId={childId(testId, 'close')}
         // The drawer's own onClose then runs, as it does for Escape

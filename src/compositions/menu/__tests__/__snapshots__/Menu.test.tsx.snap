@@ -12,7 +12,7 @@ exports[`Menu > should render the menu and its items 1`] = `
 >
   <button
     aria-checked="true"
-    class="items-center justify-center gap-2 transition-colors outline-ring focus-visible:outline-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-primary block w-full truncate rounded-sm px-3 py-1.5 text-start font-normal hover:bg-muted focus:bg-muted focus:text-tone-hover focus-visible:-outline-offset-2 forced-colors:focus:outline-2 forced-colors:focus:-outline-offset-2"
+    class="items-center justify-center gap-2 transition-colors outline-ring focus-visible:outline-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-primary block min-h-11 w-full truncate rounded-sm px-3 py-2.5 text-start font-normal has-[>svg]:items-center has-[>svg]:justify-start has-[>svg]:gap-3 hover:bg-muted focus:bg-muted focus:text-tone-hover focus-visible:-outline-offset-2 forced-colors:focus:outline-2 forced-colors:focus:-outline-offset-2 has-[>svg]:block"
     role="menuitemcheckbox"
     type="button"
   >
@@ -36,11 +36,38 @@ exports[`Menu > should render the menu and its items 1`] = `
     Wrap lines
   </button>
   <button
-    class="items-center justify-center gap-2 transition-colors outline-ring focus-visible:outline-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-danger block w-full truncate rounded-sm px-3 py-1.5 text-start font-normal hover:bg-muted focus:bg-muted focus:text-tone-hover focus-visible:-outline-offset-2 forced-colors:focus:outline-2 forced-colors:focus:-outline-offset-2"
+    class="items-center justify-center gap-2 transition-colors outline-ring focus-visible:outline-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-danger block min-h-11 w-full truncate rounded-sm px-3 py-2.5 text-start font-normal has-[>svg]:flex has-[>svg]:items-center has-[>svg]:justify-start has-[>svg]:gap-3 hover:bg-muted focus:bg-muted focus:text-tone-hover focus-visible:-outline-offset-2 forced-colors:focus:outline-2 forced-colors:focus:-outline-offset-2"
     role="menuitem"
     type="button"
   >
     Delete
   </button>
+  <a
+    class="items-center justify-center gap-2 transition-colors outline-ring focus-visible:outline-2 cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-tone hover:text-tone-hover tone-primary block min-h-11 w-full truncate rounded-sm px-3 py-2.5 text-start font-normal has-[>svg]:flex has-[>svg]:items-center has-[>svg]:justify-start has-[>svg]:gap-3 hover:bg-muted focus:bg-muted focus:text-tone-hover focus-visible:-outline-offset-2 forced-colors:focus:outline-2 forced-colors:focus:-outline-offset-2"
+    href="/files"
+    role="menuitem"
+  >
+    <svg
+      aria-hidden="true"
+      class="inline-block shrink-0 align-text-bottom"
+      fill="none"
+      height="1em"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="1em"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+      />
+      <path
+        d="M2 10h20"
+      />
+    </svg>
+     Files
+  </a>
 </div>
 `;

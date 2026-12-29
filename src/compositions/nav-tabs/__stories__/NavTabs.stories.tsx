@@ -45,3 +45,19 @@ export const WithCloseButtons: Story = {
     </NavTabs>
   ),
 };
+
+// aria-current is "page" for a page, and "true" or "location" for a place in the page. All three look the same
+export const CurrentTab: Story = {
+  name: 'Current tab',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="grid gap-6">
+      {(['page', 'true', 'location'] as const).map((current) => (
+        <NavTabs key={current} aria-label={`Marked with ${current}`}>
+          <NavTab href="#current" aria-current={current}>{`aria-current="${current}"`}</NavTab>
+          <NavTab href="#other">Another tab</NavTab>
+        </NavTabs>
+      ))}
+    </div>
+  ),
+};

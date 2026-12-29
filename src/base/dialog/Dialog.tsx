@@ -28,9 +28,13 @@ const trackPresses = () => {
   );
 };
 
-/** Whatever has focus, or the control just pressed when nothing does */
+/**
+ * Whatever has focus, or the control just pressed when that's inside it. Safari's click focuses the nearest parent
+ * that can take focus, such as `<main tabindex="-1">`, or nothing, which leaves it on the body
+ */
 const currentOpener = () => {
   const active = document.activeElement;
+  if (lastPressed && active?.contains(lastPressed)) return lastPressed;
   return active instanceof HTMLElement && active !== document.body ? active : lastPressed;
 };
 
@@ -111,6 +115,8 @@ export const Dialog = ({
     if (!open || !dialog) return;
     if (!dialog.open) {
       opener.current = currentOpener();
+      // The browser returns focus to whatever has it now
+      if (opener.current !== document.activeElement) opener.current?.focus({ preventScroll: true });
       dialog.showModal();
     }
     return () => dialog.close();

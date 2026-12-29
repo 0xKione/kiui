@@ -43,8 +43,8 @@ export type ModalDialogHeaderProps = Omit<StackProps, 'direction' | 'padding' | 
   level?: TextLevel;
   /** The close button's name for screen readers, such as "Close" */
   closeLabel: string;
-  /** Names the ModalDialog */
-  title: string;
+  /** Names the ModalDialog. Text, or a node such as an icon and a file name */
+  title: React.ReactNode;
 };
 
 /**
@@ -78,9 +78,8 @@ export const ModalDialogHeader = ({
       <Button
         variant="ghost"
         color="primary"
-        // 32px square. A ghost Button has no size of its own, and WCAG asks for at least 24px
-        size="sm"
-        className="w-8 shrink-0 px-0"
+        // 44px square, for touch. A ghost Button has no size of its own
+        className="size-11 shrink-0"
         aria-label={closeLabel}
         testId={childId(testId, 'close')}
         // The dialog's own onClose then runs, as it does for Escape

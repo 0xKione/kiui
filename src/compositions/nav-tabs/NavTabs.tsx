@@ -1,5 +1,7 @@
+'use client';
 // src/compositions/nav-tabs/NavTabs.tsx: links in a row of tabs, such as open files. They're links, not ARIA tabs,
-// so Tab moves between them. The current one is the link with aria-current="page"
+// so Tab moves between them. The current one is the link with aria-current, "page" for a page, and "true" or
+// "location" for a place in the page
 import { Link, type LinkProps } from '../../base/link';
 import { List, ListItem } from '../../base/list';
 import { Nav, type NavProps } from '../../base/nav';
@@ -15,6 +17,11 @@ export const NavTabs = ({ children, ...rest }: NavTabsProps) => (
       gap="none"
       // The line under the tabs is a shadow, so the current tab's bar can cover it without overflowing the scroll
       className="flex-row overflow-x-auto shadow-[inset_0_-1px_0_var(--color-border)]"
+      // Browsers can leave a tab that keyboard focus reaches partly out of view
+      onFocus={({ target }) => {
+        // jsdom has no scrollIntoView
+        if (target.matches(':focus-visible')) target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+      }}
     >
       {children}
     </List>
@@ -30,12 +37,18 @@ export type NavTabProps = DistributiveOmit<LinkProps, 'variant' | 'color' | 'siz
 export const NavTab = ({ end, className, ...rest }: NavTabProps) => (
   <ListItem
     // A bar under the current tab, so it isn't marked by color alone
-    className={cn('flex shrink-0 items-center border-b-2 border-transparent', 'has-[[aria-current=page]]:border-tone', end && 'pe-1')}
+    className={cn(
+      'flex shrink-0 items-center border-b-2 border-transparent',
+      'has-[[aria-current=page]]:border-tone has-[[aria-current=true]]:border-tone has-[[aria-current=location]]:border-tone',
+      end && 'pe-1',
+    )}
   >
     <Link
       variant="standalone"
       className={cn(
-        'px-3 py-2 font-normal whitespace-nowrap text-secondary hover:text-primary aria-[current=page]:text-primary',
+        // The gap stands in for a space between text and an element, which flex drops
+        'inline-flex min-h-11 items-center gap-1 px-3 font-normal whitespace-nowrap text-secondary hover:text-primary',
+        'aria-[current=page]:text-primary aria-[current=true]:text-primary aria-[current=location]:text-primary',
         // Closer to its own end than to the next tab
         end && 'pe-1',
         // Inside the tab, because the scrolling row cuts off anything outside it

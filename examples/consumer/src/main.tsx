@@ -29,6 +29,8 @@ import { Meter, type MeterProps } from '@kiui/react/meter';
 import { Nav } from '@kiui/react/nav';
 import { List, ListItem, type ListVariant } from '@kiui/react/list';
 import { Article } from '@kiui/react/article';
+import { Section, type SectionProps } from '@kiui/react/section';
+import { cn, type AccessibleName, type BaseProps } from '@kiui/react/core';
 import { Code, Pre } from '@kiui/react/code';
 import {
   Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow, TableScroll,
@@ -84,6 +86,7 @@ import {
   Tag as GroupTag,
   Text as GroupText,
   Article as GroupArticle,
+  Section as GroupSection,
   VisuallyHidden as GroupVisuallyHidden,
 } from '@kiui/react/base';
 import {
@@ -154,7 +157,9 @@ const sizeCell: TableCellProps = { label: 'Size', children: '0 kB' };
 const detailsDirection: DescriptionListDirection = 'row';
 const dialogSize: DialogSize = 'sm';
 const menuId: MenuProps['id'] = 'options';
-const header: ModalDialogHeaderProps = { title: 'Settings', closeLabel: 'Close', level: 2 };
+const section: SectionProps = { 'aria-label': 'Projects' };
+const panelProps: AccessibleName & BaseProps = { 'aria-label': 'Notes', testId: 'notes' };
+const header: ModalDialogHeaderProps = { title: <><Icon type="file" /> Settings</>, closeLabel: 'Close', level: 2 };
 const copy: CopyButtonProps = { value: 'pnpm build', copiedLabel: 'Copied', children: 'Copy' };
 const faq: DisclosureProps = { name: 'faq', trackingId: 'consumer.faq' };
 const clearOnSubmit: FormProps['clearOnSubmit'] = true;
@@ -194,6 +199,8 @@ createRoot(document.getElementById('root')!).render(
     <Article aria-label="Lake map">
       <Card media={<img src="/lake.jpg" alt="" />} title="Lake map" href="https://lake.example.com" newTabLabel="Opens in a new tab" titleLevel={2} meta="2026" />
     </Article>
+    <Section {...section} className={cn('px-4', 'px-6')}>Projects</Section>
+    <Section {...panelProps}>Notes</Section>
     <Nav aria-label="Main">
       <List variant={listVariant} gap="sm"><ListItem><a href="/">Home</a></ListItem></List>
     </Nav>
@@ -305,6 +312,7 @@ createRoot(document.getElementById('root')!).render(
         <GroupList variant="number"><GroupListItem>One</GroupListItem></GroupList>
       </GroupNav>
       <GroupArticle>Post</GroupArticle>
+      <GroupSection aria-label="Posts">Posts</GroupSection>
     </GroupContainer>
     <GroupForm aria-label="Group form">
       <FormsLabel htmlFor="group-input">Name</FormsLabel>

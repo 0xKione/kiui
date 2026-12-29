@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { Button } from '../../../base/button';
 import { Dialog } from '../../../base/dialog';
+import { Icon } from '../../../base/icon';
 import { TRACK_EVENT } from '../../../core';
 import { Menu, MenuItem, MenuLink, toAnchorName, type MenuProps } from '../Menu';
 
@@ -241,7 +242,13 @@ describe('Menu', () => {
   });
 
   it('should render the menu and its items', async () => {
-    render(<Options><MenuItem checked>Wrap lines</MenuItem><MenuItem color="danger">Delete</MenuItem></Options>);
+    render(
+      <Options>
+        <MenuItem checked>Wrap lines</MenuItem>
+        <MenuItem color="danger">Delete</MenuItem>
+        <MenuLink href="/files"><Icon type="folder" /> Files</MenuLink>
+      </Options>,
+    );
     expect(await screen.findByTestId('x')).toMatchSnapshot();
   });
 

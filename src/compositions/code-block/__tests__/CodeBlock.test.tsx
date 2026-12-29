@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 import { Button } from '../../../base/button';
+import { Icon } from '../../../base/icon';
 import { CodeBlock } from '../CodeBlock';
 
 const source = 'const a = 1;\nconst b = 2;\nconst c = 3;';
@@ -41,6 +42,12 @@ describe('CodeBlock', () => {
     const region = await screen.findByRole('region', { name: 'Button.tsx' });
     expect(region).toBe(await screen.findByTestId('x'));
     expect(await screen.findByTestId('x__title')).toHaveTextContent('Button.tsx');
+  });
+
+  it('should be named by the text of a title with an icon', async () => {
+    render(<CodeBlock code={source} title={<><Icon type="file" testId="icon" /> Button.tsx</>} testId="x" />);
+    await screen.findByRole('region', { name: 'Button.tsx' });
+    expect(await within(await screen.findByTestId('x__title')).findByTestId('icon')).toBeInTheDocument();
   });
 
   it('should have no role or header without a title or actions', async () => {

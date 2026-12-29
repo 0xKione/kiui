@@ -9,6 +9,7 @@ export * from './icon';
 export * from './tag';
 export * from './input';
 export * from './text-area';
+export * from './section';
 export * from './select';
 export * from './checkbox';
 export * from './form';

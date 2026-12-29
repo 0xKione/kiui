@@ -11,8 +11,8 @@ export type CodeBlockProps = Omit<StackProps, 'title' | 'children' | 'direction'
   code: string;
   /** Colored code, such as a highlighter's output, with the same lines as `code` */
   children?: React.ReactNode;
-  /** Shown above the code, such as a file name. It names the block for screen readers too */
-  title?: string;
+  /** Shown above the code, such as a file name and its icon. It names the block for screen readers too */
+  title?: React.ReactNode;
   /** Beside the title, such as a CopyButton */
   actions?: React.ReactNode;
   /** A column of numbers that screen readers skip, and that isn't copied with the code */
@@ -68,7 +68,11 @@ export const CodeBlock = ({
             {Array.from({ length: countLines(code) }, (_, index) => index + 1).join('\n')}
           </Box>
         )}
-        <Pre className={cn('min-w-0 flex-1 rounded-none bg-transparent', lineNumbers && 'ps-3')} testId={childId(testId, 'code')}>
+        <Pre
+          // The focus ring goes inside, because a scrolling parent, such as ModalDialogBody, would cut it off
+          className={cn('min-w-0 flex-1 rounded-none bg-transparent focus-visible:-outline-offset-2', lineNumbers && 'ps-3')}
+          testId={childId(testId, 'code')}
+        >
           <Code>{children ?? code}</Code>
         </Pre>
       </Stack>

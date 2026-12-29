@@ -51,6 +51,8 @@ Every component has its own path. Groups import several at once:
 | `@kiui/react/compositions` | Components built from base ones: Card, ButtonGroup, FormInput, … |
 | `@kiui/react/forms` | Everything for forms. Works with plain forms and any form library |
 | `@kiui/react/tracking` | `observeTracking` and `announce` |
+| `@kiui/react/core` | `cn`, which merges class names as KiUI does, and shared types such as `AccessibleName` |
+| `@kiui/react/test-utils/setup` | Stand-ins for the dialogs and popovers that jsdom lacks. See [Testing](#testing) |
 
 ## Build a page
 
@@ -83,11 +85,20 @@ export const Projects = () => (
 );
 ```
 
-With `href`, a Card's title links out, in a new tab, with an icon that `newTabLabel` names. Titles, labels and captions throughout KiUI are plain text.
+With `href`, a Card's title links out, in a new tab, with an icon that `newTabLabel` names. The titles of Card, CodeBlock and ModalDialogHeader take any content, such as an icon and a file name. A Card's title with `href` is inside a link, so don't put another link in it. Every other title, label and caption in KiUI is plain text.
 
 `minChildWidth` fits as many columns as it can, down to one on a phone. `columns` is the same on every screen. The side padding is the `--spacing-gutter` token, so your theme can change it, and `px-gutter` lines up anything outside a Container.
 
 A Card's `media` reaches its edges, with its top corners rounded to match. `meta` sits beside the title and wraps below it when there's no room. Wrap the Card in an `Article` when it stands on its own, such as a post or a project.
+
+`Section` is a part of the page that screen readers can jump to, so it needs a name. It has no look of its own, so set its spacing with `className`:
+
+```tsx
+<Section aria-labelledby="projects" className="py-14">
+  <Text id="projects" level={2}>Projects</Text>
+  …
+</Section>
+```
 
 `Nav` marks a block of links as navigation. Name it with `aria-label` when a page has more than one. `List` is a `ul`, or an `ol` with `variant="number"`. Its `plain` variant has no markers and still reads as a list in Safari:
 
@@ -155,6 +166,8 @@ It doesn't sort, select or page. Do that to `rows` in your app.
   <NavTab href="/button" aria-current="page" end={closeButton}>Button.tsx</NavTab>
 </NavTabs>
 ```
+
+A NavTab also marks `aria-current="true"` and `"location"`, for tabs that link to parts of the same page.
 
 Their links take Link's props, so `asChild` takes your router's link. A NavTab's `end` sits beside its link, such as a button that closes the tab.
 
@@ -228,7 +241,9 @@ export const FileMenu = ({ wrap, onRename, onWrap }: FileMenuProps) => (
 );
 ```
 
-An item closes the menu before its `onClick` runs, so a Dialog it opens returns focus to the trigger. Placing the menu below its button needs CSS anchor positioning: Chrome, Safari 26 and Firefox 147. Older browsers show it in the middle of the screen, where it still works.
+An item closes the menu before its `onClick` runs, so a Dialog it opens returns focus to the trigger. The menu opens below its button, or above it when only that side has room. The browser places it with CSS anchor positioning, and Menu does it in Safari before 26 and Firefox before 147.
+
+An icon in an item lines up beside its text. A long name is cut off with a "…", but beside an icon of your own it needs a span: `<MenuItem><Icon type="folder" /><span className="truncate">{name}</span></MenuItem>`.
 
 A `checked` item is a menu item checkbox, and screen readers say whether it's on. VoiceOver doesn't announce the change when someone toggles it: it reads the new state once focus comes back to the item.
 
@@ -361,6 +376,7 @@ Until a theme sets them, `surface` and `surface-raised` match the page, and `sur
 - A Tailwind class in `className` replaces the component's own class of the same kind: `className="px-6"` beats Button's `px-4`.
 - Pass one class of each kind. With `shadow-sm shadow-lg`, KiUI keeps both and the order of Tailwind's CSS decides.
 - Your own class names work too, but avoid ones that look like Tailwind's. KiUI reads `bg-hero` as a background color, and drops its own.
+- To merge classes the same way in your own components, use `cn` from `@kiui/react/core`: `cn('px-4', className)`. It knows only the kinds of class that KiUI uses, and keeps every other class.
 
 ## Tracking
 
@@ -373,6 +389,20 @@ const stop = observeTracking(document, (event) => analytics.track(event.id, even
 ```
 
 It reports clicks, changes and submits, and a Disclosure that opens. It never reads what someone typed.
+
+## Testing
+
+jsdom has no modal dialogs or popovers, so Dialog, ModalDialog, Drawer and Menu don't open in it. Add KiUI's stand-ins to your Vitest setup:
+
+```ts
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: { environment: 'jsdom', setupFiles: ['@kiui/react/test-utils/setup'] },
+});
+```
+
+They open and close a dialog or a popover and send its events. They don't move focus, close on Escape or place a menu, so check those in a real browser.
 
 ## Versions
 

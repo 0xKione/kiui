@@ -1,5 +1,47 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`NavTabs > should mark the tab with aria-current="location" 1`] = `
+<li
+  class="flex shrink-0 items-center border-b-2 border-transparent has-[[aria-current=page]]:border-tone has-[[aria-current=true]]:border-tone has-[[aria-current=location]]:border-tone"
+>
+  <a
+    aria-current="location"
+    class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline inline-flex min-h-11 items-center gap-1 px-3 font-normal whitespace-nowrap text-secondary hover:text-primary aria-[current=page]:text-primary aria-[current=true]:text-primary aria-[current=location]:text-primary focus-visible:-outline-offset-2"
+    href="#work"
+  >
+    Work
+  </a>
+</li>
+`;
+
+exports[`NavTabs > should mark the tab with aria-current="page" 1`] = `
+<li
+  class="flex shrink-0 items-center border-b-2 border-transparent has-[[aria-current=page]]:border-tone has-[[aria-current=true]]:border-tone has-[[aria-current=location]]:border-tone"
+>
+  <a
+    aria-current="page"
+    class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline inline-flex min-h-11 items-center gap-1 px-3 font-normal whitespace-nowrap text-secondary hover:text-primary aria-[current=page]:text-primary aria-[current=true]:text-primary aria-[current=location]:text-primary focus-visible:-outline-offset-2"
+    href="#work"
+  >
+    Work
+  </a>
+</li>
+`;
+
+exports[`NavTabs > should mark the tab with aria-current="true" 1`] = `
+<li
+  class="flex shrink-0 items-center border-b-2 border-transparent has-[[aria-current=page]]:border-tone has-[[aria-current=true]]:border-tone has-[[aria-current=location]]:border-tone"
+>
+  <a
+    aria-current="true"
+    class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline inline-flex min-h-11 items-center gap-1 px-3 font-normal whitespace-nowrap text-secondary hover:text-primary aria-[current=page]:text-primary aria-[current=true]:text-primary aria-[current=location]:text-primary focus-visible:-outline-offset-2"
+    href="#work"
+  >
+    Work
+  </a>
+</li>
+`;
+
 exports[`NavTabs > should render 1`] = `
 <nav
   aria-label="Open files"
@@ -10,11 +52,11 @@ exports[`NavTabs > should render 1`] = `
     role="list"
   >
     <li
-      class="flex shrink-0 items-center border-b-2 border-transparent has-[[aria-current=page]]:border-tone pe-1"
+      class="flex shrink-0 items-center border-b-2 border-transparent has-[[aria-current=page]]:border-tone has-[[aria-current=true]]:border-tone has-[[aria-current=location]]:border-tone pe-1"
     >
       <a
         aria-current="page"
-        class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline px-3 py-2 font-normal whitespace-nowrap text-secondary hover:text-primary aria-[current=page]:text-primary pe-1 focus-visible:-outline-offset-2"
+        class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline inline-flex min-h-11 items-center gap-1 px-3 font-normal whitespace-nowrap text-secondary hover:text-primary aria-[current=page]:text-primary aria-[current=true]:text-primary aria-[current=location]:text-primary pe-1 focus-visible:-outline-offset-2"
         data-testid="button-tab"
         data-track-id="files.button"
         href="/button"
@@ -30,10 +72,10 @@ exports[`NavTabs > should render 1`] = `
       </button>
     </li>
     <li
-      class="flex shrink-0 items-center border-b-2 border-transparent has-[[aria-current=page]]:border-tone"
+      class="flex shrink-0 items-center border-b-2 border-transparent has-[[aria-current=page]]:border-tone has-[[aria-current=true]]:border-tone has-[[aria-current=location]]:border-tone"
     >
       <a
-        class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline px-3 py-2 font-normal whitespace-nowrap text-secondary hover:text-primary aria-[current=page]:text-primary focus-visible:-outline-offset-2"
+        class="underline-offset-4 outline-ring focus-visible:outline-2 aria-disabled:pointer-events-none aria-disabled:opacity-50 hover:underline inline-flex min-h-11 items-center gap-1 px-3 font-normal whitespace-nowrap text-secondary hover:text-primary aria-[current=page]:text-primary aria-[current=true]:text-primary aria-[current=location]:text-primary focus-visible:-outline-offset-2"
         data-testid="link-tab"
         href="/link"
       >

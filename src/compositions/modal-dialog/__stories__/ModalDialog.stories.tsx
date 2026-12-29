@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Button } from '../../../base/button';
+import { Icon } from '../../../base/icon';
 import { Stack } from '../../../base/stack';
 import { Text } from '../../../base/text';
 import { ModalDialogBody, ModalDialogFooter, ModalDialogHeader, ModalDialog, type ModalDialogProps } from '../ModalDialog';
@@ -22,16 +23,17 @@ type Story = StoryObj<typeof meta>;
 type DemoProps = Pick<ModalDialogProps, 'size' | 'closeOnBackdropClick'> & {
   paragraphs?: number;
   header?: boolean;
+  title?: React.ReactNode;
 };
 
-const Demo = ({ paragraphs = 1, header = true, ...props }: DemoProps) => {
+const Demo = ({ paragraphs = 1, header = true, title = 'Settings', ...props }: DemoProps) => {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open settings</Button>
       <ModalDialog {...props} aria-label={header ? undefined : 'Settings'} open={open} onClose={close}>
-        {header && <ModalDialogHeader title="Settings" closeLabel="Close settings" />}
+        {header && <ModalDialogHeader title={title} closeLabel="Close settings" />}
         <ModalDialogBody>
           <Stack gap="sm">
             {Array.from({ length: paragraphs }, (_, index) => (
@@ -56,6 +58,18 @@ export const Playground: Story = { render: (args) => <Demo size={args.size} clos
 export const LongContent: Story = {
   name: 'Long content',
   render: (args) => <Demo size={args.size} closeOnBackdropClick={args.closeOnBackdropClick} paragraphs={40} />,
+};
+
+// The icon has no name, so the dialog is still named "Settings"
+export const TitleWithAnIcon: Story = {
+  name: 'Title with an icon',
+  render: (args) => (
+    <Demo
+      size={args.size}
+      closeOnBackdropClick={args.closeOnBackdropClick}
+      title={<><Icon type="settings" /> Settings</>}
+    />
+  ),
 };
 
 // Without a ModalDialogHeader it needs an aria-label, and the footer's Cancel is the way out

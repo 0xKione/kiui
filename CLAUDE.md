@@ -2,7 +2,7 @@
 
 React 19 component library: Tailwind v4 themes, `class-variance-authority` variants, one npm package (`@kiui/react`) with an import path per component and per group.
 
-The spec is the **KiUI component library** Claude Doc (claude.ai artifact `4oa7toQKRrnCT7Mhqhwhpc`). Phase plans aren't kept in the repo. Propose changes to the spec as suggestions in the doc, not direct edits.
+The spec is the **KiUI design** Claude Doc (claude.ai artifact `4oa7toQKRrnCT7Mhqhwhpc`), shared by every framework. React specifics and this repo's phase plans are in **KiUI for React (v1)** (`EUnbxPNbRFzASkedq4gYVA`); Svelte is planned in **KiUI for Svelte** (`RUm3MrVcJuMmcxx93gXk53`). Phase plans aren't kept in the repo. Propose changes to the spec as suggestions in the doc, not direct edits.
 
 ## Commands
 | Command | What it does |
@@ -34,12 +34,13 @@ Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before calling a change done.
 - A composition never renders raw HTML. If it needs an element that no base component renders, add the base component first.
 
 ## Source layout
-- `src/core/`: `cn`, `dataIds`, `childId`, `BaseProps`, and `announce` and `useTrackChange` for tracking
+- `src/core/`: `cn`, `dataIds`, `childId`, `BaseProps`, and `announce` and `useTrackChange` for tracking. `public.ts` is what `@kiui/react/core` exports, and `index.ts` is for KiUI's own code
 - `src/base/`: base components (Button, Input, Link, …), exported as `@kiui/react/base` and `@kiui/react/<name>`
 - `src/compositions/`: components built from base ones (FormField, …), exported as `@kiui/react/compositions`
 - `src/forms/`: re-exports only
 - `src/theme/`: self-contained
 - `src/tracking/`: uses only `src/core/track.ts`, which imports nothing, so `@kiui/react/tracking` has no dependencies. React code for tracking goes in `src/core/track-change.ts`
+- `src/test-utils/`: the stand-ins for jsdom that ship as `@kiui/react/test-utils/setup`. It imports nothing. KiUI's own test helpers stay in `test-utils/`
 - Related parts share one folder and file, such as `table/Table.tsx`, with full names: `TableRow`, not `Row`.
 - Write components as arrow functions: `export const Button = ({ … }: ButtonProps) => …`. Use a block body only when there's something before the `return`.
 - A component that uses a hook, an event handler or a function as a child starts with `'use client';`, so it works on a Next.js server page. Display-only components leave it out. `use-client.test.ts` checks both, and `check:client` checks that the build keeps it.

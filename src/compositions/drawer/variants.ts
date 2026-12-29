@@ -22,7 +22,7 @@ export const drawerVariants = cva(
 export type DrawerVariants = VariantProps<typeof drawerVariants>;
 export type DrawerSide = NonNullable<DrawerVariants['side']>;
 
-export const drawerHeaderVariants = cva('shrink-0 justify-between border-b border-border py-2 ps-4 pe-2');
+export const drawerHeaderVariants = cva('shrink-0 justify-between border-b border-border py-0.5 ps-4 pe-0.5');
 
 // The part that scrolls. min-h-0 lets it shrink below its content, so the header and footer stay in view
 export const drawerBodyVariants = cva('min-h-0 flex-1 overflow-y-auto p-4');

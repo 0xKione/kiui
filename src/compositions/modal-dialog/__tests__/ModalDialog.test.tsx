@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { Button } from '../../../base/button';
+import { Icon } from '../../../base/icon';
 import { ModalDialogBody, ModalDialogFooter, ModalDialogHeader, ModalDialog, type ModalDialogProps } from '../ModalDialog';
 
 const onClose = vi.fn<() => void>();
@@ -38,6 +39,17 @@ describe('ModalDialog', () => {
     render(<Settings />);
     const dialog = await screen.findByRole('dialog', { name: 'Settings' });
     expect(await within(dialog).findByRole('heading', { level: 2, name: 'Settings' })).toBeInTheDocument();
+  });
+
+  it('should be named by the text of a title with an icon', async () => {
+    render(
+      <ModalDialog open onClose={() => {}}>
+        <ModalDialogHeader title={<><Icon type="file" testId="icon" /> Button.tsx</>} closeLabel="Close" />
+      </ModalDialog>,
+    );
+    await screen.findByRole('dialog', { name: 'Button.tsx' });
+    const title = await screen.findByRole('heading', { level: 2, name: 'Button.tsx' });
+    expect(await within(title).findByTestId('icon')).toBeInTheDocument();
   });
 
   it('should derive the heading ID from its id', async () => {
