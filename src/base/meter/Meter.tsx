@@ -85,7 +85,9 @@ export const Meter = ({
       {...rest}
     />
   );
-  if (!hasLabel) return bar;
+  if (!hasLabel) {
+    return bar;
+  }
   // A Box, because a <label> can't name a div
   return (
     <Stack gap="xs">

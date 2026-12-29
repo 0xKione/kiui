@@ -47,7 +47,9 @@ export const Menu = ({ id, trigger, className, style, ref, onKeyDown, children, 
       const stopPlacing = placeByTrigger(menu, triggerRef);
       // The browser sends toggle once the menu shows
       const onToggle = (event: Event) => {
-        if ((event as ToggleEvent).newState === 'open') itemsOf(menu)[0]?.focus();
+        if ((event as ToggleEvent).newState === 'open') {
+          itemsOf(menu)[0]?.focus();
+        }
       };
       // Covers Escape, Tab and choosing an item. A click outside leaves focus where it landed
       const onBeforeToggle = (event: Event) => {
@@ -89,7 +91,9 @@ export const Menu = ({ id, trigger, className, style, ref, onKeyDown, children, 
         {...rest}
         onKeyDown={(event) => {
           onKeyDown?.(event);
-          if (event.defaultPrevented) return;
+          if (event.defaultPrevented) {
+            return;
+          }
           const menu = event.currentTarget;
           // Closing puts focus on the trigger, and it stays there
           if (event.key === 'Tab') {
@@ -105,7 +109,9 @@ export const Menu = ({ id, trigger, className, style, ref, onKeyDown, children, 
             Home: 0,
             End: last,
           }[event.key];
-          if (next === undefined || items.length === 0) return;
+          if (next === undefined || items.length === 0) {
+            return;
+          }
           event.preventDefault();
           items[next]?.focus();
         }}
@@ -150,8 +156,11 @@ export const MenuItem = ({
     onClick={(event) => {
       const item = event.currentTarget;
       // Safari doesn't focus what's clicked, and an item that stays open keeps focus where the keyboard is
-      if (closeOnClick) closeMenu(item);
-      else item.focus();
+      if (closeOnClick) {
+        closeMenu(item);
+      } else {
+        item.focus();
+      }
       onClick?.(event);
     }}
   >

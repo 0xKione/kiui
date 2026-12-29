@@ -15,13 +15,17 @@ let lastPressed: HTMLElement | null = null;
 let isTrackingPresses = false;
 
 const trackPresses = () => {
-  if (isTrackingPresses) return;
+  if (isTrackingPresses) {
+    return;
+  }
   isTrackingPresses = true;
   document.addEventListener(
     'pointerdown',
     (event) => {
       const target = event.target instanceof Element ? event.target : null;
-      if (target?.closest('dialog[open]')) return;
+      if (target?.closest('dialog[open]')) {
+        return;
+      }
       lastPressed = target?.closest<HTMLElement>(FOCUSABLE) ?? null;
     },
     true,
@@ -34,7 +38,9 @@ const trackPresses = () => {
  */
 const currentOpener = () => {
   const active = document.activeElement;
-  if (lastPressed && active?.contains(lastPressed)) return lastPressed;
+  if (lastPressed && active?.contains(lastPressed)) {
+    return lastPressed;
+  }
   return active instanceof HTMLElement && active !== document.body ? active : lastPressed;
 };
 
@@ -42,7 +48,9 @@ const currentOpener = () => {
 const returnFocus = (dialog: HTMLDialogElement, opener: HTMLElement | null) => {
   const active = document.activeElement;
   const isLost = !active || active === document.body || dialog.contains(active);
-  if (isLost && opener?.isConnected) opener.focus();
+  if (isLost && opener?.isConnected) {
+    opener.focus();
+  }
 };
 
 export type DialogProps = Omit<
@@ -74,7 +82,9 @@ const hasOpenPopover = (dialog: HTMLDialogElement) =>
 
 /** The backdrop belongs to the dialog element, so only the pointer's position tells them apart */
 const isOnBackdrop = (event: React.MouseEvent<HTMLDialogElement>) => {
-  if (event.target !== event.currentTarget) return false;
+  if (event.target !== event.currentTarget) {
+    return false;
+  }
   const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
   return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
 };
@@ -104,7 +114,9 @@ export const Dialog = ({
     trackPresses();
     const dialog = el.current;
     return () => {
-      if (!dialog?.open) return;
+      if (!dialog?.open) {
+        return;
+      }
       dialog.close();
       returnFocus(dialog, opener.current ?? lastPressed);
     };
@@ -112,11 +124,15 @@ export const Dialog = ({
 
   useLayoutEffect(() => {
     const dialog = el.current;
-    if (!open || !dialog) return;
+    if (!open || !dialog) {
+      return;
+    }
     if (!dialog.open) {
       opener.current = currentOpener();
       // The browser returns focus to whatever has it now
-      if (opener.current !== document.activeElement) opener.current?.focus({ preventScroll: true });
+      if (opener.current !== document.activeElement) {
+        opener.current?.focus({ preventScroll: true });
+      }
       dialog.showModal();
     }
     return () => dialog.close();
@@ -130,7 +146,9 @@ export const Dialog = ({
       {...rest}
       onClose={(event) => {
         // The event comes late. StrictMode closes the dialog and opens it again before it arrives
-        if (event.currentTarget.open) return;
+        if (event.currentTarget.open) {
+          return;
+        }
         // A ref opens it without React, so the control just pressed is the best guess at what did
         returnFocus(event.currentTarget, opener.current ?? lastPressed);
         opener.current = null;
@@ -146,7 +164,9 @@ export const Dialog = ({
         // A press that started inside is someone selecting text, and letting go outside
         const isBackdropClick = pressedBackdrop.current && isOnBackdrop(event);
         pressedBackdrop.current = false;
-        if (closeOnBackdropClick && isBackdropClick) event.currentTarget.close();
+        if (closeOnBackdropClick && isBackdropClick) {
+          event.currentTarget.close();
+        }
       }}
     />
   );

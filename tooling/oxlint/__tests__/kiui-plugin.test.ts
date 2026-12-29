@@ -23,18 +23,21 @@ describe('utilityOf', () => {
 
 describe('rawClassProblem', () => {
   it('should flag palette colors, with or without opacity', () => {
-    for (const cls of ['bg-blue-500', 'text-red-600/80', 'hover:border-zinc-50', 'text-white', 'ring-black', '-shadow-slate-950'])
+    for (const cls of ['bg-blue-500', 'text-red-600/80', 'hover:border-zinc-50', 'text-white', 'ring-black', '-shadow-slate-950']) {
       expect({ cls, problem: rawClassProblem(cls) }).toEqual({ cls, problem: 'palette' });
+    }
   });
 
   it('should flag arbitrary values', () => {
-    for (const cls of ['bg-[#1a73e8]', 'w-[13px]', 'hover:bg-(--brand)', '[mask-type:luminance]'])
+    for (const cls of ['bg-[#1a73e8]', 'w-[13px]', 'hover:bg-(--brand)', '[mask-type:luminance]']) {
       expect({ cls, problem: rawClassProblem(cls) }).toEqual({ cls, problem: 'arbitrary' });
+    }
   });
 
   it('should allow semantic tokens, opacity suffixes and bracketed variants', () => {
-    for (const cls of ['bg-primary', 'hover:bg-primary/90', 'text-muted-foreground', '[&>svg]:size-4', 'data-[state=open]:bg-muted', 'aria-[invalid=true]:border-danger', 'bg-transparent', 'text-current', 'px-4', 'blue-500'])
+    for (const cls of ['bg-primary', 'hover:bg-primary/90', 'text-muted-foreground', '[&>svg]:size-4', 'data-[state=open]:bg-muted', 'aria-[invalid=true]:border-danger', 'bg-transparent', 'text-current', 'px-4', 'blue-500']) {
       expect({ cls, problem: rawClassProblem(cls) }).toEqual({ cls, problem: undefined });
+    }
   });
 });
 

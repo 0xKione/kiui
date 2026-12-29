@@ -15,7 +15,9 @@ const TrackedPage = () => {
   const ref = useRef<HTMLDivElement>(null);
   const [events, setEvents] = useState<TrackEvent[]>([]);
   useEffect(() => {
-    if (!ref.current) return;
+    if (!ref.current) {
+      return;
+    }
     return observeTracking(ref.current, (event) => setEvents((previous) => [...previous, event]));
   }, []);
   return (

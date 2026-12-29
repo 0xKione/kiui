@@ -35,11 +35,15 @@ export const Checkbox = ({
       // React's onChange fires with the native change for this control
       onChange={(event) => {
         onChange?.(event);
-        if (trackingId) announce(event.currentTarget, 'change');
+        if (trackingId) {
+          announce(event.currentTarget, 'change');
+        }
       }}
     />
   );
-  if (!hasLabel) return box;
+  if (!hasLabel) {
+    return box;
+  }
   return (
     <Stack direction="row" gap="sm" align="start">
       {box}

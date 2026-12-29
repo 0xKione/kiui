@@ -21,7 +21,9 @@ export const Select = ({ size, state, className, testId, trackingId, onChange, .
     // React's onChange fires with the native change for this control
     onChange={(event) => {
       onChange?.(event);
-      if (trackingId) announce(event.currentTarget, 'change');
+      if (trackingId) {
+        announce(event.currentTarget, 'change');
+      }
     }}
   />
 );

@@ -29,9 +29,13 @@ export const observeTracking = (root: Document | HTMLElement, send: (event: Trac
   const listener = (event: Event) => {
     // Not event.target, which is the shadow host once the event leaves a shadow root
     const el = event.composedPath()[0];
-    if (!(el instanceof HTMLElement) || !(event instanceof CustomEvent) || typeof event.detail !== 'string') return;
+    if (!(el instanceof HTMLElement) || !(event instanceof CustomEvent) || typeof event.detail !== 'string') {
+      return;
+    }
     const id = el.dataset.trackId;
-    if (!id) return;
+    if (!id) {
+      return;
+    }
     const props = Object.entries(el.dataset)
       .filter(([key]) => isTrackProp(key))
       .map(([key, value]) => [propName(key), value ?? '']);

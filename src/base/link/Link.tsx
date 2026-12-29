@@ -14,8 +14,12 @@ export type LinkSize = ButtonSize;
 const isTextVariant = (v: LinkVariant): v is LinkTextVariant => v === 'inline' || v === 'standalone';
 
 const lookOf = (variant: LinkVariant, color?: LinkColor, size?: LinkSize) => {
-  if (isTextVariant(variant)) return linkVariants({ variant });
-  if (variant === 'pill') return cn(tagVariants({ color, size }), linkVariants({ variant }));
+  if (isTextVariant(variant)) {
+    return linkVariants({ variant });
+  }
+  if (variant === 'pill') {
+    return cn(tagVariants({ color, size }), linkVariants({ variant }));
+  }
   return buttonVariants({ variant, color, size });
 };
 
@@ -54,7 +58,9 @@ export const Link = ({
       // With asChild, Slot runs the child's own onClick first
       onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
         onClick?.(event);
-        if (trackingId) announce(event.currentTarget, 'click');
+        if (trackingId) {
+          announce(event.currentTarget, 'click');
+        }
       }}
     />
   );

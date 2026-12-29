@@ -18,7 +18,9 @@ export const Disclosure = ({ open, onToggle, testId, trackingId, ...rest }: Disc
         const isOpen = event.currentTarget.open;
         // Only when this one has just opened. One that starts open fires a toggle too, and React also
         // calls this for a Disclosure inside it
-        if (trackingId && isOpen && !wasOpen.current) announce(event.currentTarget, 'open');
+        if (trackingId && isOpen && !wasOpen.current) {
+          announce(event.currentTarget, 'open');
+        }
         wasOpen.current = isOpen;
       }}
     />

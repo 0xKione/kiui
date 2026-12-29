@@ -23,7 +23,9 @@ const place = (menu: HTMLElement, trigger: HTMLElement) => {
   const roomAbove = anchor.top - GAP_PX - EDGE_PX;
   const isBelow = height <= roomBelow || roomBelow >= roomAbove;
   const room = isBelow ? roomBelow : roomAbove;
-  if (height > room) menu.style.maxHeight = `${room}px`;
+  if (height > room) {
+    menu.style.maxHeight = `${room}px`;
+  }
   menu.style.top = `${isBelow ? anchor.bottom + GAP_PX : anchor.top - GAP_PX - Math.min(height, room)}px`;
 
   const start = getComputedStyle(menu).direction === 'rtl' ? anchor.right - width : anchor.left;
@@ -34,15 +36,21 @@ const place = (menu: HTMLElement, trigger: HTMLElement) => {
 
 /** Returns what undoes it. Does nothing where the browser places the menu itself */
 export const placeByTrigger = (menu: HTMLElement, triggerRef: React.RefObject<HTMLElement | null>) => {
-  if (canPlaceItself()) return () => {};
+  if (canPlaceItself()) {
+    return () => {};
+  }
 
   const update = () => {
-    if (triggerRef.current) place(menu, triggerRef.current);
+    if (triggerRef.current) {
+      place(menu, triggerRef.current);
+    }
   };
   // The menu is in the top layer, so it's placed against the screen and has to follow its trigger. Its own scrolling
   // moves nothing
   const onScroll = (event: Event) => {
-    if (!(event.target instanceof Node && menu.contains(event.target))) update();
+    if (!(event.target instanceof Node && menu.contains(event.target))) {
+      update();
+    }
   };
   const stopFollowing = () => {
     window.removeEventListener('scroll', onScroll, true);
@@ -50,12 +58,16 @@ export const placeByTrigger = (menu: HTMLElement, triggerRef: React.RefObject<HT
   };
 
   const onBeforeToggle = (event: Event) => {
-    if ((event as ToggleEvent).newState === 'closed') return stopFollowing();
+    if ((event as ToggleEvent).newState === 'closed') {
+      return stopFollowing();
+    }
     // It has no size until it's open, so it stays unseen until then. Unlike visibility, opacity lets Menu focus an item
     Object.assign(menu.style, { opacity: '0', margin: '0', right: 'auto', bottom: 'auto' });
   };
   const onToggle = (event: Event) => {
-    if ((event as ToggleEvent).newState === 'closed') return;
+    if ((event as ToggleEvent).newState === 'closed') {
+      return;
+    }
     update();
     menu.style.opacity = '';
     window.addEventListener('scroll', onScroll, { capture: true, passive: true });

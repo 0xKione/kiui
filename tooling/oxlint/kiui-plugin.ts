@@ -40,17 +40,25 @@ export function utilityOf(cls: string): string {
   let last = -1;
   for (let i = 0; i < cls.length; i++) {
     const c = cls[i];
-    if (c === '[' || c === '(') depth++;
-    else if (c === ']' || c === ')') depth--;
-    else if (c === ':' && depth === 0) last = i;
+    if (c === '[' || c === '(') {
+      depth++;
+    } else if (c === ']' || c === ')') {
+      depth--;
+    } else if (c === ':' && depth === 0) {
+      last = i;
+    }
   }
   return cls.slice(last + 1);
 }
 
 export function rawClassProblem(cls: string): 'palette' | 'arbitrary' | undefined {
   const utility = utilityOf(cls);
-  if (/[[(]/.test(utility)) return 'arbitrary';
-  if (PALETTE_CLASS.test(utility)) return 'palette';
+  if (/[[(]/.test(utility)) {
+    return 'arbitrary';
+  }
+  if (PALETTE_CLASS.test(utility)) {
+    return 'palette';
+  }
   return undefined;
 }
 
@@ -68,24 +76,40 @@ const noRawTailwindInCva: Rule = {
     const checkText = (node: AstNode, text: string) => {
       for (const cls of text.split(/\s+/).filter(Boolean)) {
         const problem = rawClassProblem(cls);
-        if (problem) report(context, node, problem, { cls });
+        if (problem) {
+          report(context, node, problem, { cls });
+        }
       }
     };
     const walk = (node: AstNode | null | undefined): void => {
-      if (!node) return;
+      if (!node) {
+        return;
+      }
       switch (node.type) {
         case 'Literal':
-          if (typeof node.value === 'string') checkText(node, node.value);
+          if (typeof node.value === 'string') {
+            checkText(node, node.value);
+          }
           return;
         case 'TemplateLiteral':
-          for (const quasi of node.quasis as AstNode[]) checkText(quasi, (quasi.value as { cooked: string }).cooked ?? '');
-          for (const expr of node.expressions as AstNode[]) walk(expr);
+          for (const quasi of node.quasis as AstNode[]) {
+            checkText(quasi, (quasi.value as { cooked: string }).cooked ?? '');
+          }
+          for (const expr of node.expressions as AstNode[]) {
+            walk(expr);
+          }
           return;
         case 'ObjectExpression':
-          for (const prop of node.properties as AstNode[]) if (prop.type === 'Property') walk(prop.value as AstNode);
+          for (const prop of node.properties as AstNode[]) {
+            if (prop.type === 'Property') {
+              walk(prop.value as AstNode);
+            }
+          }
           return;
         case 'ArrayExpression':
-          for (const el of node.elements as (AstNode | null)[]) walk(el);
+          for (const el of node.elements as (AstNode | null)[]) {
+            walk(el);
+          }
           return;
         case 'ConditionalExpression':
           walk(node.consequent as AstNode);
@@ -100,7 +124,9 @@ const noRawTailwindInCva: Rule = {
       CallExpression(node: AstNode) {
         const callee = node.callee as AstNode;
         if (callee.type === 'Identifier' && callee.name === 'cva') {
-          for (const arg of node.arguments as AstNode[]) walk(arg);
+          for (const arg of node.arguments as AstNode[]) {
+            walk(arg);
+          }
         }
       },
     });
@@ -156,16 +182,26 @@ const layerBoundaries: Rule = {
     const file = context.physicalFilename ?? context.filename;
     const rel = path.relative(context.cwd, file);
     const from = layerOfFile(rel);
-    if (!from || isTestOrStory(rel)) return {};
+    if (!from || isTestOrStory(rel)) {
+      return {};
+    }
     const allowed = LAYER_ALLOWS[from];
 
     const check = (node: AstNode, source: unknown) => {
-      if (typeof source !== 'string' || !source.startsWith('.')) return; // packages are not layers
-      if (!allowed) return report(context, node, 'unknownLayer', { from });
+      if (typeof source !== 'string' || !source.startsWith('.')) {
+        return; // packages are not layers
+      }
+      if (!allowed) {
+        return report(context, node, 'unknownLayer', { from });
+      }
       const target = path.relative(context.cwd, path.resolve(path.dirname(file), source));
       const to = layerOfTarget(target);
-      if (!to) return report(context, node, 'outsideSrc', { from, source });
-      if (!allowed.includes(to)) report(context, node, 'forbidden', { from, to, allowed: allowed.join(', ') });
+      if (!to) {
+        return report(context, node, 'outsideSrc', { from, source });
+      }
+      if (!allowed.includes(to)) {
+        report(context, node, 'forbidden', { from, to, allowed: allowed.join(', ') });
+      }
     };
     const sourceOf = (node: AstNode) => (node.source as AstNode | null)?.value;
 
@@ -198,7 +234,9 @@ const barrelReexportOnly: Rule = {
   },
   create(context) {
     const rel = path.relative(context.cwd, context.physicalFilename ?? context.filename);
-    if (!isBarrel(rel)) return {};
+    if (!isBarrel(rel)) {
+      return {};
+    }
     return visitor({
       Program(node: AstNode) {
         for (const stmt of node.body as AstNode[]) {
@@ -210,7 +248,9 @@ const barrelReexportOnly: Rule = {
             stmt.type === 'ExportAllDeclaration' ||
             (stmt.type === 'ExportNamedDeclaration' && stmt.source != null) ||
             isEmptyExport;
-          if (!ok) report(context, stmt, 'notReexport');
+          if (!ok) {
+            report(context, stmt, 'notReexport');
+          }
         }
       },
     });

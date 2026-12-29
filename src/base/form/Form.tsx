@@ -25,13 +25,19 @@ export const Form = ({
         onSubmit?.(event);
         submitEvent.current = event.defaultPrevented ? null : event.nativeEvent;
         // Reported even when the caller prevents the default, as React Hook Form always does
-        if (trackingId) announce(event.currentTarget, 'submit');
+        if (trackingId) {
+          announce(event.currentTarget, 'submit');
+        }
       }}
       onReset={(event) => {
         // React clears the form by calling reset(), which can be cancelled like a reset button's
-        if (submitEvent.current?.defaultPrevented && !clearOnSubmit) event.preventDefault();
+        if (submitEvent.current?.defaultPrevented && !clearOnSubmit) {
+          event.preventDefault();
+        }
         submitEvent.current = null;
-        if (!event.defaultPrevented) onReset?.(event);
+        if (!event.defaultPrevented) {
+          onReset?.(event);
+        }
       }}
     />
   );

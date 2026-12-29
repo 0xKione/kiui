@@ -7,6 +7,7 @@ export default defineConfig({
   ignorePatterns: ['dist/**', 'storybook-static/**', '.tmp/**', 'examples/**', 'node_modules/**'],
   categories: { correctness: 'error' },
   rules: {
+    curly: 'error',
     'react/rules-of-hooks': 'error',
     'react/exhaustive-deps': 'error',
     'typescript/no-floating-promises': 'error',

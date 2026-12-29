@@ -79,6 +79,8 @@ export const DataTable = <Row,>({
       </TableBody>
     </Table>
   );
-  if (!scroll) return table;
+  if (!scroll) {
+    return table;
+  }
   return <TableScroll aria-labelledby={captionId} testId={childId(testId, 'scroll')}>{table}</TableScroll>;
 };
