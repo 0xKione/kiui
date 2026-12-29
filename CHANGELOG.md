@@ -1,5 +1,25 @@
 # @kiui/react
 
+## 1.1.0
+
+### Minor Changes
+
+- bffd223: Add Section (`@kiui/react/section`, `@kiui/react/base`), a named part of a page that screen readers can jump to. It needs `aria-label` or `aria-labelledby`
+- bffd223: Add `@kiui/react/core`, with `cn`, `announce` and the types `TrackAction`, `AccessibleName`, `BaseProps` and `DistributiveOmit`. `cn` merges Tailwind classes the way KiUI's components do
+- bffd223: Menu opens by its button in browsers without CSS anchor positioning, which are Safari before 26 and Firefox before 147. It used to open in the middle of the screen there
+- bffd223: Add six built-in icons to Icon: `file`, `folder`, `sidebar`, `git-branch`, `mail` and `download`
+- bffd223: NavTab marks `aria-current="true"` and `"location"` the same way as `"page"`, for tabs that link to parts of a page
+- bffd223: The `title` of Card, CodeBlock and ModalDialogHeader takes any content, such as an icon and a file name, not only text
+- bffd223: Make every tap target in the navigation and menu parts at least 44px tall: NavTab, NavListLink, NavListGroup's summary, MenuItem, MenuLink, Link's `pill`, and the close buttons of ModalDialogHeader and DrawerHeader. The headers stay as tall as before. An icon in a MenuItem or MenuLink now lines up beside its text. A long name beside one needs its own `<span className="truncate">` to end in "…"
+- bffd223: Add `@kiui/react/test-utils/setup`, stand-ins for the modal dialogs and popovers that jsdom lacks. Add it to Vitest's `setupFiles` to test Dialog, ModalDialog, Drawer and Menu
+
+### Patch Changes
+
+- bffd223: Draw CodeBlock's focus ring inside the block, so a scrolling parent such as ModalDialogBody doesn't cut it off
+- bffd223: Fix a closing Dialog, ModalDialog or Drawer returning focus to a parent of the button that opened it in Safari, such as `<main tabindex="-1">`, instead of the button
+- bffd223: Fix ModalDialogBody being 0px tall in Safari 26.0, which left only the dialog's header showing
+- bffd223: NavTabs scrolls a tab all the way into view when keyboard focus reaches it
+
 ## 1.0.0
 
 ### Major Changes
